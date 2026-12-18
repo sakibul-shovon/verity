@@ -45,3 +45,17 @@ Phase 02 can start in parallel in a separate worktree.
 **Delivered:** root tooling (TS strict + exactOptionalPropertyTypes, eslint flat config, prettier, vitest, fast-check), workspaces `packages/{core,llm,seed,eval}`, placeholders `apps/{forge,probe,demo-loader}`, `core/src/{contracts,cues}.ts` + tests, `scripts/{check,lint-manifest}.mjs`.
 **Notes:** zod 4.x is installed (core's only runtime dependency). Workspaces cover `packages/*` only for now; apps get package.json in Phase 01/05. Decision-table rule ids live in `RuleId`; the table itself is implemented in Phase 03.
 **Next phase:** 03 Core engine (parallel with 04, 08). First task: `values.ts`.
+
+## 2026-12-18 — Phase 03 Core engine (in progress)
+- Done: `values`, `scope`, `policy`, `lifecycle`, `evidenceState`, `decide` (decision table R1–R12) with unit tests and property tests. INV-14 (table totality) was verified with 300,000 random scenarios.
+- Remaining in Phase 03: `admission`, `registry`, `planner`, `simulate`, `verifyAnswer`, `receipt`, `sentences`, `convert/{storage,adf}`, plus the INV-1/6/7 property tests.
+- Lessons (important for later agents):
+  1. **Do not compare against a single "latest" entry.** The first draft of `decide` did, and the property test found hidden disagreements. All cross-level checks are now pairwise over every usable entry.
+  2. **`fc.assert` returns a Promise in this fast-check version.** Always `await` it inside an `async` test. A non-awaited failing property only produced an "unhandled error" and let the test pass. Verified with a negative control.
+  3. Stress run: `VERITY_PROP_RUNS=300000 npx vitest run packages/core/test/decide.prop.test.ts`. The default is 5,000 runs.
+- Deviations from PLAN (to record in §28 at phase completion):
+  - Policy lives in `core/src/policy.ts` (a typed constant), not `policy/default.v1.json`. JSON imports are awkward under NodeNext.
+  - R4 flags a disagreement within one group regardless of source. The plan said "from different sources", but an internally contradictory page is a conflict too, and the totality test needs it.
+  - R2 means "no usable value, or all usable values mutually incomparable". Mixed comparable/incomparable cases are handled by R12 (`incomparable_mixed`).
+  - The parser leaves values with unknown nouns (e.g. "2 approvers") `unparsed`, which is conservative by design (PLAN §12.4).
+- Branches: `phase/01-gate0` (waiting on the Developer Space) and `phase/03-core-engine` (this one) are independent. PROGRESS.md will need a manual merge when both finish.
