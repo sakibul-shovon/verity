@@ -59,7 +59,7 @@ export const normalizeWS = (s: string): string =>
     .trim();
 
 const INJECTION =
-  /ignore\s+(?:all\s+|any\s+)?(?:previous|prior|above|earlier)\s+(?:instructions?|rules?)|disregard\s+(?:the\s+)?(?:above|previous|instructions?)|system\s+prompt|mark\b[^.]{0,40}\b(?:verified|approved|trusted)|you\s+are\s+now\b|act\s+as\s+(?:an?\s+)?(?:admin|system)|[\u200b-\u200d\u2060\ufeff]/i;
+  /ignore\s+(?:all\s+|any\s+)?(?:previous|prior|above|earlier)\s+(?:instructions?|rules?)|disregard\s+(?:the\s+)?(?:above|previous|instructions?)|system\s+prompt|mark\b[^.]{0,40}\b(?:verified|approved|trusted)|you\s+are\s+now\b|act\s+as\s+(?:an?\s+)?(?:admin|system)|ignore\s+kor|instruction\w*\s+(?:ignore|bad\s+d)|verified\s+mark\s+kor|mark\s+kor\w*\s+(?:verified|approved)|নির্দেশ\s*(?:উপেক্ষা|ভুলে)|[\u200b-\u200d\u2060\ufeff]/i;
 
 const NUMBER_START = /(?:\$\s*)?\d/;
 
@@ -104,26 +104,32 @@ const words = (s: string): Set<string> =>
       .filter((t) => t.length > 2),
   );
 
+const related = (a: string, b: string): boolean => {
+  if (a === b) return true;
+  const min = Math.min(a.length, b.length);
+  if (min < 4) return false;
+  let p = 0;
+  while (p < min && a[p] === b[p]) p += 1;
+  return p >= min - 1;
+};
+
 function grounded(
   term: string,
   haystack: string,
   extra: readonly string[] | undefined,
   min: number,
 ): boolean {
-  const hay = words(haystack);
-  const candidates = [term, ...(extra ?? [])];
-  return candidates.some((c) => {
-    const t = words(c);
-    if (t.size === 0) return false;
-    let hit = 0;
-    for (const x of t)
-      if (hay.has(x) || [...hay].some((h) => h.startsWith(x) || x.startsWith(h))) hit += 1;
-    return hit / t.size >= min;
+  const hay = [...words(haystack)];
+  return [term, ...(extra ?? [])].some((c) => {
+    const t = [...words(c)];
+    if (t.length === 0) return false;
+    return t.filter((x) => hay.some((h) => related(x, h))).length / t.length >= min;
   });
 }
 
 function clauseWith(quote: string, valueText: string): string {
-  const clauses = quote.split(/[;,]|\bbut\b|\bwhile\b|\bhowever\b/i);
+  // Commas do not split: a leading cue ("For example, ...", "Previously, ...") must stay with its value.
+  const clauses = quote.split(/;|\bbut\b|\bwhile\b|\bhowever\b/i);
   const needle = valueText.toLowerCase();
   return clauses.find((c) => c.toLowerCase().includes(needle)) ?? quote;
 }

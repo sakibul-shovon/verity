@@ -18,3 +18,6 @@ export * from './convert/blocks.js';
 export * from './convert/storage.js';
 export * from './convert/adf.js';
 export * from './generation.js';
+export * from './terms.js';
+export * from './bm25.js';
+export * from './retrieval.js';

@@ -1343,6 +1343,13 @@ Rules: real product only; 1080p; no copyrighted music; receipt ids visible.
   - The value parser keeps values with unknown nouns (for example "2 approvers") `unparsed` and therefore incomparable (precision over recall).
   - Core hashing is a pure SHA-256 (`core/src/hash.ts`), verified against node:crypto; core may not import node:* (lint rule).
   - Admission order: the injection heuristic runs right after the verbatim anchor (cheap and safe), before value grounding.
+- 2026-12-18 Phase 04 deviations and findings:
+  - Prompts are TypeScript constants in `llm/src/prompts.ts` (versioned by `PROMPT_VERSION`), not `prompts/*.md` files: Forge bundling of .md imports is an avoidable risk.
+  - `terms.ts`, `bm25.ts` and `retrieval.ts` live in `packages/core` (pure), as §20 shows. `llm` only holds adapters and tasks.
+  - Adapters are separate package entry points (`@verity/llm/forge`, `@verity/llm/anthropic`). `lint-manifest` now fails if `apps/forge/src` references eval-only code (anthropicClient, api.anthropic.com, @verity/eval).
+  - Fixture-driven tests found two real admission defects, now fixed: (1) a leading cue separated from the value by a comma ("For example, ...", "Previously, ...") was missed because the clause was split on commas. Commas no longer split clauses. (2) Attribute grounding failed for related word forms (owner/owned); grounding now accepts a shared long prefix.
+  - Admission injection heuristic also covers Banglish and Bengali-script instruction-override phrases (the author's multilingual safety interest). It is a heuristic, not a guarantee.
+  - The Forge SDK types `arguments` as an object, but the real API returned a JSON string in Gate 0; the adapter accepts both.
 - 2026-12-18 v1.1: Applied the external review (§0). Key changes: Evidence State with no single effective value; scope model with container defaults (partial pushback on strict "unknown never comparable"); comments excluded; authorize-before-context; attestation authz; claim admission pipeline; total decision table; receipts with fingerprint + issuance; committed generations; SQL inverted index; atomic budget; `check_answer` promoted to P0 with OVERSTATED; planner + simulation P1; Guru positioning; independent gold subset; no webtrigger; separate Demo Loader app; ≤ 4 concurrent agents.
 
 ---
