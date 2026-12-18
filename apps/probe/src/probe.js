@@ -124,3 +124,9 @@ export async function echoAction(payload, context) {
   await log('action', JSON.stringify({ keys: Object.keys(context ?? {}), hasAccountId: Boolean(context?.accountId), payload }));
   return JSON.stringify({ ok: true, contextKeys: Object.keys(context ?? {}), hasAccountId: Boolean(context?.accountId) });
 }
+
+// G0-4: a Jira event writes to SQL; the Confluence-side webtrigger reads it back.
+export async function onJiraEvent(event) {
+  await migrate().catch(() => {});
+  await log('jira-event', JSON.stringify({ type: event?.eventType, key: event?.issue?.key ?? null }));
+}

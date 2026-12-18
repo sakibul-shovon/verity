@@ -29,6 +29,11 @@ modules:
       events:
         - avi:confluence:created:page
         - avi:confluence:updated:page
+    - key: probe-jira-trigger
+      function: onJiraEvent
+      events:
+        - avi:jira:created:issue
+        - avi:jira:updated:issue
     - key: probe-install-trigger
       function: onInstall
       events:
@@ -77,6 +82,8 @@ modules:
       handler: probe.probe
     - key: onEvent
       handler: probe.onEvent
+    - key: onJiraEvent
+      handler: probe.onJiraEvent
     - key: onInstall
       handler: probe.onInstall
     - key: sweep
@@ -101,6 +108,11 @@ resources:
       entry: confluence-macro.jsx
       entry-2: confluence-global-settings.jsx
 app:
+  compatibility:
+    confluence:
+      required: true
+    jira:
+      required: false
   runtime:
     name: nodejs26.x
     memoryMB: 256

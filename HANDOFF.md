@@ -57,3 +57,9 @@ Phase 02 can start in parallel in a separate worktree.
 - Not yet tested: G0-3/4 (multi-app compatibility), 7b, 10, 11, 12, 13, 14, 15, 16, 17.
 - Webtrigger URL for the probe is **not** stored in the repo. Regenerate: `forge webtrigger create -f probe-wt -s shovonhackathon.atlassian.net -p Confluence -e development`.
 - Human steps pending: confirm billing in admin.atlassian.com; the second user (shovon.coder@gmail.com) accepts the invitation.
+
+## 2026-12-18 — Gate 0: topology decided = Plan A
+- G0-3 and G0-4 PASS. One app, Confluence required + Jira optional, one installation ID, shared SQL. Jira event → SQL row in ~1 s, readable from the Confluence side.
+- Test project `PAY` and issue `PAY-1` exist on the dev site (created via REST for the probe). Page `Verity probe page` was created for the event test. Delete or reuse them as demo data.
+- Migration procedure and other platform facts: `docs/gate0-results.md`.
+- Still open: G0-7b, 10, 11, 12, 13, 14, 15, 16, 17 (several need Rovo chat, the second user, or admin steps).

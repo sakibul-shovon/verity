@@ -73,8 +73,8 @@ Target dates (Bangladesh time):
 - [x] G0-1c Forge auth via gitignored .env (FORGE_EMAIL/FORGE_API_TOKEN); whoami OK
 - [x] G0-1d dev site `shovonhackathon.atlassian.net`; second user invited (acceptance pending)
 - [x] G0-2 probe app create → deploy → install (Confluence + Jira)
-- [ ] G0-3 multi-app compatibility (Confluence required, Jira optional)
-- [ ] G0-4 shared SQL across the Jira trigger and the Confluence resolver
+- [x] G0-3 multi-app compatibility: one installation ID, Jira connected: PASS
+- [x] G0-4 shared SQL across the Jira trigger and the Confluence resolver: PASS (Plan A confirmed)
 - [x] G0-5 requestJira from the Confluence context: 200
 - [x] G0-6 SQL migrations + conditional UPDATE affected-row count: PASS
 - [x] G0-7 page event ~1 s (G0-7b version events: not yet tested)

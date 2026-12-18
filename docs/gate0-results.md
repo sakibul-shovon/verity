@@ -7,8 +7,8 @@ Dates are 2026-12-18. **PASS** means verified by running it, not by reading docs
 |---|---|---|---|
 | G0-1 | Node, Forge CLI, login, site | PASS | Node 24.22.3, Forge CLI 16.2.0, auth via env vars (`.env`, gitignored). Developer Space `Verity` created by CLI. |
 | G0-2 | Create → deploy → install | PASS | Deploy needed 1 retry (transient upload timeout). Installed in Confluence and Jira. |
-| G0-3 | Multi-app compatibility | NOT TESTED | Probe was installed as two separate installations (Confluence, Jira), each with its own installation ID. The `app.compatibility` manifest block is untested. |
-| G0-4 | Shared SQL across products | NOT TESTED | Depends on G0-3. |
+| G0-3 | Multi-app compatibility | PASS | `app.compatibility` (Confluence required, Jira optional) deployed. After `forge install --upgrade` (Confluence) and `forge install -p Jira`, `forge install list` shows **one installation ID** with Jira connected under Confluence (required). |
+| G0-4 | Shared SQL across products | PASS | Created Jira issue PAY-1; the Jira `avi:jira:created:issue` trigger wrote a row ~1 s later, and the Confluence-installation webtrigger read that row back. **One shared database. Plan A is confirmed.** |
 | G0-5 | `requestJira` from the Confluence context | PASS | `asApp().requestJira('/rest/api/3/myself')` → 200 (app user). The Jira installation also existed, so this does not prove the Jira-not-installed case. |
 | G0-6 | SQL migration + conditional UPDATE | PASS | `migrationRunner` works. `UPDATE … WHERE spent + 60 <= cap` returned `affectedRows` 1, then 0. **Atomic budget reservation is viable.** |
 | G0-7 | Page event latency, duplicates | PASS | `avi:confluence:created:page` arrived ~1 s after creation. One delivery observed (a single sample, so duplicates are not ruled out; keep the dedupe table). |
@@ -26,6 +26,7 @@ Dates are 2026-12-18. **PASS** means verified by running it, not by reading docs
 | G0-18 | Page `ownerId` in the v2 response | PASS | Present in `GET /wiki/api/v2/pages`. |
 
 ## Facts learned (corrections to PLAN v1.1)
+0. **Topology decision: Plan A** (one app, Confluence required, Jira optional, shared SQL). Migration procedure: you cannot deploy an `app.compatibility` manifest while a non-required product still has an installation. Run `forge uninstall -p Jira`, deploy (`--approve MAJOR_VERSION_RULE`), `forge install --upgrade -p Confluence`, then `forge install -p Jira`.
 1. **Runtime** is `nodejs26.x` (Forge generated it). PLAN §14 said `nodejs24.x`.
 2. **`sql` module needs `engine: mysql`** (`sql: [{key: main, engine: mysql}]`). Found by `forge lint`.
 3. **Only the `webtrigger` module breaks "Runs on Atlassian"** (`forge eligibility`: "App is using a webtrigger module that can egress data"). `llm`, `sql`, `rovo:agent`, `rovo:mcp`, queues and triggers did not. This confirms ADR-12.
@@ -33,6 +34,6 @@ Dates are 2026-12-18. **PASS** means verified by running it, not by reading docs
 5. `forge create --template` names are not discoverable offline. `--preset` works (`confluence-macro-global-settings`). Edit the manifest by hand afterwards.
 6. `forge lint` requires `read:jira-user` for `GET /rest/api/3/myself`.
 7. Function timeouts (`timeoutSeconds`) are allowed only on consumer and scheduledTrigger functions.
-8. `forge install` of a single-app app into Jira and Confluence yields two separate installation IDs (separate storage). Whether `app.compatibility` merges them is the open question in G0-3/4.
+8. Without `app.compatibility`, installing into Jira and Confluence yields two separate installation IDs. With it, there is one ID and shared storage (G0-3/4).
 9. `forge deploy` can fail with a transient "underlying service call timed out"; retry.
 10. Billing: a Developer Space makes the creator its billing admin. Forge LLM has no free allowance. The site's Standard trial emails were not Forge charges, but the user should confirm in admin.atlassian.com → Billing.
