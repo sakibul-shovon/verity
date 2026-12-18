@@ -59,3 +59,18 @@ Phase 02 can start in parallel in a separate worktree.
   - R2 means "no usable value, or all usable values mutually incomparable". Mixed comparable/incomparable cases are handled by R12 (`incomparable_mixed`).
   - The parser leaves values with unknown nouns (e.g. "2 approvers") `unparsed`, which is conservative by design (PLAN §12.4).
 - Branches: `phase/01-gate0` (waiting on the Developer Space) and `phase/03-core-engine` (this one) are independent. PROGRESS.md will need a manual merge when both finish.
+
+## 2026-12-18 — Phase 03 Core engine COMPLETE
+**Exit criteria**
+- [x] Every PLAN §12 algorithm implemented and tested: values, scope, lifecycle, evidenceState, decide (R1–R12), admission, registry, planner, simulate, verifyAnswer, receipt, sentences, convert/{storage,adf}, generation.
+- [x] `npm run check` green: 94 tests, typecheck, eslint strict, prettier, manifest lint.
+- [x] Property tests INV-1, INV-3, INV-5, INV-6 and INV-7 (pure parts), INV-14, NFR-8. Stress: 100,000 runs each (`VERITY_PROP_RUNS=100000`). Negative controls confirmed they fail when the logic is broken.
+
+**Delivered:** `packages/core/src/*` (about 20 modules) with tests in `packages/core/test/`.
+**Deviations from PLAN:** recorded in PLAN §28 (decision log, 2026-12-18 Phase 03).
+**Notes for the next phases**
+- `admit()` takes a `Verifier` interface (A5). Phase 04 supplies the real one. The same module exports `extractValueSpans`.
+- `issueReceipt(assessment, issuanceId)` expects the caller to generate the random issuance id (core stays deterministic).
+- `simulateRelease` and `plan`/`withPlan` are ready for the gateway and the Jira panel.
+- Not in core by design: SQL, Forge APIs, the LLM, authz (Phase 04–06).
+**Next:** Phase 04 LLM layer (parallel with 08), then Phase 05 (needs Phase 01 to finish). Phase 01 is still open: it waits on the Rovo and MCP checks (G0-10, G0-11), the permission test (G0-12), and production deploy (G0-14).
