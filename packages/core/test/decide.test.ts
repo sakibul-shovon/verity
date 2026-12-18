@@ -210,3 +210,27 @@ describe('decision table (PLAN §12.5)', () => {
     expect(a.ruleId).toBe('R12');
   });
 });
+
+describe('attestation newer than a release (found live)', () => {
+  const att = { accountId: 'a', authzBasis: 'page_owner', expiresAt: '2027-03-01T00:00:00Z' };
+  const base = (attTime: string) => [
+    mk({ kind: 'DOCUMENTED', value: '100 rpm', src: 'cf:1', time: DOC_T }),
+    mk({ kind: 'WORK_COMPLETED', value: '500 rpm', src: 'jira:PAY-142', time: DONE_T }),
+    mk({ kind: 'RELEASE_RECORDED', value: '500 rpm', src: 'jira:PAY-142', time: REL_T }),
+    mk({ kind: 'ATTESTED', value: '100 rpm', src: 'att:1', time: attTime, attestation: att }),
+  ];
+
+  it('an owner attesting the old value after the release makes it CONFLICTED, not DOC_BEHIND (R8)', () => {
+    const a = assess(base('2026-12-18T00:00:00Z'));
+    expect(a.status).toBe('CONFLICTED');
+    expect(a.ruleId).toBe('R8');
+    expect(a.reasonCode).toBe('attested_vs_recorded');
+    expect(a.headline.value).toBeNull();
+  });
+
+  it('an attestation older than the release does not hide that the doc is behind (R5)', () => {
+    const a = assess(base('2026-12-12T00:00:00Z'));
+    expect(a.status).toBe('DOC_BEHIND');
+    expect(a.ruleId).toBe('R5');
+  });
+});

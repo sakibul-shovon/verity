@@ -7,6 +7,23 @@ import {
   type ClaimType,
 } from '@verity/core';
 import { kvs } from '@forge/kvs';
+import { systemEnv } from '../env.js';
+import { createAttestation } from '../gateway/authz.js';
+import { forgeVisibility } from '../gateway/forgeVisibility.js';
+import {
+  ask,
+  checkAnswer,
+  getClaim,
+  impact,
+  verifyReceipt,
+  type GatewayDeps,
+} from '../gateway/service.js';
+import { sqlGatewayStore } from '../gateway/sqlStore.js';
+import type { Visibility } from '../gateway/visibility.js';
+import { admit } from '@verity/core';
+import { extractClaims, makeVerifier } from '@verity/llm';
+import { sqlRepo } from '../sqlRepo.js';
+import { AliasIndex } from '../subjects.js';
 import { evidenceSummary } from './summary.js';
 import { loadEvidence } from '../evidenceLoader.js';
 import { runMigrations, sweep } from '../handlers.js';
@@ -30,6 +47,29 @@ const json = (body: unknown, statusCode = 200) => ({
 });
 
 const arg = (q: Record<string, string[] | undefined>, k: string): string | undefined => q[k]?.[0];
+
+/** A persona who can read everything except the sources listed in `hide` (dev only). */
+const persona = (hide: string[]): Visibility => ({
+  visibleSources: (refs) => Promise.resolve(new Set(refs.filter((r) => !hide.includes(r)))),
+});
+
+async function gateway(
+  q: Record<string, string[] | undefined>,
+): Promise<{ deps: GatewayDeps; principal: { accountId: string } | null }> {
+  const base = await buildDeps();
+  const hide = (arg(q, 'hide') ?? '').split(',').filter(Boolean);
+  const as = arg(q, 'as');
+  return {
+    deps: {
+      store: sqlGatewayStore,
+      visibility: persona(hide),
+      llm: base.llm,
+      env: systemEnv,
+      aliases: await AliasIndex.load(sqlRepo),
+    },
+    principal: as ? { accountId: as } : null,
+  };
+}
 
 export async function devApi(req: { queryParameters?: Record<string, string[] | undefined> }) {
   const q = req.queryParameters ?? {};
@@ -116,6 +156,80 @@ export async function devApi(req: { queryParameters?: Record<string, string[] | 
           missing: a.missing.map((m) => m.description),
           evidenceCount: evidence.length,
         });
+      }
+      case 'extract': {
+        // What the real model extracts from a text, and what admission decides about each claim.
+        const text = arg(q, 'text') ?? '';
+        const base = await buildDeps();
+        const ex = await extractClaims(base.llm, {
+          id: 'dev',
+          text,
+          headingPath: [],
+          pageTitle: '',
+        });
+        if (!ex.ok) return json({ ok: false, reason: ex.reason });
+        const out = [];
+        for (const c of ex.items) {
+          const r = await admit(
+            c,
+            { blockText: text, headingPath: [], pageTitle: '' },
+            makeVerifier(base.llm),
+          );
+          out.push({
+            modality: c.modality,
+            subject: c.subject_text,
+            attribute: c.attribute_text,
+            value: c.value_text,
+            quote: c.quote,
+            admission: r.outcome === 'admitted' ? 'admitted' : `${r.outcome}:${r.reason}`,
+          });
+        }
+        return json({ ok: true, cached: ex.cached, claims: out });
+      }
+      case 'vis': {
+        // Real request/response shape check of the platform visibility calls (asApp: no user exists here).
+        const refs = (arg(q, 'refs') ?? '').split(',').filter(Boolean);
+        return json({ visible: [...(await forgeVisibility('asApp').visibleSources(refs))] });
+      }
+      case 'ask': {
+        const g = await gateway(q);
+        return json(
+          await ask(g.deps, g.principal, {
+            question: arg(q, 'q') ?? '',
+            ...(arg(q, 'env') ? { environment: arg(q, 'env') as string } : {}),
+          }),
+        );
+      }
+      case 'check': {
+        const g = await gateway(q);
+        return json(await checkAnswer(g.deps, g.principal, { draft: arg(q, 'draft') ?? '' }));
+      }
+      case 'verify': {
+        const g = await gateway(q);
+        return json(await verifyReceipt(g.deps, g.principal, { receiptId: arg(q, 'id') ?? '' }));
+      }
+      case 'impact': {
+        const g = await gateway(q);
+        return json(
+          await impact(g.deps, g.principal, {
+            issueKey: arg(q, 'issue') ?? '',
+            simulateRelease: arg(q, 'simulate') === '1',
+          }),
+        );
+      }
+      case 'claim': {
+        const g = await gateway(q);
+        return json(await getClaim(g.deps, g.principal, { claimId: arg(q, 'id') ?? '' }));
+      }
+      case 'attest': {
+        const g = await gateway(q);
+        const [entityId = '', attributeId = ''] = (arg(q, 'subject') ?? '').split('|');
+        return json(
+          await createAttestation(g.deps, g.principal, {
+            subject: { entityId, attributeId },
+            value: arg(q, 'value') ?? '',
+          }),
+        );
       }
       case 'budgettest': {
         // Real-database concurrency check of the atomic reservation (INV-9). Uses a far-future hour bucket.

@@ -151,3 +151,57 @@ export function diffSnapshots(old: Snapshot, current: Snapshot): SnapshotDiff {
   if (changes.length === 0) changes.push('snapshot changed');
   return { status: 'CHANGED', changes };
 }
+
+/**
+ * Bundle receipts. One answer may cover several subjects; the receipt binds all of their snapshots.
+ * The fingerprint is order-independent (snapshots are sorted by subject and scope).
+ */
+export interface BundleSnapshot {
+  v: 2;
+  snapshots: Snapshot[];
+}
+
+export function buildBundle(assessments: readonly Assessment[]): BundleSnapshot {
+  const snapshots = assessments
+    .map(buildSnapshot)
+    .sort(
+      (a, b) =>
+        `${a.subject}|${a.requestedScope}`.localeCompare(`${b.subject}|${b.requestedScope}`) ||
+        canonicalJSON(a).localeCompare(canonicalJSON(b)),
+    );
+  return { v: 2, snapshots };
+}
+
+export function bundleFingerprint(bundle: BundleSnapshot): string {
+  return `vf_${hexToBase32(sha256Hex(canonicalJSON(bundle))).slice(0, 24)}`;
+}
+
+export function issueBundleReceipt(
+  assessments: readonly Assessment[],
+  issuanceId: string,
+): { receipt: Receipt; bundle: BundleSnapshot } {
+  const bundle = buildBundle(assessments);
+  return { receipt: { issuanceId, fingerprint: bundleFingerprint(bundle) }, bundle };
+}
+
+/** Compare a stored bundle with a recomputed one. Hidden items are reported without content. */
+export function diffBundles(old: BundleSnapshot, current: BundleSnapshot): SnapshotDiff {
+  if (bundleFingerprint(old) === bundleFingerprint(current))
+    return { status: 'STILL_VALID', changes: [] };
+  const key = (s: Snapshot): string => `${s.subject}|${s.requestedScope}`;
+  const now = new Map(current.snapshots.map((s) => [key(s), s]));
+  const changes: string[] = [];
+  for (const before of old.snapshots) {
+    const after = now.get(key(before));
+    if (after === undefined) {
+      changes.push(`${before.subject}: no evidence is available to you any more`);
+      continue;
+    }
+    const d = diffSnapshots(before, after);
+    changes.push(...d.changes.map((c) => `${before.subject}: ${c}`));
+  }
+  const oldKeys = new Set(old.snapshots.map(key));
+  for (const s of current.snapshots)
+    if (!oldKeys.has(key(s))) changes.push(`${s.subject}: new subject`);
+  return { status: 'CHANGED', changes: changes.length > 0 ? changes : ['snapshot changed'] };
+}

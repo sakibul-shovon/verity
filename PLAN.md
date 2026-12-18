@@ -1361,6 +1361,15 @@ Rules: real product only; 1080p; no copyrighted music; receipt ids visible.
   - **Budget caps use `LEAST`:** an admin can lower a cap, never raise it; raising the hard maxima in code needs a manual reset of `llm_budget`.
   - **Observed cost:** all extraction calls of the whole phase (about 25 calls on the real model) cost 4,757 micro-USD (about 0.5 US cents).
   - The full event path (Jira update → trigger → queue → consumer → Forge LLM → SQL) ran by itself on the dev site, without the harness.
+- 2026-12-18 Phase 06 deviations and findings:
+  - **Principal** is `context.accountId` if present, otherwise the platform is asked (`asUser` GET /myself, scope `read:jira-user`); if both fail the request is denied. So the gateway does not depend on the open question G0-10.
+  - **Question must name the system** (PERM-03): sharing only a property word ("timeout") with a subject is not enough; answering about the wrong system is worse than "unknown".
+  - **Attestation rules added:** the attested value must have the same type as the documented value (a rate for a rate); the environment defaults to the documented one; an attestation is visible only to users who can see its basis source.
+  - **Decision table:** R5 no longer applies when a fresh attestation newer than the release contradicts it; that is CONFLICTED (R8, `attested_vs_recorded`). Found live: an owner attested the old value after a release and the status still said "doc behind". INV-14 re-verified with 200,000 runs.
+  - **Draft checking:** an explicit lifecycle phrase ("has been released", "is completed", "will be") is checked against the matching level even when admission was cautious or the model labelled the statement historical. Injection never qualifies.
+  - **Rovo agent prompt** is inline in the manifest (not a `resource:` file). Action descriptions are limited to 255 characters (manifest lint).
+  - **Not verifiable without a user:** `asUser` reads, `context` contents of an action, MCP exposure and Rovo invocation. The dev harness simulates personas over the real SQL store and model; the asApp variant of the visibility calls verified the real request and response shapes.
+  - Impact of an issue that is visible but not indexed returns `found: true` with no subjects; a hidden or nonexistent issue returns `found: false`. Both are required for "no existence oracle" and hold when the real platform decides visibility.
 - 2026-12-18 v1.1: Applied the external review (§0). Key changes: Evidence State with no single effective value; scope model with container defaults (partial pushback on strict "unknown never comparable"); comments excluded; authorize-before-context; attestation authz; claim admission pipeline; total decision table; receipts with fingerprint + issuance; committed generations; SQL inverted index; atomic budget; `check_answer` promoted to P0 with OVERSTATED; planner + simulation P1; Guru positioning; independent gold subset; no webtrigger; separate Demo Loader app; ≤ 4 concurrent agents.
 
 ---

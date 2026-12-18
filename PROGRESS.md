@@ -39,7 +39,7 @@
 | 03 | Core engine (pure TypeScript) | DONE | 02 | 04, 08 | — |
 | 04 | LLM layer & retrieval | DONE | 02 | 03, 08 | — |
 | 05 | Forge ingestion pipeline | DONE | 01, 03, 04 | 08 | **C1** |
-| 06 | Gateway, Rovo agent & MCP | TODO | 05 | 07 | — |
+| 06 | Gateway, Rovo agent & MCP | IN PROGRESS | 05 | 07 | — |
 | 07 | User interface (UI Kit) | TODO | 05 (stubs from 02) | 06 | **C2** (with 06) |
 | 08 | Evaluation & seed data | TODO | 02 (V system needs 03+04) | 03, 04, 05 | — |
 | 09 | Hardening, demo loader & release | TODO | 06, 07, 08 | — | **C3** |
@@ -157,14 +157,14 @@ Target dates (Bangladesh time):
 ---
 
 ## Phase 06 — Gateway, Rovo agent & MCP
-**Status:** TODO · **Plan refs:** §9.4, §11, §12.9–12.12, §14 · **Parallel with:** 07
-- [ ] `security/principal.ts` (fail closed), `visibility.ts` (asUser batch), `authz.ts` (attestors, admins)
-- [ ] Authorize-before-context query pipeline
-- [ ] Actions: verity-ask, verity-check-answer, verity-verify-receipt, verity-impact, verity-get-claim
-- [ ] Receipts issuance + issuer-only verify
-- [ ] `rovo:agent` + `prompt.md`; `rovo:mcp` + `app.rovo` (per Gate 0 results)
-- [ ] PERM-01..12, AUTHZ-01..06 tests (live, 2 users)
-- [ ] Claude Code via MCP returns an AnswerBundle + receipt
+**Status:** IN PROGRESS · code complete; live Rovo / MCP / `asUser` verification pending (human admin steps) · **Plan refs:** §9.4, §11, §12.9–12.12, §14 · **Parallel with:** 07
+- [x] `gateway/principal.ts` (fail closed; falls back to asking the platform who the user is), `forgeVisibility.ts` (asUser batch; request/response shapes verified live with asApp), `authz.ts` (attestors) · **`asUser` itself is not verified live** (needs a real user invocation)
+- [x] Authorize-before-context query pipeline (`gateway/service.ts`); verified live over the real SQL store and real model with persona visibility
+- [x] Actions: verity-ask, verity-check-answer, verity-verify-receipt, verity-impact, verity-get-claim (handlers + manifest; exercised live through the dev harness)
+- [x] Receipts issuance + issuer-only verify (live: CHANGED with reasons; another user and an unknown id both get NOT_FOUND)
+- [x] `rovo:agent` (inline prompt) + `rovo:mcp` + `app.rovo` deployed and installed; main app eligible for Runs on Atlassian · **not yet exercised from Rovo chat or an MCP client**
+- [~] PERM-01..12 and AUTHZ-01..09: 21 offline tests green (two personas). Live with two real accounts: NOT done (needs the second user to invoke an action)
+- [ ] Claude Code via MCP returns an AnswerBundle + receipt (**human step:** admin → Apps → Connected apps → verity-main → enable tools; then `/mcp` in Claude Code)
 
 **Exit criteria:** every action works on the dev site; permission suite shows 0 disclosures observed.
 

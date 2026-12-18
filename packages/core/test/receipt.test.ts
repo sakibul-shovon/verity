@@ -64,3 +64,30 @@ describe('trust receipts (PLAN §12.12)', () => {
     expect(diffSnapshots(s, s)).toEqual({ status: 'STILL_VALID', changes: [] });
   });
 });
+
+describe('bundle receipts', () => {
+  const a = () =>
+    assess([
+      mk({ kind: 'DOCUMENTED', value: '100 rpm', src: 'cf:1', time: '2026-11-01T00:00:00Z' }),
+      mk({ kind: 'WORK_COMPLETED', value: '500 rpm', src: 'jira:A', time: '2026-12-10T00:00:00Z' }),
+    ]);
+
+  it('is order-independent and stable', async () => {
+    const { issueBundleReceipt } = await import('../src/receipt.js');
+    const x = a();
+    const y = assess([mk({ kind: 'DOCUMENTED', value: '30 seconds', src: 'cf:2' })]);
+    const one = issueBundleReceipt([x, y], 'vr_1').receipt.fingerprint;
+    const two = issueBundleReceipt([y, x], 'vr_2').receipt.fingerprint;
+    expect(one).toBe(two);
+  });
+
+  it('reports a changed subject and a vanished subject without leaking hidden content', async () => {
+    const { buildBundle, diffBundles } = await import('../src/receipt.js');
+    const before = buildBundle([a()]);
+    expect(diffBundles(before, before)).toEqual({ status: 'STILL_VALID', changes: [] });
+    const gone = diffBundles(before, buildBundle([]));
+    expect(gone.status).toBe('CHANGED');
+    expect(gone.changes.join(' ')).toMatch(/no evidence is available to you/);
+    expect(gone.changes.join(' ')).not.toMatch(/500/);
+  });
+});

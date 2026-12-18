@@ -7,7 +7,8 @@ import { DEFAULT_SETTINGS, type Settings } from '../ts/settings.js';
 import type { Fetched, Sources } from '../ts/sources.js';
 
 export const NOW = '2026-12-20T12:00:00Z';
-export const env: Env = { now: () => NOW, uuid: () => 'uuid-1' };
+let uuidCounter = 0;
+export const env: Env = { now: () => NOW, uuid: () => `uuid-${String(++uuidCounter)}` };
 
 /** Routes by tool name; each handler returns the tool arguments object for that call. */
 export class RoutingClient implements LLMClient {
