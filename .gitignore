@@ -33,3 +33,6 @@ Thumbs.db
 # logs
 *.log
 npm-debug.log*
+
+# local credential notes (never commit)
+api.md

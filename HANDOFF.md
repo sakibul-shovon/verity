@@ -42,3 +42,11 @@ Phase 02 can start in parallel in a separate worktree.
 - Note: Git Bash sessions may need `export PATH="/c/Program Files/nodejs:/c/Users/sakib/AppData/Roaming/npm:$PATH"` until the terminal restarts.
 - Blocked on human: G0-1c `forge login` (Atlassian API token), G0-1d dev site via the Codegeist link + invite a 2nd user.
 - Next: once logged in, create the probe app in `apps/probe/` and run G0-2 … G0-18.
+- 2026-12-18 update: G0-1c PASS. Forge auth works via env vars from the gitignored `.env`.
+  Load with `set -a; . ./.env; set +a` (Git Bash). `forge whoami` → Sakibul Hassan Shovon.
+- BLOCKER: Developer Space.
+  - `forge developer-spaces create` → "already exists for vendorId".
+  - `list` → [] (GraphQL details: "Developer space not found" for id 64597a1c-…).
+  - `forge create` → DEVELOPER_SPACE_NOT_ACCESSIBLE.
+  - Likely needs the space setup completed in the browser (developer console: terms / billing transaction account).
+  - Human action: https://developer.atlassian.com/console/myapps/

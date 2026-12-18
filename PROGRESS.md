@@ -67,10 +67,10 @@ Target dates (Bangladesh time):
 ---
 
 ## Phase 01 — Environment & Gate 0 platform probes
-**Status:** IN PROGRESS · **Plan refs:** §23, §9.5 · **Blockers:** waiting on human steps G0-1c (forge login) and G0-1d (dev site + 2nd user)
+**Status:** IN PROGRESS · **Plan refs:** §23, §9.5 · **Blockers:** Developer Space not accessible (complete setup in developer console); G0-1d dev site + 2nd user (human)
 - [x] G0-1a Node ≥ 24.22.1 installed: v24.22.3 via winget (OpenJS.NodeJS.24)
 - [x] G0-1b Forge CLI installed: 16.2.0 (known `forge tunnel` bug with Custom UI `tunnel.port`; we use UI Kit)
-- [ ] G0-1c **[human]** `forge login` with an Atlassian API token
+- [x] G0-1c Forge auth via gitignored .env (FORGE_EMAIL/FORGE_API_TOKEN); whoami OK
 - [ ] G0-1d **[human]** free developer site created (Codegeist link); second user invited
 - [ ] G0-2 probe app create → deploy → install (byline renders)
 - [ ] G0-3 multi-app compatibility (Confluence required, Jira optional)
