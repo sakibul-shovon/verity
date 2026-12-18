@@ -1,0 +1,35 @@
+# dependencies & build
+node_modules/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+.turbo/
+
+# forge
+.forge/
+apps/*/node_modules/
+
+# vendored copies (scripts/sync-core.mjs)
+apps/forge/src/vendor/
+
+# env & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# eval raw scratch (committed results live in packages/eval/results/<date>/)
+packages/eval/.cache/
+
+# os / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# logs
+*.log
+npm-debug.log*

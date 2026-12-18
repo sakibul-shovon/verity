@@ -1,0 +1,11 @@
+
+# <type>(<scope>): <imperative summary, max 72 chars, no period>
+#
+# <body: what changed and why; wrap at 72>
+#
+# Refs: PLAN §<section>; Phase <NN>
+#
+# type : feat | fix | test | refactor | perf | docs | build | ci | chore | revert
+# scope: core | llm | forge | ui | eval | seed | security | infra | docs | progress | plan
+# Rules: one logical change; tests with code; NO AI/agent/tool attribution,
+#        NO Co-Authored-By trailers for agents, NO "Generated with" lines.
