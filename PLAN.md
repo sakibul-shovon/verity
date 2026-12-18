@@ -1334,6 +1334,15 @@ Rules: real product only; 1080p; no copyrighted music; receipt ids visible.
 **Decision log:**
 - 2026-12-18: Concept: lifecycle-aware evidence layer (Verity).
 - 2026-12-18: Marketplace bonus dropped (link sharing).
+- 2026-12-18 Phase 03 deviations from v1.1 (found while implementing and testing the core):
+  - Policy is a typed constant in `core/src/policy.ts`, not `policy/default.v1.json`.
+  - R4 flags a disagreement within one group (documented / attested / recorded) regardless of source: a page that contradicts itself is a conflict. The totality test needs it.
+  - R2 means "no usable value, or every pair of usable values incomparable". Mixed comparable/incomparable sets end in R12 (`incomparable_mixed`).
+  - All cross-level rules compare every usable entry pairwise. Comparing against one "latest" entry hid disagreements (found by the INV-14 property test).
+  - Answer verification: a draft stating the *documented* value while status is DOC_BEHIND is CONTESTED; while CHANGE_IN_PROGRESS it is SUPPORTED. §12.9 did not specify these two cases.
+  - The value parser keeps values with unknown nouns (for example "2 approvers") `unparsed` and therefore incomparable (precision over recall).
+  - Core hashing is a pure SHA-256 (`core/src/hash.ts`), verified against node:crypto; core may not import node:* (lint rule).
+  - Admission order: the injection heuristic runs right after the verbatim anchor (cheap and safe), before value grounding.
 - 2026-12-18 v1.1: Applied the external review (§0). Key changes: Evidence State with no single effective value; scope model with container defaults (partial pushback on strict "unknown never comparable"); comments excluded; authorize-before-context; attestation authz; claim admission pipeline; total decision table; receipts with fingerprint + issuance; committed generations; SQL inverted index; atomic budget; `check_answer` promoted to P0 with OVERSTATED; planner + simulation P1; Guru positioning; independent gold subset; no webtrigger; separate Demo Loader app; ≤ 4 concurrent agents.
 
 ---

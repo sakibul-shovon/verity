@@ -36,7 +36,7 @@
 | 00 | Repository & governance bootstrap | DONE | — | — | — |
 | 01 | Environment & Gate 0 platform probes | TODO | 00 | 02 | topology decided |
 | 02 | Monorepo foundations & frozen contracts | DONE | 00 | 01 | **C0** |
-| 03 | Core engine (pure TypeScript) | TODO | 02 | 04, 08 | — |
+| 03 | Core engine (pure TypeScript) | DONE | 02 | 04, 08 | — |
 | 04 | LLM layer & retrieval | TODO | 02 | 03, 08 | — |
 | 05 | Forge ingestion pipeline | TODO | 01, 03, 04 | 08 | **C1** |
 | 06 | Gateway, Rovo agent & MCP | TODO | 05 | 07 | — |
@@ -111,17 +111,17 @@ Target dates (Bangladesh time):
 ---
 
 ## Phase 03 — Core engine (pure TypeScript)
-**Status:** TODO · **Plan refs:** §12 · **Parallel with:** 04, 08
-- [ ] `values.ts` typed parsers + compare (rate, duration, size, percent, currency, count, version, date, boolean, enum, identity; qualifiers)
-- [ ] `scope.ts` scope model + container default + comparability
-- [ ] `lifecycle.ts` evidence kinds from WorkLifecycle (incl. abandoned/elsewhere/irrelevant, revert)
-- [ ] `evidenceState.ts` level partition, staleness
-- [ ] `decide.ts` decision table R1–R12 + modifiers; **totality property test (INV-14)**
-- [ ] `admission.ts` steps 1–9 (verifier injected as an interface)
-- [ ] `registry.ts` alias matching order
-- [ ] `planner.ts`, `simulate.ts`, `verifyAnswer.ts`, `receipt.ts`, `sentences.ts`
-- [ ] `convert/storage.ts`, `convert/adf.ts` (block ids, heading paths)
-- [ ] Property tests INV-1, 3, 5, 6 (pure part), 7 (pure part), 14; ≥ 90% coverage on decide/scope/lifecycle/admission
+**Status:** DONE · **Plan refs:** §12 · **Parallel with:** 04, 08
+- [x] `values.ts` typed parsers + compare (rate, duration, size, percent, currency, count, version, date, boolean, enum, identity; qualifiers)
+- [x] `scope.ts` scope model + container default + comparability
+- [x] `lifecycle.ts` evidence kinds from WorkLifecycle (incl. abandoned/elsewhere/irrelevant, revert)
+- [x] `evidenceState.ts` level partition, staleness
+- [x] `decide.ts` decision table R1–R12 + modifiers; **totality property test (INV-14)**
+- [x] `admission.ts` steps 1–9 (verifier injected as an interface)
+- [x] `registry.ts` alias matching order
+- [x] `planner.ts`, `simulate.ts`, `verifyAnswer.ts`, `receipt.ts`, `sentences.ts`
+- [x] `convert/storage.ts`, `convert/adf.ts` (block ids, heading paths)
+- [x] Property tests INV-1, 3, 5, 6 (pure part), 7 (pure part), 14; coverage measured (lines): decide 98.8%, scope 100%, lifecycle 100%, admission 98.8%; core total 98.1%
 
 **Exit criteria:** every §12 algorithm is implemented and tested; `npm run check` green.
 
