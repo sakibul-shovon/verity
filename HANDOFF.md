@@ -35,3 +35,13 @@ Format: `## YYYY-MM-DD HH:MM BST — <agent/workstream>` then Done / Next / Bloc
 
 **Next phase:** 01 Environment & Gate 0. First task: G0-1a upgrade Node to >= 24.22.1.
 Phase 02 can start in parallel in a separate worktree.
+
+## 2026-12-18 — Phase 02 Monorepo foundations & frozen contracts COMPLETE
+**Exit criteria**
+- [x] `npm run check` green on a clean install (typecheck, eslint strict, prettier, vitest, lint-manifest).
+- [x] `contracts.ts` copied verbatim from PLAN §13.3 and frozen (C0). Change requests go through HANDOFF.md → lead.
+- [x] Guards verified with negative tests: lint-manifest rejects webtrigger / external egress / write scopes; eslint rejects `@forge/*` and `node:*` imports in packages/core.
+
+**Delivered:** root tooling (TS strict + exactOptionalPropertyTypes, eslint flat config, prettier, vitest, fast-check), workspaces `packages/{core,llm,seed,eval}`, placeholders `apps/{forge,probe,demo-loader}`, `core/src/{contracts,cues}.ts` + tests, `scripts/{check,lint-manifest}.mjs`.
+**Notes:** zod 4.x is installed (core's only runtime dependency). Workspaces cover `packages/*` only for now; apps get package.json in Phase 01/05. Decision-table rule ids live in `RuleId`; the table itself is implemented in Phase 03.
+**Next phase:** 03 Core engine (parallel with 04, 08). First task: `values.ts`.

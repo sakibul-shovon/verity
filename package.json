@@ -1,0 +1,33 @@
+{
+  "name": "verity",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Lifecycle-aware evidence and answer verification for AI agents on Atlassian",
+  "type": "module",
+  "engines": {
+    "node": ">=24.22.1"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "typecheck": "tsc -b packages/core packages/llm packages/seed packages/eval",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:inv": "vitest run --testNamePattern INV-",
+    "test:adv": "vitest run --testNamePattern ADV-",
+    "lint:manifest": "node scripts/lint-manifest.mjs",
+    "check": "node scripts/check.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "fast-check": "^5.0.1",
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
+  }
+}
