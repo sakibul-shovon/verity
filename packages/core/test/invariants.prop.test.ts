@@ -105,6 +105,14 @@ describe('ingestion decision (pure part of INV-6 and INV-7)', () => {
     expect(isNewerVersion('jira', '2026-12-20T08:00:00Z', '2026-12-20T09:00:00Z')).toBe(false);
     expect(isNewerVersion('jira', 'garbage', '2026-12-20T09:00:00Z')).toBe(false);
     expect(isNewerVersion('confluence', 'x', '3')).toBe(false);
+    // A release changes only the digest: same timestamp, different digest is newer; older is never newer.
+    expect(isNewerVersion('jira', '2026-12-20T09:00:00Z|r1', '2026-12-20T09:00:00Z|r0')).toBe(true);
+    expect(isNewerVersion('jira', '2026-12-20T09:00:00Z|r1', '2026-12-20T09:00:00Z|r1')).toBe(
+      false,
+    );
+    expect(isNewerVersion('jira', '2026-12-20T08:00:00Z|r9', '2026-12-20T09:00:00Z|r0')).toBe(
+      false,
+    );
     expect(isNewerVersion('confluence', '1', null)).toBe(true);
   });
 });

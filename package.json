@@ -8,10 +8,11 @@
     "node": ">=24.22.1"
   },
   "workspaces": [
-    "packages/*"
+    "packages/*",
+    "apps/forge/tsconfig.build.json"
   ],
   "scripts": {
-    "typecheck": "tsc -b packages/core packages/llm packages/seed packages/eval",
+    "typecheck": "tsc -b packages/core packages/llm packages/seed packages/eval apps/forge/tsconfig.build.json",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
@@ -19,11 +20,13 @@
     "test:inv": "vitest run --testNamePattern INV-",
     "test:adv": "vitest run --testNamePattern ADV-",
     "lint:manifest": "node scripts/lint-manifest.mjs",
-    "check": "node scripts/check.mjs"
+    "check": "node scripts/check.mjs",
+    "build:forge": "node scripts/build-forge.mjs"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
     "@vitest/coverage-v8": "^5.1.2",
+    "esbuild": "^0.28.2",
     "eslint": "^10.17.0",
     "fast-check": "^5.0.1",
     "prettier": "^3.10.3",
