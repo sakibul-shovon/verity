@@ -50,3 +50,10 @@ Phase 02 can start in parallel in a separate worktree.
   - `forge create` → DEVELOPER_SPACE_NOT_ACCESSIBLE.
   - Likely needs the space setup completed in the browser (developer console: terms / billing transaction account).
   - Human action: https://developer.atlassian.com/console/myapps/
+
+## 2026-12-18 — Phase 01 Gate 0: first results
+- Developer Space `Verity` created; probe app deployed and installed in Confluence + Jira. Full table: `docs/gate0-results.md`.
+- PASS: G0-1, 2, 5, 6, 7, 8, 9, 18. **The biggest risk (Forge LLM with forced tool calls) works.**
+- Not yet tested: G0-3/4 (multi-app compatibility), 7b, 10, 11, 12, 13, 14, 15, 16, 17.
+- Webtrigger URL for the probe is **not** stored in the repo. Regenerate: `forge webtrigger create -f probe-wt -s shovonhackathon.atlassian.net -p Confluence -e development`.
+- Human steps pending: confirm billing in admin.atlassian.com; the second user (shovon.coder@gmail.com) accepts the invitation.

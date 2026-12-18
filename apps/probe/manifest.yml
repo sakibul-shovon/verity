@@ -1,0 +1,113 @@
+modules:
+  macro:
+    - key: confluence-macro
+      resource: main-ui-kit/entry
+      render: native
+      resolver:
+        function: resolver
+      title: Macro
+  confluence:globalSettings:
+    - key: confluence-global-settings
+      resource: main-ui-kit/entry-2
+      render: native
+      resolver:
+        function: resolver-2
+      title: Global settings
+  webtrigger:
+    - key: probe-wt
+      function: probe
+  llm:
+    - key: probe-llm
+      model:
+        - claude
+  sql:
+    - key: main
+      engine: mysql
+  trigger:
+    - key: probe-page-trigger
+      function: onEvent
+      events:
+        - avi:confluence:created:page
+        - avi:confluence:updated:page
+    - key: probe-install-trigger
+      function: onInstall
+      events:
+        - avi:forge:installed:app
+        - avi:forge:upgraded:app
+  scheduledTrigger:
+    - key: probe-sweep
+      function: sweep
+      interval: fiveMinute
+  consumer:
+    - key: probe-consumer
+      queue: probe-queue
+      function: consumer
+  action:
+    - key: probe-echo
+      name: Probe echo
+      function: echoAction
+      actionVerb: GET
+      description: Returns which context keys the platform passes to an action.
+      inputs:
+        question:
+          title: Question
+          type: string
+          required: false
+          description: Anything
+  rovo:agent:
+    - key: probe-agent
+      name: Verity Probe
+      description: Probe agent for Gate 0
+      prompt: You are a probe. When asked anything, call the probe-echo action and report its result verbatim.
+      conversationStarters:
+        - Run the probe
+      actions:
+        - probe-echo
+  rovo:mcp:
+    - key: probe-mcp
+      name: Verity Probe
+      tools:
+        - probe-echo
+  function:
+    - key: resolver
+      handler: confluence-macro.handler
+    - key: resolver-2
+      handler: confluence-global-settings.handler
+    - key: probe
+      handler: probe.probe
+    - key: onEvent
+      handler: probe.onEvent
+    - key: onInstall
+      handler: probe.onInstall
+    - key: sweep
+      handler: probe.sweep
+    - key: consumer
+      handler: probe.consumer
+      timeoutSeconds: 120
+    - key: echoAction
+      handler: probe.echoAction
+permissions:
+  scopes:
+    - read:page:confluence
+    - read:space:confluence
+    - read:confluence-content.summary
+    - read:jira-work
+    - read:jira-user
+    - storage:app
+resources:
+  - key: main-ui-kit
+    path: src/frontend/main-ui-kit
+    entry:
+      entry: confluence-macro.jsx
+      entry-2: confluence-global-settings.jsx
+app:
+  runtime:
+    name: nodejs26.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/3f12dec0-3c73-4cec-9afc-028eb4bcd169
+  rovo:
+    tag: vprobe
+    description: Gate 0 probe for Verity
+    keywords:
+      - probe

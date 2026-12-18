@@ -67,19 +67,19 @@ Target dates (Bangladesh time):
 ---
 
 ## Phase 01 — Environment & Gate 0 platform probes
-**Status:** IN PROGRESS · **Plan refs:** §23, §9.5 · **Blockers:** Developer Space not accessible (complete setup in developer console); G0-1d dev site + 2nd user (human)
+**Status:** IN PROGRESS · **Plan refs:** §23, §9.5 · **Blockers:** none hard. Remaining tests need Rovo chat / MCP OAuth / second-user acceptance (see docs/gate0-results.md)
 - [x] G0-1a Node ≥ 24.22.1 installed: v24.22.3 via winget (OpenJS.NodeJS.24)
 - [x] G0-1b Forge CLI installed: 16.2.0 (known `forge tunnel` bug with Custom UI `tunnel.port`; we use UI Kit)
 - [x] G0-1c Forge auth via gitignored .env (FORGE_EMAIL/FORGE_API_TOKEN); whoami OK
-- [ ] G0-1d **[human]** free developer site created (Codegeist link); second user invited
-- [ ] G0-2 probe app create → deploy → install (byline renders)
+- [x] G0-1d dev site `shovonhackathon.atlassian.net`; second user invited (acceptance pending)
+- [x] G0-2 probe app create → deploy → install (Confluence + Jira)
 - [ ] G0-3 multi-app compatibility (Confluence required, Jira optional)
 - [ ] G0-4 shared SQL across the Jira trigger and the Confluence resolver
-- [ ] G0-5 `requestJira` from the Confluence context (only if G0-3/4 fail)
-- [ ] G0-6 SQL migrations + conditional UPDATE affected-row count
-- [ ] G0-7 product-event latency & duplicates · G0-7b version release events
-- [ ] G0-8 consumer 900 s + queue concurrency key
-- [ ] G0-9 Forge LLM Haiku 5.5 forced tool call + `usage`
+- [x] G0-5 requestJira from the Confluence context: 200
+- [x] G0-6 SQL migrations + conditional UPDATE affected-row count: PASS
+- [x] G0-7 page event ~1 s (G0-7b version events: not yet tested)
+- [x] G0-8 queue + consumer: PASS (900 s timeout untested)
+- [x] G0-9 Forge LLM Haiku 5.5 forced tool call + usage: PASS
 - [ ] G0-10 Rovo enabled; agent → action; `context.accountId` present
 - [ ] G0-11 `rovo:mcp` + `app.rovo`; Claude Code connects; tool call works
 - [ ] G0-12 asUser batch visibility excludes restricted page/issue (2 users)
@@ -88,7 +88,7 @@ Target dates (Bangladesh time):
 - [ ] G0-15 Forge bundler resolves workspace packages
 - [ ] G0-16 Atlassian Rovo MCP server works from Claude (comparative baseline)
 - [ ] G0-17 server-side Confluence-admin check method
-- [ ] G0-18 page `ownerId` in the v2 response
+- [x] G0-18 page ownerId in the v2 response: PASS
 - [ ] Results table written to `docs/gate0-results.md`; topology (Plan A/B/C) recorded in PLAN.md §28
 
 **Exit criteria:** every G0 item is PASS or FAIL with notes, the topology is chosen, and the fallbacks are written into PLAN.md §28.
