@@ -87,3 +87,44 @@ describe('ADF conversion', () => {
     expect(adfToText({ type: 'doc', content: [{ type: 'paragraph' }] })).toBe('');
   });
 });
+
+describe('ADF inline nodes', () => {
+  it('renders mentions, emoji, links and hard breaks as text', () => {
+    const doc = {
+      type: 'doc',
+      content: [
+        {
+          type: 'paragraph',
+          content: [
+            { type: 'mention', attrs: { text: '@Atlas' } },
+            { type: 'text', text: ' owns ' },
+            { type: 'emoji', attrs: { shortName: ':rocket:' } },
+            { type: 'hardBreak' },
+            { type: 'inlineCard', attrs: { url: 'https://example.test/x' } },
+          ],
+        },
+        {
+          type: 'table',
+          content: [
+            {
+              type: 'tableRow',
+              content: [
+                {
+                  type: 'tableCell',
+                  content: [{ type: 'paragraph', content: [{ type: 'text', text: 'Team' }] }],
+                },
+                {
+                  type: 'tableCell',
+                  content: [{ type: 'paragraph', content: [{ type: 'text', text: 'Atlas' }] }],
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    };
+    const blocks = adfToBlocks(doc);
+    expect(blocks[0]?.text).toBe('@Atlas owns :rocket: https://example.test/x');
+    expect(blocks[1]?.text).toBe('Team | Atlas');
+  });
+});

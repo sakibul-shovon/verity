@@ -111,7 +111,7 @@ Target dates (Bangladesh time):
 ---
 
 ## Phase 03 — Core engine (pure TypeScript)
-**Status:** DONE· **Plan refs:** §12 · **Parallel with:** 04, 08
+**Status:** DONE · **Plan refs:** §12 · **Parallel with:** 04, 08
 - [x] `values.ts` typed parsers + compare (rate, duration, size, percent, currency, count, version, date, boolean, enum, identity; qualifiers)
 - [x] `scope.ts` scope model + container default + comparability
 - [x] `lifecycle.ts` evidence kinds from WorkLifecycle (incl. abandoned/elsewhere/irrelevant, revert)
@@ -121,7 +121,7 @@ Target dates (Bangladesh time):
 - [x] `registry.ts` alias matching order
 - [x] `planner.ts`, `simulate.ts`, `verifyAnswer.ts`, `receipt.ts`, `sentences.ts`
 - [x] `convert/storage.ts`, `convert/adf.ts` (block ids, heading paths)
-- [x] Property tests INV-1, 3, 5, 6 (pure part), 7 (pure part), 14; ≥ 90% coverage on decide/scope/lifecycle/admission
+- [x] Property tests INV-1, 3, 5, 6 (pure part), 7 (pure part), 14; coverage measured (lines): decide 98.8%, scope 100%, lifecycle 100%, admission 98.8%; core total 98.1%
 
 **Exit criteria:** every §12 algorithm is implemented and tested; `npm run check` green.
 

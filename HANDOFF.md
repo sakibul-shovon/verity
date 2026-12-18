@@ -74,3 +74,4 @@ Phase 02 can start in parallel in a separate worktree.
 - `simulateRelease` and `plan`/`withPlan` are ready for the gateway and the Jira panel.
 - Not in core by design: SQL, Forge APIs, the LLM, authz (Phase 04–06).
 **Next:** Phase 04 LLM layer (parallel with 08), then Phase 05 (needs Phase 01 to finish). Phase 01 is still open: it waits on the Rovo and MCP checks (G0-10, G0-11), the permission test (G0-12), and production deploy (G0-14).
+- Correction (same day): the coverage box was first ticked without measuring. Measuring showed `lifecycle.ts` at 0% (no tests). Tests were added; the real numbers are in PROGRESS.md. Run coverage with `npx vitest run --coverage --coverage.include="packages/core/src/**"` (`@vitest/coverage-v8` is installed).
