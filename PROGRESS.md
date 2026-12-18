@@ -38,7 +38,7 @@
 | 02 | Monorepo foundations & frozen contracts | DONE | 00 | 01 | **C0** |
 | 03 | Core engine (pure TypeScript) | DONE | 02 | 04, 08 | — |
 | 04 | LLM layer & retrieval | DONE | 02 | 03, 08 | — |
-| 05 | Forge ingestion pipeline | TODO | 01, 03, 04 | 08 | **C1** |
+| 05 | Forge ingestion pipeline | DONE | 01, 03, 04 | 08 | **C1** |
 | 06 | Gateway, Rovo agent & MCP | TODO | 05 | 07 | — |
 | 07 | User interface (UI Kit) | TODO | 05 (stubs from 02) | 06 | **C2** (with 06) |
 | 08 | Evaluation & seed data | TODO | 02 (V system needs 03+04) | 03, 04, 05 | — |
@@ -142,15 +142,15 @@ Target dates (Bangladesh time):
 ---
 
 ## Phase 05 — Forge ingestion pipeline
-**Status:** TODO · **Plan refs:** §9.2, §9.3, §13.1, §15, §24 · **Checkpoint:** C1
-- [ ] SQL migrations (all §13.1 tables) via a consumer on install
-- [ ] Triggers: pages, issues (Plan A) / poller (Plan B), versions (if G0-7b), install
-- [ ] Queue `ingest` with per-source concurrency; dedupe table
-- [ ] Generation write + single-statement commit + GC in the sweep
-- [ ] Confluence & Jira adapters (no comments); live/indexed versions; deletion
-- [ ] Atomic budget repo (SQL reservations, caps, stale-reservation release); kill switch (env + KVS)
-- [ ] REL-01..07, COST-01..04 tests
-- [ ] **C1 on the dev site:** SCN-01/02/03/17 produce correct statuses
+**Status:** DONE · **Plan refs:** §9.2, §9.3, §13.1, §15, §24 · **Checkpoint:** C1
+- [x] SQL migrations (all §13.1 tables, plus `written_at`): `runMigrations()` verified live; run by the install trigger (the trigger itself was not separately observed)
+- [x] Triggers: pages, issues (Plan A) / poller (Plan B), versions (if G0-7b), install
+- [x] Queue `ingest` with per-source concurrency (accepted by the platform). Dedupe by version check + conditional commit; no `processed_events` table (see PLAN §28)
+- [x] Generation write + single-statement commit + GC in the sweep
+- [x] Confluence & Jira adapters (no comments); live/indexed versions; deletion
+- [x] Atomic budget repo (SQL reservations, caps, stale-reservation release); kill switch (env + KVS)
+- [x] REL-01..07, COST-01..04 tests
+- [x] **C1 on the dev site:** SCN-01/02/03/17 produce correct statuses (verified with the real Forge LLM through the dev harness; see HANDOFF). `forge eligibility`: main app is eligible for Runs on Atlassian.
 
 **Exit criteria:** C1 verified on the dev site; pushed and tagged.
 

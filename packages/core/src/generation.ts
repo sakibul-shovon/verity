@@ -11,7 +11,12 @@ export interface SourceState {
 
 export type Product = 'confluence' | 'jira';
 
-/** Confluence versions are integers; Jira uses the issue `updated` timestamp. Unknown = not newer. */
+/**
+ * Confluence versions are integers. Jira versions are `<updated>|<release digest>`: a release changes
+ * nothing in `updated`, so the digest of the fix versions' release state is part of the version.
+ * A Jira version is newer when its timestamp is later, or equal with a different digest. A malformed
+ * or older version is never newer (INV-7).
+ */
 export function isNewerVersion(product: Product, fetched: string, indexed: string | null): boolean {
   if (indexed === null) return true;
   if (product === 'confluence') {
@@ -19,9 +24,12 @@ export function isNewerVersion(product: Product, fetched: string, indexed: strin
     const b = Number(indexed);
     return Number.isFinite(a) && Number.isFinite(b) && a > b;
   }
-  const a = Date.parse(fetched);
-  const b = Date.parse(indexed);
-  return !Number.isNaN(a) && !Number.isNaN(b) && a > b;
+  const [fUpdated = '', fDigest = ''] = fetched.split('|');
+  const [iUpdated = '', iDigest = ''] = indexed.split('|');
+  const a = Date.parse(fUpdated);
+  const b = Date.parse(iUpdated);
+  if (Number.isNaN(a) || Number.isNaN(b)) return false;
+  return a > b || (a === b && fDigest !== iDigest);
 }
 
 /**

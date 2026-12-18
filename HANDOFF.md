@@ -97,3 +97,32 @@ Phase 02 can start in parallel in a separate worktree.
 - `scripts/lint-manifest.mjs` now also scans `apps/forge/src` for forbidden references.
 
 **Next:** Phase 05 (Forge ingestion) needs Phase 01 to close: G0-10..12 and G0-14 are still open, but none of them block ingestion work. Phase 08 (eval and seed) can start now.
+
+## 2026-12-18 — Phase 05 Forge ingestion pipeline COMPLETE
+**Exit criteria**
+- [x] C1 on the dev site with the **real Forge LLM**: SCN-01 ALIGNED; SCN-02 CHANGE_IN_PROGRESS (planner: "Release record for v2.4"); SCN-03 DOC_BEHIND with no headline after the version was released (the sweep, not an event, detected it); SCN-17 the rejected value was never extracted; a page with an injected instruction has its block quarantined and the unrelated timeout subject stays correct.
+- [x] The whole event path ran unaided: Jira edit → trigger → queue → consumer → LLM → SQL.
+- [x] Atomic budget on the real database: 30 concurrent reservations with a cap of 5 → exactly 5 granted (INV-9).
+- [x] `npm run check` green (203 tests). `pipeline.ts` line coverage 90.4%. The SQL, budget, cache and Forge-API adapters are verified live, not by offline unit tests.
+- [x] `forge lint` clean; `forge eligibility`: the main app (`verity-main`) is **eligible for Runs on Atlassian** (LLM, SQL, triggers, queue, scheduled trigger, multi-app).
+
+**Delivered:** `apps/forge/ts/*` (pipeline, subjects, repo contract, SQL + in-memory repos, SQL budget and cache, Forge sources, handlers, evidence loader), `apps/forge/manifest.yml`, `scripts/build-forge.mjs`, dev harness (`apps/forge/ts/dev/*`), 25 pipeline/subject tests, and 2 new core invariants.
+
+**Dev environment (shovonhackathon.atlassian.net)** — useful test data created through the REST API:
+- Confluence pages: `cf:page:360618` (100 rpm), `cf:page:65728` (SCN-17 change log), `cf:page:98544` (injection test). Space `SD`.
+- Jira project `PAY`, issue `PAY-1` (Done, fix version `v2.4`, released). Settings: spaces SD, projects PAY, default scope prod.
+- `verity-dev` (harness, installed) and `verity-main` (deployed to development, NOT installed, to avoid double indexing). `verity-probe` (Gate 0 probe) is still installed.
+- Harness commands: build `node scripts/build-forge.mjs dev`, deploy from `apps/forge-dev`, URL via `forge webtrigger create -f dev-wt -s shovonhackathon.atlassian.net -p Confluence -e development`. Endpoints: `t=config|process|status|assess|sweep|gc|budget|budgettest|reset`.
+
+**For Phase 06 (gateway) and 07 (UI)**
+- `ts/evidenceLoader.ts` loads committed evidence for a subject (reuse it). It returns evidence from ALL sources: the gateway must authorize every `source.ref` as the requesting user (asUser) before building the state (PLAN §9.4). Not done yet.
+- `core.buildEvidenceState` + `decide` + `withPlan` produce the assessment (`dev/harness.ts` shows the wiring).
+- Candidate retrieval: `claim_terms` is written but no SQL query uses it yet (Phase 06: `rankSubjects` over a bounded candidate set).
+- Page and issue URLs are stored relative (`/wiki/...`, `/browse/KEY`).
+
+**Lessons**
+1. Testing with the real model found three defects that offline fixtures could not (subject granularity, injected block, prompt wording). Keep a live smoke test in every phase that touches the model.
+2. The platform lints reveal constraints early: write scopes for delete events, `ignoreSelf` only for Jira, duplicate module keys.
+3. `forge lint` picks up the nearest `tsconfig.json`; keep a tiny one in each Forge app directory and the real build config under another name.
+
+**Next:** Phase 06 (gateway, Rovo agent, MCP) and Phase 07 (UI) can start. Phase 01 (G0-10, 11, 12, 14) still needs the Rovo/MCP admin clicks and the second-user test.

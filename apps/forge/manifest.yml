@@ -1,0 +1,65 @@
+modules:
+  llm:
+    - key: verity-llm
+      model:
+        - claude
+  sql:
+    - key: main
+      engine: mysql
+  trigger:
+    - key: on-page
+      function: onPage
+      events:
+        - avi:confluence:created:page
+        - avi:confluence:updated:page
+    - key: on-issue
+      function: onIssue
+      events:
+        - avi:jira:created:issue
+        - avi:jira:updated:issue
+        - avi:jira:deleted:issue
+      filter:
+        ignoreSelf: true
+    - key: on-install
+      function: onInstall
+      events:
+        - avi:forge:installed:app
+        - avi:forge:upgraded:app
+  scheduledTrigger:
+    - key: sweep-schedule
+      function: sweep
+      interval: fiveMinute
+  consumer:
+    - key: ingest-consumer
+      queue: ingest
+      function: ingestWorker
+  function:
+    - key: onPage
+      handler: index.onPage
+    - key: onIssue
+      handler: index.onIssue
+    - key: onInstall
+      handler: index.onInstall
+    - key: sweep
+      handler: index.sweep
+    - key: ingestWorker
+      handler: index.ingestWorker
+      timeoutSeconds: 900
+permissions:
+  scopes:
+    - read:page:confluence
+    - read:space:confluence
+    - read:confluence-content.summary
+    - read:jira-work
+    - storage:app
+app:
+  compatibility:
+    confluence:
+      required: true
+    jira:
+      required: false
+  runtime:
+    name: nodejs26.x
+    memoryMB: 512
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/89884e1d-e6e1-469e-b7db-0de23b0fe93a

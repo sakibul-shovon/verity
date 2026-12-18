@@ -1,0 +1,15 @@
+{
+  "name": "@verity/forge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@forge/api": "*",
+    "@forge/events": "*",
+    "@forge/kvs": "^2.1.5",
+    "@forge/llm": "*",
+    "@forge/sql": "*",
+    "@verity/core": "*",
+    "@verity/llm": "*"
+  }
+}

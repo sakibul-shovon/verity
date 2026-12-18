@@ -158,6 +158,11 @@ export async function admit(
     return { outcome: 'quarantined', reason: 'injection_suspect' };
   }
 
+  // 2b. A block that contains instruction-override text is attacker-controlled as a whole: the quote may
+  //     be clean while the surrounding text is not. Quarantine every claim from it (found with the real model).
+  if (INJECTION.test(ctx.blockText))
+    return { outcome: 'quarantined', reason: 'injection_in_block' };
+
   // 3. Typed value grounding.
   const claimed = parseValue(c.unit_text ? `${c.value_text} ${c.unit_text}` : c.value_text);
   const flags: string[] = [];
@@ -218,4 +223,9 @@ export async function admit(
     modality: c.modality,
     flags,
   };
+}
+
+/** True when the text contains instruction-override phrases or invisible characters (PLAN §12.1 step 7). */
+export function looksLikeInjection(text: string): boolean {
+  return INJECTION.test(text);
 }
