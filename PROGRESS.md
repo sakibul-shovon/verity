@@ -37,7 +37,7 @@
 | 01 | Environment & Gate 0 platform probes | TODO | 00 | 02 | topology decided |
 | 02 | Monorepo foundations & frozen contracts | DONE | 00 | 01 | **C0** |
 | 03 | Core engine (pure TypeScript) | DONE | 02 | 04, 08 | — |
-| 04 | LLM layer & retrieval | TODO | 02 | 03, 08 | — |
+| 04 | LLM layer & retrieval | DONE | 02 | 03, 08 | — |
 | 05 | Forge ingestion pipeline | TODO | 01, 03, 04 | 08 | **C1** |
 | 06 | Gateway, Rovo agent & MCP | TODO | 05 | 07 | — |
 | 07 | User interface (UI Kit) | TODO | 05 (stubs from 02) | 06 | **C2** (with 06) |
@@ -128,14 +128,14 @@ Target dates (Bangladesh time):
 ---
 
 ## Phase 04 — LLM layer & retrieval
-**Status:** TODO · **Plan refs:** §11, §12.8, §13.4, §24 · **Parallel with:** 03, 08
-- [ ] `client.ts` interface; `forgeClient.ts` (@forge/llm); `anthropicClient.ts` (eval only)
-- [ ] `tools.ts` zod schemas for record_claims, record_changes, map_terms, select_subjects, verify_assertion
-- [ ] Prompts (`prompts/*.md`) with spotlighting; forced `tool_choice`
-- [ ] A1–A5 functions with discard-on-invalid + single retry
-- [ ] ≥ 20 recorded fixtures incl. SCN-17 (negation) and injection samples
-- [ ] `budget.ts` interface (reserve/commit/release) consumed by every call
-- [ ] `terms.ts` tokenizer/stemmer + `bm25.ts` rerank; deterministic question parse with margin rule
+**Status:** DONE · **Plan refs:** §11, §12.8, §13.4, §24 · **Parallel with:** 03, 08
+- [x] `client.ts` interface; `forgeClient.ts` (@forge/llm); `anthropicClient.ts` (eval only)
+- [x] `tools.ts` zod schemas for record_claims, record_changes, map_terms, select_subjects, verify_assertion
+- [x] Prompts (`prompts/*.md`) with spotlighting; forced `tool_choice`
+- [x] A1–A5 functions with discard-on-invalid + single retry
+- [x] ≥ 20 recorded fixtures incl. SCN-17 (negation) and injection samples
+- [x] `budget.ts` interface (reserve/commit/release) consumed by every call
+- [x] `terms.ts` tokenizer/stemmer + `bm25.ts` rerank; deterministic question parse with margin rule (in `packages/core`, pure). Measured line coverage of llm + new core modules: 99.3%
 
 **Exit criteria:** fixture tests pass offline; a budget-denied path is tested.
 

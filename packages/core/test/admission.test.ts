@@ -142,6 +142,44 @@ describe('claim admission (PLAN §12.1)', () => {
     expect(r).toMatchObject({ outcome: 'admitted', scope: { kind: 'env', env: 'prod' } });
   });
 
+  it('a leading cue separated by a comma still marks the claim ambiguous', async () => {
+    for (const quote of [
+      'For example, a Payments API rate limit of 200 rpm.',
+      'Previously, the Payments API rate limit was 50 rpm.',
+      'However, the Payments API rate limit will be 500 rpm.',
+    ]) {
+      const r = await admit(
+        cand({ quote, value_text: quote.match(/\d+ rpm/)?.[0] }),
+        ctxFor(quote),
+      );
+      expect(r).toMatchObject({ outcome: 'quarantined', reason: 'ambiguous' });
+    }
+  });
+
+  it('grounds related word forms (owner / owned)', async () => {
+    const block = 'The Payments API is owned by team Atlas.';
+    const r = await admit(
+      cand({
+        quote: block,
+        attribute_text: 'owner',
+        value_text: 'team Atlas',
+        claim_type: 'ownership',
+      }),
+      ctxFor(block),
+    );
+    expect(r.outcome).toBe('admitted');
+    const unrelated = await admit(
+      cand({
+        quote: block,
+        attribute_text: 'database password',
+        value_text: 'team Atlas',
+        claim_type: 'ownership',
+      }),
+      ctxFor(block),
+    );
+    expect(unrelated).toMatchObject({ reason: 'attribute_not_grounded' });
+  });
+
   it('extracts typed spans from text', () => {
     const spans = extractValueSpans('up to 100 rpm, timeout 30 seconds, v2.4.1, $5,000');
     expect(spans.map((s) => s.type).sort()).toEqual(['currency', 'duration', 'rate', 'version']);
