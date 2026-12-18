@@ -35,7 +35,7 @@
 |---|---|---|---|---|---|
 | 00 | Repository & governance bootstrap | DONE | — | — | — |
 | 01 | Environment & Gate 0 platform probes | TODO | 00 | 02 | topology decided |
-| 02 | Monorepo foundations & frozen contracts | TODO | 00 | 01 | **C0** |
+| 02 | Monorepo foundations & frozen contracts | DONE | 00 | 01 | **C0** |
 | 03 | Core engine (pure TypeScript) | TODO | 02 | 04, 08 | — |
 | 04 | LLM layer & retrieval | TODO | 02 | 03, 08 | — |
 | 05 | Forge ingestion pipeline | TODO | 01, 03, 04 | 08 | **C1** |
@@ -96,15 +96,15 @@ Target dates (Bangladesh time):
 ---
 
 ## Phase 02 — Monorepo foundations & frozen contracts
-**Status:** TODO · **Plan refs:** §10, §13.3, §20, §12.5 · **Checkpoint:** C0
-- [ ] npm workspaces: `packages/{core,llm,seed,eval}`, `apps/{forge,probe,demo-loader}`
-- [ ] `tsconfig.base.json` (strict), eslint, prettier, vitest, fast-check
-- [ ] Root scripts: `check`, `test`, `test:inv`, `test:adv`, `lint`, `typecheck`, `format`
-- [ ] `scripts/lint-manifest.mjs` (fails on webtrigger, `permissions.external`, write scopes in apps/forge)
-- [ ] `packages/core/src/contracts.ts` exactly per PLAN §13.3
-- [ ] Decision table rule ids + `cues.ts` lexicon drafted; reviewed against §12.1/§12.5
-- [ ] `npm run check` green on the empty test suites
-- [ ] C0 review recorded in HANDOFF.md; tag `phase-02-done`
+**Status:** DONE · **Plan refs:** §10, §13.3, §20, §12.5 · **Checkpoint:** C0
+- [x] npm workspaces: `packages/{core,llm,seed,eval}`, `apps/{forge,probe,demo-loader}`
+- [x] `tsconfig.base.json` (strict), eslint, prettier, vitest, fast-check
+- [x] Root scripts: `check`, `test`, `test:inv`, `test:adv`, `lint`, `typecheck`, `format`
+- [x] `scripts/lint-manifest.mjs` (fails on webtrigger, `permissions.external`, write scopes in apps/forge)
+- [x] `packages/core/src/contracts.ts` exactly per PLAN §13.3
+- [x] Decision table rule ids + `cues.ts` lexicon drafted; reviewed against §12.1/§12.5
+- [x] `npm run check` green on the empty test suites
+- [x] C0 review recorded in HANDOFF.md; tag `phase-02-done`
 
 **Exit criteria:** contracts frozen; `npm run check` green; tooling works on a clean clone.
 
