@@ -35,3 +35,10 @@ Format: `## YYYY-MM-DD HH:MM BST — <agent/workstream>` then Done / Next / Bloc
 
 **Next phase:** 01 Environment & Gate 0. First task: G0-1a upgrade Node to >= 24.22.1.
 Phase 02 can start in parallel in a separate worktree.
+
+## 2026-12-18 — Phase 01 Environment & Gate 0 (in progress)
+- Done: Node upgraded 24.20.0 → 24.22.3 (winget `OpenJS.NodeJS.24`). Forge CLI 16.2.0 installed globally; usage analytics off.
+- Note: Forge CLI 16.2.0 has a known `forge tunnel` bug with Custom UI `tunnel.port` (we use UI Kit, so not affected; pin 16.1.0 if needed).
+- Note: Git Bash sessions may need `export PATH="/c/Program Files/nodejs:/c/Users/sakib/AppData/Roaming/npm:$PATH"` until the terminal restarts.
+- Blocked on human: G0-1c `forge login` (Atlassian API token), G0-1d dev site via the Codegeist link + invite a 2nd user.
+- Next: once logged in, create the probe app in `apps/probe/` and run G0-2 … G0-18.

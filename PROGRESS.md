@@ -34,7 +34,7 @@
 | # | Phase | Status | Depends on | Parallel with | Checkpoint |
 |---|---|---|---|---|---|
 | 00 | Repository & governance bootstrap | DONE | — | — | — |
-| 01 | Environment & Gate 0 platform probes | TODO | 00 | 02 | topology decided |
+| 01 | Environment & Gate 0 platform probes | IN PROGRESS | 00 | 02 | topology decided |
 | 02 | Monorepo foundations & frozen contracts | TODO | 00 | 01 | **C0** |
 | 03 | Core engine (pure TypeScript) | TODO | 02 | 04, 08 | — |
 | 04 | LLM layer & retrieval | TODO | 02 | 03, 08 | — |
@@ -67,9 +67,9 @@ Target dates (Bangladesh time):
 ---
 
 ## Phase 01 — Environment & Gate 0 platform probes
-**Status:** TODO · **Plan refs:** §23, §9.5 · **Blockers:** human-only steps (G0-1)
-- [ ] G0-1a Node ≥ 24.22.1 installed (`node -v`)
-- [ ] G0-1b `npm i -g @forge/cli` (`forge --version`)
+**Status:** IN PROGRESS · **Plan refs:** §23, §9.5 · **Blockers:** waiting on human steps G0-1c (forge login) and G0-1d (dev site + 2nd user)
+- [x] G0-1a Node ≥ 24.22.1 installed: v24.22.3 via winget (OpenJS.NodeJS.24)
+- [x] G0-1b Forge CLI installed: 16.2.0 (known `forge tunnel` bug with Custom UI `tunnel.port`; we use UI Kit)
 - [ ] G0-1c **[human]** `forge login` with an Atlassian API token
 - [ ] G0-1d **[human]** free developer site created (Codegeist link); second user invited
 - [ ] G0-2 probe app create → deploy → install (byline renders)
