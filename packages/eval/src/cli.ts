@@ -22,7 +22,7 @@ const opt = (name: string, dflt: string): string => {
   return i >= 0 ? (args[i + 1] ?? dflt) : dflt;
 };
 
-const split = opt('split', 'dev') as 'dev' | 'heldout';
+const split = opt('split', 'dev') as 'dev' | 'heldout' | 'realistic';
 const wanted = opt('systems', 'V,B0,B1,B2').split(',');
 const limit = args.includes('--limit') ? Number(opt('limit', '0')) : undefined;
 const concurrency = Number(opt('concurrency', '4'));

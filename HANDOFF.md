@@ -186,3 +186,10 @@ Phase 02 can start in parallel in a separate worktree.
 - Ablations V-admission / V-scope / V-levels need engine variants (protected files): not done.
 - Adversarial, permission and realistic sets are not built.
 **Next:** with the key, run `npm run eval -- --split dev --limit 5` (smoke), then the full dev run, tune on dev only, then freeze and run held-out once.
+
+## 2026-12-19 (late) — Phase 08: adversarial and realistic sets
+- `apps/forge/test/adversarial.test.ts`: ADV-01..12 against the real pipeline and gateway with a worst-case (obedient) scripted model. Negative control: disabling the injection heuristic in `core/admission.ts` makes ADV-01, 02, 04, 05, 06 fail; the file was restored. ADV-03, 07, 08 hold through other layers (value grounding, delimiter escaping, decision table), so they pass without the heuristic: that is defence in depth, not a gap.
+- Finding: for Jira issues the pipeline checks injection phrases only in the change quote and subject, not in the whole description (pages check the whole block). Lifecycle comes from fields, so no status escalation is possible (ADV-04), but consider a block-level check for issues too (not changed: ingestion owner).
+- `packages/seed/scenarios/realistic.yaml` + loader: 16 hand-written pages, 16 questions, 3 issues; `npm run eval -- --split realistic`. Hash in `docs/EVAL.md`. Gold unreviewed.
+- Permission set = PERM-01..12 in `apps/forge/test/gateway.test.ts` (already existed).
+- Free LLM limits block real eval runs: Groq (100 requests/day/model) cannot carry it. Options in the Phase 08 report to the user: Anthropic key, Forge LLM harness (billed to the developer), or a free Gemini key (non-Claude, must be labelled).

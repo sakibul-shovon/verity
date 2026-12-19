@@ -59,6 +59,7 @@ plus the scenario YAML it came from. `npm run eval` refuses to run when the reco
 |---|---|---|---|---|---|---|
 | dev | Payments platform | 80 | 20 | 64 | 26 | `c39242a0e775da06cb560234c62f450d1eb7ec445d9ddf697d10a8de957d804a` |
 | heldout | Identity/SSO, HR and expense policy | 120 | 40 | 97 | 37 | `1d984c98d17ff5fb695406bb26fc0e2e2fb59bb6d25c196d62b9c8d7fc5e80bb` |
+| realistic | 16 hand-written pages (runbook, ADR, README table, release notes, FAQ, meeting notes, RFC) | 16 | 0 | 16 | 3 | `6e9987d547a6cee2d833cf4a008d233bbefcc5e54b646f9b8423d7886078b224` |
 
 Held-out wording (document sentences, issue text and questions) uses different phrasings from dev on purpose. The dev
 domain is used for development and tuning. **The held-out split must not be used for tuning**; the first held-out run is the reported one.
@@ -75,7 +76,9 @@ release, 16 plan modality, 17 negated value, 18 unspecified vs explicit scope, 2
 permission suite), SCN-10 (injection: covered by the adversarial suite), SCN-13 (out-of-order events: reliability tests),
 SCN-19 (duplicate resolution: the right answer is genuinely ambiguous).
 
-The adversarial (12), permission (12) and realistic (15) sets are **not built yet**.
+The **realistic** set (16 pages, hand-written, `packages/seed/scenarios/realistic.yaml`) is a separate, small run: `npm run eval -- --split realistic`. Its gold is also unreviewed (R-04, two pages that disagree with a release, is the most debatable).
+
+The **adversarial** set is ADV-01..12 in `apps/forge/test/adversarial.test.ts` and the **permission** set is PERM-01..12 in `apps/forge/test/gateway.test.ts`. They run offline against the real pipeline and gateway with a worst-case scripted model, so they test the deterministic defences, **not** any real model. H5 and H6 are therefore reported as "0 violations in N offline cases", and the claim about a real model stays UNVERIFIED until the suites are replayed with one.
 
 ### Gold labels: provenance and limits (read this)
 

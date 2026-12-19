@@ -189,7 +189,7 @@ Target dates (Bangladesh time):
 - [x] Scenario DSL (YAML) + generator → content plan (15 of 20 families; omissions listed in docs/EVAL.md)
 - [~] Dev dataset (Payments, 80 Q, 20 drafts) generated; gold drafted by the agent, **human review pending**
 - [~] **Held-out** dataset (Identity/SSO + HR policy, 120 Q + 40 drafts) generated; hash committed in `docs/EVAL.md`; stays unfrozen until the human reviews the gold
-- [ ] Adversarial (12), permission (12), realistic (15) sets
+- [x] Adversarial (12: ADV-01..12, offline, worst-case model), permission (12: PERM-01..12, offline), realistic (16 pages, hand-written; unreviewed gold). Real-model replay of ADV/PERM: UNVERIFIED
 - [~] Baselines B0, B1, B2 implemented (strong B2; never weaken); ablations NOT implemented
 - [x] Runner, metrics (WCA, coverage, selective acc., macro-F1, URR, strict attribution, P/R, cost, latency), bootstrap CIs, report
 - [ ] Blind second-labeler subset (30%) + Cohen's κ

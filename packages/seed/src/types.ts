@@ -147,11 +147,40 @@ export interface EvalDraft {
 
 export interface EvalDataset {
   version: 1;
-  split: 'dev' | 'heldout';
+  split: 'dev' | 'heldout' | 'realistic';
   domains: string[];
   settings: { spaces: string[]; projects: string[] };
   pages: PageDoc[];
   issues: IssueDoc[];
   questions: EvalQuestion[];
   drafts: EvalDraft[];
+}
+
+/** Shape of scenarios/realistic.yaml (hand-written). */
+export interface RealisticDef {
+  space: string;
+  project: string;
+  pages: {
+    id: string;
+    title: string;
+    updated: string;
+    blocks: { path: string[]; text: string }[];
+  }[];
+  issues: {
+    id: string;
+    key: string;
+    summary: string;
+    description: string;
+    updated: string;
+    resolution: string | null;
+    resolved: string | null;
+    fixVersions: { name: string; released: boolean }[];
+  }[];
+  questions: {
+    id: string;
+    style: string;
+    text: string;
+    environment?: string;
+    gold: { status: Status; value: string | null; evidence: string[] };
+  }[];
 }

@@ -6,6 +6,7 @@ import { buildDataset, datasetHash, renderValue } from '../src/index.js';
 const DIR = new URL('../scenarios', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
 const dev = buildDataset(DIR, 'dev');
 const heldout = buildDataset(DIR, 'heldout');
+const realistic = buildDataset(DIR, 'realistic');
 
 describe('dataset generation (PLAN §19.2)', () => {
   it('has the pre-registered sizes', () => {
@@ -81,15 +82,31 @@ describe('dataset generation (PLAN §19.2)', () => {
   });
 });
 
+describe('realistic set', () => {
+  it('is hand-written and internally consistent', () => {
+    const refs = new Set([
+      ...realistic.pages.map((p) => p.ref),
+      ...realistic.issues.map((i) => i.ref),
+    ]);
+    expect(realistic.pages).toHaveLength(16);
+    expect(realistic.questions).toHaveLength(16);
+    for (const q of realistic.questions) {
+      expect(q.gold.value !== null).toBe(q.gold.status === 'ALIGNED');
+      for (const e of q.gold.evidence) expect(refs.has(e)).toBe(true);
+    }
+  });
+});
+
 describe('pre-registration guard', () => {
   it('docs/EVAL.md records the current dataset hashes', () => {
     const doc = readFileSync(new URL('../../../docs/EVAL.md', import.meta.url), 'utf8');
     expect(doc).toContain(datasetHash(DIR, 'heldout'));
     expect(doc).toContain(datasetHash(DIR, 'dev'));
+    expect(doc).toContain(datasetHash(DIR, 'realistic'));
   });
 
   it('datasets on disk match the generator', () => {
-    for (const split of ['dev', 'heldout'] as const) {
+    for (const split of ['dev', 'heldout', 'realistic'] as const) {
       const file = new URL(`../../eval/datasets/${split}/dataset.json`, import.meta.url);
       expect(JSON.parse(readFileSync(file, 'utf8'))).toEqual(buildDataset(DIR, split));
     }

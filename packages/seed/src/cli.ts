@@ -4,7 +4,7 @@ import { buildDataset, datasetHash } from './load.js';
 /** `node scripts/build-datasets.mjs [dev|heldout]`: writes datasets and their hash. */
 const root = process.argv[2] ?? '.';
 const only = process.argv[3];
-for (const split of ['dev', 'heldout'] as const) {
+for (const split of ['dev', 'heldout', 'realistic'] as const) {
   if (only !== undefined && only !== split) continue;
   const dir = `${root}/packages/eval/datasets/${split}`;
   mkdirSync(dir, { recursive: true });
