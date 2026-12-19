@@ -45,6 +45,7 @@ export function forgeVisibility(mode: 'asUser' | 'asApp'): Visibility {
 /** Who is calling, asked of the platform: a fallback when the invocation context has no account id. */
 export async function whoAmI(): Promise<string | null> {
   const res = await api.asUser().requestJira(route`/rest/api/3/myself`);
+  console.log(JSON.stringify({ op: 'whoami', status: res.status }));
   if (!res.ok) return null;
   return ((await res.json()) as { accountId?: string }).accountId ?? null;
 }

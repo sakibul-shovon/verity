@@ -133,7 +133,17 @@ modules:
         - verity-verify-receipt
         - verity-impact
         - verity-get-claim
+  confluence:globalPage:
+    - key: verity-page
+      resource: verity-ui
+      render: native
+      resolver:
+        function: uiResolver
+      title: Verity
+      route: verity
   function:
+    - key: uiResolver
+      handler: index.uiHandler
     - key: verityAsk
       handler: index.verityAsk
     - key: verityCheckAnswer
@@ -155,6 +165,9 @@ modules:
     - key: ingestWorker
       handler: index.ingestWorker
       timeoutSeconds: 900
+resources:
+  - key: verity-ui
+    path: src/frontend/index.jsx
 permissions:
   scopes:
     - read:page:confluence

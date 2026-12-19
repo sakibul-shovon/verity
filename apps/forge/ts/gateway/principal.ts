@@ -19,8 +19,13 @@ export async function resolvePrincipal(
   context: unknown,
   whoAmI: () => Promise<string | null>,
 ): Promise<Principal | null> {
-  const fromContext = (context as { accountId?: unknown } | null | undefined)?.accountId;
-  if (typeof fromContext === 'string' && fromContext !== '') return { accountId: fromContext };
+  // Verified on the dev site (G0-10): an action invoked from Rovo or MCP carries the user in
+  // `context.principal`. UI resolvers use `context.accountId`. Accept both.
+  const ctx = context as
+    { accountId?: unknown; principal?: { accountId?: unknown } } | null | undefined;
+  for (const candidate of [ctx?.accountId, ctx?.principal?.accountId]) {
+    if (typeof candidate === 'string' && candidate !== '') return { accountId: candidate };
+  }
   try {
     const id = await whoAmI();
     return id !== null && id !== '' ? { accountId: id } : null;

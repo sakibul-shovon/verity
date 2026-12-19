@@ -7,3 +7,4 @@ export {
   verityImpact,
   verityVerifyReceipt,
 } from './gateway/actions.js';
+export { uiHandler } from './ui/resolver.js';

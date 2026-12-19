@@ -64,8 +64,21 @@ async function run<T>(
 ): Promise<string> {
   try {
     const principal = await resolvePrincipal(context, whoAmI);
+    if (principal === null) {
+      // Diagnostics only: key names, never values.
+      const keys = context !== null && typeof context === 'object' ? Object.keys(context) : [];
+      console.log(JSON.stringify({ op: 'principal_missing', contextKeys: keys }));
+    }
     return JSON.stringify(await fn(await gatewayDeps(), principal));
   } catch (e) {
+    // Diagnostics: the error type and a short message, never user content or a stack.
+    console.log(
+      JSON.stringify({
+        op: 'action_error',
+        type: e instanceof Error ? e.name : typeof e,
+        message: e instanceof Error ? e.message.slice(0, 240) : '',
+      }),
+    );
     return JSON.stringify(errorBody(e));
   }
 }

@@ -73,6 +73,45 @@ export async function ingestWorker(event: {
 
 const MAX_PER_SWEEP = 50;
 
+/** Items in enabled containers that have no source row yet. Limited to 100 per container (NFR-3 demo scale). */
+async function missingRefs(
+  settings: Awaited<ReturnType<typeof kvsSettings.load>>,
+): Promise<string[]> {
+  const found: string[] = [];
+  for (const key of settings.enabledSpaces) {
+    const space = await api.asApp().requestConfluence(route`/wiki/api/v2/spaces?keys=${key}`);
+    const id = space.ok
+      ? ((await space.json()) as { results?: { id: string }[] }).results?.[0]?.id
+      : undefined;
+    if (id === undefined) continue;
+    const pages = await api
+      .asApp()
+      .requestConfluence(route`/wiki/api/v2/spaces/${id}/pages?limit=100&status=current`);
+    if (pages.ok)
+      for (const p of ((await pages.json()) as { results?: { id: string }[] }).results ?? [])
+        found.push(pageRef(p.id));
+  }
+  if (settings.enabledProjects.length > 0) {
+    const jql = `project in (${settings.enabledProjects.map((p) => `"${p}"`).join(',')}) ORDER BY created ASC`;
+    const res = await api
+      .asApp()
+      .requestJira(route`/rest/api/3/search/jql?jql=${jql}&fields=key&maxResults=100`);
+    if (res.ok)
+      for (const i of ((await res.json()) as { issues?: { key: string }[] }).issues ?? [])
+        found.push(issueRef(i.key));
+  }
+  if (found.length === 0) return [];
+  const known = new Set(
+    (
+      await select(
+        `SELECT source_ref FROM sources WHERE source_ref IN (${found.map(() => '?').join(',')})`,
+        found,
+      )
+    ).map((r) => String(r['source_ref'])),
+  );
+  return found.filter((r) => !known.has(r));
+}
+
 /** Every five minutes: settle stale reservations, collect garbage, and re-enqueue what drifted. */
 export async function sweep(): Promise<void> {
   const settings = await kvsSettings.load();
@@ -125,6 +164,9 @@ export async function sweep(): Promise<void> {
       log('sweep-jira-search-failed', { status: res.status });
     }
   }
+
+  // 5. Backfill at demo scale: whatever is enabled but not indexed yet (first 100 per container).
+  for (const ref of await missingRefs(settings)) refs.add(ref);
 
   await enqueue([...refs].slice(0, MAX_PER_SWEEP), 'sweep');
   log('sweep', { released, enqueued: Math.min(refs.size, MAX_PER_SWEEP) });

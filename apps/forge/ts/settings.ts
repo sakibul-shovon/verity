@@ -22,10 +22,33 @@ export interface SettingsStore {
   save(s: Settings): Promise<void>;
 }
 
+const envList = (name: string): string[] =>
+  (process.env[name] ?? '')
+    .split(',')
+    .map((x) => x.trim())
+    .filter((x) => x !== '');
+
+/**
+ * Initial settings from environment variables (`forge variables set`): VERITY_SPACES, VERITY_PROJECTS,
+ * VERITY_DEFAULT_SCOPE. They apply only while no settings have been saved; the Setup page overrides them.
+ */
+export function settingsFromEnv(): Settings {
+  const spaces = envList('VERITY_SPACES');
+  const projects = envList('VERITY_PROJECTS');
+  const scope = (process.env['VERITY_DEFAULT_SCOPE'] ?? '').trim().toLowerCase();
+  return {
+    ...DEFAULT_SETTINGS,
+    enabledSpaces: spaces,
+    enabledProjects: projects,
+    defaultScopes:
+      scope === '' ? {} : Object.fromEntries([...spaces, ...projects].map((c) => [c, scope])),
+  };
+}
+
 export const kvsSettings: SettingsStore = {
   async load() {
     const raw = await kvs.get<Partial<Settings>>('settings');
-    return { ...DEFAULT_SETTINGS, ...(raw ?? {}) };
+    return raw === undefined ? settingsFromEnv() : { ...DEFAULT_SETTINGS, ...raw };
   },
   async save(s) {
     await kvs.set('settings', s);

@@ -149,3 +149,21 @@ Phase 02 can start in parallel in a separate worktree.
 **Lessons**
 1. Live checks found a wrong-system answer (PERM-03), a status contradicted by the owner (R5 vs a newer attestation) and model variance on "was ... has been released". Offline fixtures did not.
 2. Prettier rewrites code, so scripted `replace` on formatted source often silently does nothing. Check that an edit applied (the scripts here print "patched / NO CHANGE") before running tests.
+
+## 2026-12-19 — Phase 06 Gateway, Rovo agent & MCP COMPLETE
+**Verified on the dev site through the real MCP client (Claude Code, OAuth as the real user):**
+- `verity-ask`: DOC_BEHIND (R5), `headline: null`, levels documented 100 / intended 500 / release_recorded 500, not established: deployment and runtime, receipt `vr_0108e438…`.
+- `verity-check-answer`: "…500 requests per minute and it is live in production" → **OVERSTATED** ("only evidenced at: intended, release_recorded. Not established: deployment_recorded. Runtime state is not observed."); the timeout statement → SUPPORTED.
+- `verity-verify-receipt` → STILL_VALID. `verity-impact` (simulateRelease) → found, affected docs listed.
+- Real `asUser` visibility works after the user opens the Verity page once and approves the app.
+
+**What it took (the three blockers found during the real invocation)**
+1. `context.principal` carries the user in Rovo/MCP actions.
+2. `asUser` needs the app's one-time consent, which only a UI module can request → minimal `confluence:globalPage` added.
+3. `verity-main` had no data → env-var settings + a demo-scale backfill in the sweep.
+
+**Deferred (dated, PLAN §28):** permission run with a second real account (Phase 09).
+**Not tested:** Rovo chat (agent `verity-agent` is deployed; the admin "Agents" list did not show dev-app agents).
+**Lesson:** diagnostics that log only key names and error types (never values) found all three blockers in minutes. Keep them.
+
+**Next:** Phase 07 (UI): Setup page with settings and backfill status, byline panel, Claim Inspector, page banner, Jira impact panel. `apps/forge/src/frontend/index.jsx` and `ts/ui/resolver.ts` are the starting point.
