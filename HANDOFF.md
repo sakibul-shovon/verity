@@ -167,3 +167,19 @@ Phase 02 can start in parallel in a separate worktree.
 **Lesson:** diagnostics that log only key names and error types (never values) found all three blockers in minutes. Keep them.
 
 **Next:** Phase 07 (UI): Setup page with settings and backfill status, byline panel, Claim Inspector, page banner, Jira impact panel. `apps/forge/src/frontend/index.jsx` and `ts/ui/resolver.ts` are the starting point.
+
+## 2026-12-19 — Phase 07 UI: code complete and deployed, on-screen verification pending (human)
+**Done (commit 0628990 and the one after it)**
+- `ts/ui/api.ts` (use cases), `ts/ui/store.ts` (SQL and memory stores), `ts/ui/resolver.ts` (wiring). Page and issue identity come from the invocation context, never from the payload. All use the gateway's `Access` + `assessSubject`, so unreadable sources contribute nothing.
+- Modules in `manifest.yml`: `confluence:contentBylineItem`, `confluence:pageBanner`, `confluence:globalSettings`, `jira:issuePanel` (+ the existing `globalPage` consent page). UI Kit, one resource per module in `src/frontend/`.
+- Dismissals: personal (anyone who can see the evidence) and global (needs the attest authority plus a reason; the basis is stored, migration v013). Global dismissals also apply in `sqlGatewayStore.loadEvidence`, so Rovo/MCP answers honor them. Attested evidence is revoked, not dismissed.
+- Tests: `apps/forge/test/ui.test.ts` (UI-01..18). Negative control: removing the authority check in `dismiss` makes UI-12 fail.
+- Live (dev harness, real SQL): page claims, inspector (all levels, runtime "not_observed"), banner, Jira panel, and a hidden-source persona gets ALIGNED 100 with no trace of PAY-1; unauthorized global dismissal refused; missing principal denied.
+**Decisions (one line each)**
+- Admin for Setup: trust on first use (G0-17 still open). The page says so; admins can be changed on the Setup page.
+- UI resolvers run `runMigrations()` once per cold start (idempotent), because upgrade triggers do not reliably run new migrations.
+- Jira panel icon is the documented Atlassian sample URL (manifest requires an icon; this is not runtime egress).
+- `build-forge.mjs dev` now copies `src/frontend` so the generated dev manifest lints.
+**Not verified (needs a signed-in human):** the actual rendering of the byline, modal, banner, Setup and Jira panel; `context.extension.content.id` / `issue.key` shapes in a real invocation. The automated browser hit a bot check on the site.
+**Dev data note:** an old test attestation (100 rpm) makes `rate_limit.rpm` CONFLICTED. Revoke it before recording J1. A fake personal dismissal exists for persona `acct-B` (harmless).
+**Next:** human check (see report), then J1 end to end and screenshots; Phase 08 can start in parallel.

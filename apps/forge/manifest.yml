@@ -169,6 +169,7 @@ modules:
       resolver:
         function: uiResolver
       title: Knowledge impact
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
   function:
     - key: uiResolver
       handler: index.uiHandler

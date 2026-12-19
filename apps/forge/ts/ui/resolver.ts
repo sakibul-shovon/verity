@@ -1,5 +1,6 @@
 import { makeResolver } from '@forge/resolver';
 import { gatewayDeps } from '../gateway/actions.js';
+import { runMigrations } from '../handlers.js';
 import { forgeVisibility, whoAmI } from '../gateway/forgeVisibility.js';
 import { Denied, resolvePrincipal, type Principal } from '../gateway/principal.js';
 import { VisibilityUnavailable } from '../gateway/visibility.js';
@@ -39,6 +40,8 @@ const list = (v: unknown): string[] => (Array.isArray(v) ? v.map((x) => s(x, 80)
 
 type Failure = { error: 'denied' | 'access_check_failed' | 'internal' };
 
+let migrated: Promise<void> | null = null;
+
 /** Runs a use case with the principal; failures become short, content-free codes (fail closed). */
 async function guarded<T>(
   req: Req,
@@ -46,6 +49,8 @@ async function guarded<T>(
   fn: (deps: api.UiDeps, p: Principal | null) => Promise<T>,
 ): Promise<T | Failure> {
   try {
+    migrated ??= runMigrations();
+    await migrated;
     const principal = await resolvePrincipal(req.context, whoAmI);
     const gw = await gatewayDeps();
     return await fn({ gw, ui: sqlUiStore, settings: kvsSettings }, principal);
