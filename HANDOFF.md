@@ -167,3 +167,22 @@ Phase 02 can start in parallel in a separate worktree.
 **Lesson:** diagnostics that log only key names and error types (never values) found all three blockers in minutes. Keep them.
 
 **Next:** Phase 07 (UI): Setup page with settings and backfill status, byline panel, Claim Inspector, page banner, Jira impact panel. `apps/forge/src/frontend/index.jsx` and `ts/ui/resolver.ts` are the starting point.
+
+## 2026-12-19 — Phase 08 Evaluation: harness built, no model run yet
+**Done (branch `phase/08-eval`)**
+- `packages/seed`: scenario DSL (`scenarios/families.yaml`, `scenarios/domains/{payments,identity,hr}.yaml`), deterministic generator, `npm run seed`. Dev 80 Q + 20 drafts; held-out 120 Q + 40 drafts. Hashes in `docs/EVAL.md` (a test fails if they go stale).
+- `packages/eval`: grader (typed-value normalizer), metrics with bootstrap CIs, risk-coverage, draft P/R, baselines B0/B1/B2, system V (real pipeline over in-memory stores via `src/verity.ts`), runner, report, `npm run eval -- --split dev|heldout`.
+- Tests: 12 in eval, 11 in seed. The runner tests use a client that finds nothing: they check plumbing, not quality.
+**Decisions**
+- 15 of 20 families are generated; SCN-07, 09, 10, 13, 19 are excluded with reasons in `docs/EVAL.md`.
+- Policy-like domain (HR): gold maps a released Jira ticket to CHANGE_IN_PROGRESS (PLAN §12.6). All systems are told this in the shared status definitions.
+- `eval` tsconfig references `apps/forge/tsconfig.build.json` so `verity.ts` can import the pipeline. `lint-manifest` only forbids the reverse direction.
+- New dependency: `yaml@2.9.1` (already installed transitively via @forge/manifest) in `packages/seed`, for the YAML DSL.
+**Needs a human**
+1. Put `ANTHROPIC_API_KEY` in `.env` (gitignored). Optional `EVAL_MODEL_FAST` / `EVAL_MODEL_STRONG` if the API model ids differ from `claude-haiku-5-5` / `claude-sonnet-5-5`. UNVERIFIED which ids the API accepts.
+2. Review the gold in `packages/seed/scenarios/families.yaml` (154 lines). I drafted it; the plan requires the human author. Then a second person labels 30% blind for Cohen's kappa. Any gold change changes the hash: update `docs/EVAL.md` in the same commit.
+**Findings to act on later**
+- The ingestion pipeline stores no page edit time, so SCN-20 cannot work for V. Expect a reported miss unless the lead adds a page timestamp to `FetchedPage`.
+- Ablations V-admission / V-scope / V-levels need engine variants (protected files): not done.
+- Adversarial, permission and realistic sets are not built.
+**Next:** with the key, run `npm run eval -- --split dev --limit 5` (smoke), then the full dev run, tune on dev only, then freeze and run held-out once.

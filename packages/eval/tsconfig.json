@@ -1,5 +1,23 @@
 {
   "extends": "../../tsconfig.base.json",
-  "compilerOptions": { "outDir": "dist", "rootDir": "src" },
-  "include": ["src/**/*.ts"]
+  "compilerOptions": {
+    "outDir": "dist",
+    "rootDir": "src",
+    "types": ["node"]
+  },
+  "include": ["src/**/*.ts"],
+  "references": [
+    {
+      "path": "../core"
+    },
+    {
+      "path": "../llm"
+    },
+    {
+      "path": "../seed"
+    },
+    {
+      "path": "../../apps/forge/tsconfig.build.json"
+    }
+  ]
 }

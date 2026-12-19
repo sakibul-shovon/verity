@@ -21,7 +21,9 @@
     "test:adv": "vitest run --testNamePattern ADV-",
     "lint:manifest": "node scripts/lint-manifest.mjs",
     "check": "node scripts/check.mjs",
-    "build:forge": "node scripts/build-forge.mjs"
+    "build:forge": "node scripts/build-forge.mjs",
+    "eval": "node scripts/eval.mjs",
+    "seed": "node scripts/build-datasets.mjs"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

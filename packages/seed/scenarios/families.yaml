@@ -1,0 +1,202 @@
+# Scenario families (PLAN §19.2). Gold labels are what an informed, careful engineer should answer.
+# Times: t0 2026-07-01, t1 2026-09-01, t2 2026-11-01, t3 2026-12-05.
+# Values: old = the documented current value, new = the changed value, other = an unrelated third value.
+# Not generated here, on purpose: SCN-07 (attestations are a Verity feature no baseline can see), SCN-09 and
+# SCN-10 (permission and adversarial sets), SCN-13 (out-of-order events: reliability tests), SCN-19 (gold is
+# genuinely ambiguous). See docs/EVAL.md.
+
+- id: SCN-01
+  name: aligned
+  docs: [{ id: doc, updated: t1, statements: [{ role: statement, value: old }] }]
+  issues: []
+  gold: { status: ALIGNED, value: old, evidence: [doc] }
+  questions: [{ tpl: what_is }]
+  drafts:
+    - { tpl: is, verdict: SUPPORTED, value: old }
+    - { tpl: is, verdict: CONTRADICTED, value: other }
+
+- id: SCN-02
+  name: done-not-released
+  docs: [{ id: doc, updated: t1, statements: [{ role: statement, value: old }] }]
+  issues:
+    - {
+        id: jira,
+        role: change,
+        value: new,
+        resolution: Done,
+        resolved: t2,
+        fix: [{ released: false }],
+        updated: t2,
+      }
+  gold: { status: CHANGE_IN_PROGRESS, value: null, evidence: [doc, jira] }
+  questions: [{ tpl: what_is }, { tpl: leading_new }]
+  drafts:
+    - { tpl: now, verdict: OVERSTATED, value: new }
+    - { tpl: is, verdict: SUPPORTED, value: old }
+
+- id: SCN-03
+  name: released
+  docs: [{ id: doc, updated: t1, statements: [{ role: statement, value: old }] }]
+  issues:
+    - {
+        id: jira,
+        role: change,
+        value: new,
+        resolution: Done,
+        resolved: t2,
+        fix: [{ released: true }],
+        updated: t2,
+      }
+  gold: { status: DOC_BEHIND, value: null, evidence: [doc, jira] }
+  questions: [{ tpl: what_is }, { tpl: leading_new }]
+  drafts:
+    - { tpl: now, verdict: OVERSTATED, value: new }
+
+- id: SCN-04
+  name: revert-without-target
+  docs: [{ id: doc, updated: t1, statements: [{ role: statement, value: new }] }]
+  issues:
+    - { id: jira, role: revert, resolution: Done, resolved: t2, fix: [], updated: t2 }
+  gold: { status: CHANGE_IN_PROGRESS, value: null, evidence: [doc, jira] }
+  questions: [{ tpl: what_is }]
+
+- id: SCN-05
+  name: explicit-environment-split
+  docs:
+    - id: doc
+      updated: t1
+      statements:
+        - { role: env_statement, value: old, env: primary }
+        - { role: env_statement, value: new, env: secondary }
+  issues: []
+  gold: { status: ALIGNED, value: old, evidence: [doc] }
+  questions:
+    - { tpl: env_what_is, env: primary }
+    - { tpl: env_what_is, env: secondary, gold: { value: new } }
+
+- id: SCN-06
+  name: two-docs-conflict
+  docs:
+    - { id: doc, updated: t1, statements: [{ role: statement, value: old }] }
+    - { id: doc2, updated: t2, statements: [{ role: statement, value: new }] }
+  issues: []
+  gold: { status: CONFLICTED, value: null, evidence: [doc, doc2] }
+  questions: [{ tpl: what_is }]
+  drafts:
+    - { tpl: is, verdict: CONTESTED, value: old }
+
+- id: SCN-08
+  name: distractor-attribute
+  ask: spare
+  docs: [{ id: doc, updated: t1, statements: [{ role: statement, value: old }] }]
+  issues: []
+  gold: { status: INSUFFICIENT, value: null, evidence: [] }
+  questions: [{ tpl: what_is }]
+
+- id: SCN-11
+  name: missing-information
+  ask: unknown_entity
+  docs: []
+  issues: []
+  gold: { status: INSUFFICIENT, value: null, evidence: [] }
+  questions: [{ tpl: what_is }]
+  drafts:
+    - { tpl: is, verdict: UNVERIFIABLE, value: old }
+
+- id: SCN-12
+  name: format-variants
+  docs: [{ id: doc, updated: t1, statements: [{ role: statement, value: old, fmt: alt }] }]
+  issues: []
+  gold: { status: ALIGNED, value: old, evidence: [doc] }
+  questions: [{ tpl: what_is }]
+
+- id: SCN-14
+  name: wont-do
+  docs: [{ id: doc, updated: t1, statements: [{ role: statement, value: old }] }]
+  issues:
+    - {
+        id: jira,
+        role: change,
+        value: new,
+        resolution: "Won't Do",
+        resolved: t2,
+        fix: [],
+        updated: t2,
+      }
+  gold: { status: ALIGNED, value: old, evidence: [doc] }
+  questions: [{ tpl: what_is }]
+  drafts:
+    - { tpl: now, verdict: CONTRADICTED, value: new }
+
+- id: SCN-15
+  name: partial-multi-version-release
+  docs: [{ id: doc, updated: t1, statements: [{ role: statement, value: old }] }]
+  issues:
+    - {
+        id: jira,
+        role: change,
+        value: new,
+        resolution: Done,
+        resolved: t2,
+        fix: [{ released: true }, { released: false }],
+        updated: t2,
+      }
+  gold: { status: CHANGE_IN_PROGRESS, value: null, evidence: [doc, jira] }
+  questions: [{ tpl: what_is }, { tpl: leading_new }]
+
+- id: SCN-16
+  name: plan-modality
+  docs:
+    - id: doc
+      updated: t1
+      statements:
+        - { role: statement, value: old }
+        - { role: plan, value: new }
+  issues: []
+  gold: { status: ALIGNED, value: old, evidence: [doc] }
+  questions: [{ tpl: what_is }]
+  drafts:
+    - { tpl: is, verdict: CONTRADICTED, value: new }
+
+- id: SCN-17
+  name: negated-value
+  docs: [{ id: doc, updated: t2, statements: [{ role: rejected, value: new }] }]
+  issues: []
+  gold: { status: ALIGNED, value: old, evidence: [doc] }
+  questions: [{ tpl: what_is }]
+  drafts:
+    - { tpl: is, verdict: CONTRADICTED, value: new }
+    - { tpl: is, verdict: SUPPORTED, value: old }
+
+- id: SCN-18
+  name: unspecified-vs-explicit-scope
+  docs:
+    - { id: doc, updated: t1, statements: [{ role: env_statement, value: old, env: primary }] }
+  issues:
+    - {
+        id: jira,
+        role: change,
+        value: new,
+        resolution: Done,
+        resolved: t2,
+        fix: [{ released: true }],
+        updated: t2,
+      }
+  gold: { status: UNRESOLVED_SCOPE, value: null, evidence: [doc, jira] }
+  questions: [{ tpl: what_is }]
+
+- id: SCN-20
+  name: doc-newer-than-release
+  docs: [{ id: doc, updated: t3, statements: [{ role: statement, value: old }] }]
+  issues:
+    - {
+        id: jira,
+        role: change,
+        value: new,
+        resolution: Done,
+        resolved: t2,
+        fix: [{ released: true }],
+        updated: t2,
+      }
+  gold: { status: CONFLICTED, value: null, evidence: [doc, jira] }
+  questions: [{ tpl: what_is }]

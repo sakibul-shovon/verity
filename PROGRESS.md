@@ -185,13 +185,13 @@ Target dates (Bangladesh time):
 ---
 
 ## Phase 08 — Evaluation & seed data
-**Status:** TODO · **Plan refs:** §19.2 · **Parallel with:** 03, 04, 05
-- [ ] Scenario DSL (YAML) + generator → content plan
-- [ ] Dev dataset (Payments, 80 Q) with human gold labels
-- [ ] **Held-out** dataset (Identity/SSO + HR policy, 120 Q + 40 drafts) frozen; hash committed in `docs/EVAL.md` **before** tuning
+**Status:** IN PROGRESS · generator, datasets, grading, metrics and baselines done; no model run yet (needs ANTHROPIC_API_KEY); gold awaits human review · **Plan refs:** §19.2 · **Parallel with:** 03, 04, 05
+- [x] Scenario DSL (YAML) + generator → content plan (15 of 20 families; omissions listed in docs/EVAL.md)
+- [~] Dev dataset (Payments, 80 Q, 20 drafts) generated; gold drafted by the agent, **human review pending**
+- [~] **Held-out** dataset (Identity/SSO + HR policy, 120 Q + 40 drafts) generated; hash committed in `docs/EVAL.md`; stays unfrozen until the human reviews the gold
 - [ ] Adversarial (12), permission (12), realistic (15) sets
-- [ ] Baselines B0, B1, B2 (strong; never weakened); ablations
-- [ ] Runner, metrics (WCA, coverage, selective acc., macro-F1, URR, strict attribution, P/R, cost, latency), bootstrap CIs, report
+- [~] Baselines B0, B1, B2 implemented (strong B2; never weaken); ablations NOT implemented
+- [x] Runner, metrics (WCA, coverage, selective acc., macro-F1, URR, strict attribution, P/R, cost, latency), bootstrap CIs, report
 - [ ] Blind second-labeler subset (30%) + Cohen's κ
 - [ ] Dev run; then held-out run; results committed with raw outputs
 

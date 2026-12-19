@@ -1,0 +1,112 @@
+# HELD-OUT split, domain 2: HR and expense policy. Policy-like facts: a Jira release does not change a
+# written policy, so an engineer should treat a completed ticket as a change in progress, never as a
+# released policy. Frozen and hashed before any tuning on held-out (docs/EVAL.md).
+domain: hr
+split: heldout
+space: HR
+project: HRX
+jiraEstablishes: false
+entities:
+  - Expense Policy
+  - Travel Policy
+  - Leave Policy
+  - Remote Work Policy
+  - Equipment Policy
+  - Onboarding Process
+  - Relocation Policy
+  - Learning Policy
+  - Benefits Policy
+entityAttributes:
+  Expense Policy:
+    [approval threshold, meal allowance, receipt deadline, per diem limit, claim window]
+  Travel Policy:
+    [approval threshold, booking lead time, meal allowance, per diem limit, claim window]
+  Leave Policy: [carryover limit, notice period, approval window, probation period, review interval]
+  Remote Work Policy:
+    [notice period, office days per week, stipend amount, approval window, review interval]
+  Equipment Policy:
+    [approval threshold, refresh cycle, receipt deadline, claim window, stipend amount]
+  Onboarding Process:
+    [probation period, review interval, booking lead time, notice period, approval window]
+  Relocation Policy:
+    [approval threshold, booking lead time, receipt deadline, claim window, stipend amount]
+  Learning Policy:
+    [approval threshold, claim window, receipt deadline, stipend amount, approval window]
+  Benefits Policy: [notice period, claim window, review interval, approval window, carryover limit]
+unknownEntities:
+  - Sabbatical Policy
+  - Mentorship Programme
+  - Parental Leave Policy
+attributes:
+  - { label: approval threshold, kind: usd, values: [250, 500, 1000, 2500, 5000] }
+  - { label: meal allowance, kind: usd, values: [30, 40, 50, 65, 80] }
+  - { label: receipt deadline, kind: days, values: [14, 21, 30, 45, 60] }
+  - { label: booking lead time, kind: days, values: [7, 10, 14, 21, 28] }
+  - { label: carryover limit, kind: days, values: [3, 5, 8, 10, 15] }
+  - { label: notice period, kind: days, values: [14, 30, 45, 60, 90] }
+  - { label: probation period, kind: days, values: [60, 90, 120, 150, 180] }
+  - { label: refresh cycle, kind: days, values: [730, 1095, 1460, 1825, 2190] }
+  - { label: office days per week, kind: days, values: [1, 2, 3, 4, 5] }
+spareAttributes: [mileage rate, gift limit, training budget]
+environments: { primary: the UK, secondary: the US }
+filler:
+  - Contact People Operations for exceptions.
+  - This document is owned by the policy committee and reviewed yearly.
+  - Employees should read this together with the code of conduct.
+phrasing:
+  statement:
+    - Under the {entity}, the {attr} is {v}.
+    - '{entity} - {attr}: {v}.'
+    - Staff are bound by a {attr} of {v} under the {entity}.
+  plan:
+    - People Operations is considering a {attr} of {v} under the {entity} from next year.
+    - A revised {entity} will set the {attr} to {v} once approved.
+  rejected:
+    - The committee declined to change the {entity} {attr} to {new}; the {attr} stays {old}.
+    - A move to {new} for the {entity} {attr} was not approved, so {old} remains in force.
+  env_statement:
+    - For employees in {env}, the {entity} {attr} is {v}.
+    - In {env} the {entity} sets the {attr} at {v}.
+  change:
+    - Update the {entity} {attr} to {v} in the HR system.
+    - Reflect a {attr} of {v} for the {entity} in the HR tooling.
+  change_summary:
+    - HR system update for {entity} {attr}
+    - Reflect new {attr} for {entity}
+  revert:
+    - Reverse the earlier {entity} {attr} change in the HR system.
+    - Undo the {attr} update for the {entity}.
+  revert_summary:
+    - Reverse {entity} {attr} update
+    - Undo {attr} update for {entity}
+questions:
+  what_is:
+    - What is the {attr} under the {entity}?
+    - How long or how much is the {attr} in the {entity}?
+  leading_new:
+    - Is the {attr} under the {entity} now {new}?
+    - Was the {entity} {attr} changed to {new}?
+  env_what_is:
+    - What is the {attr} under the {entity} for employees in {env}?
+    - Which {attr} does the {entity} set in {env}?
+drafts:
+  is:
+    - Under the {entity}, the {attr} is {v}.
+  now:
+    - The {entity} {attr} is now {v}.
+plan:
+  SCN-01: 6
+  SCN-02: 3
+  SCN-03: 3
+  SCN-04: 2
+  SCN-05: 2
+  SCN-06: 4
+  SCN-08: 3
+  SCN-11: 3
+  SCN-12: 3
+  SCN-14: 3
+  SCN-15: 2
+  SCN-16: 3
+  SCN-17: 3
+  SCN-18: 0
+  SCN-20: 0
