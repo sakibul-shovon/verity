@@ -3,6 +3,8 @@ import api, { route } from '@forge/api';
 import { chat } from '@forge/llm';
 import sql, { migrationRunner } from '@forge/sql';
 import { Queue } from '@forge/events';
+import { decide, buildEvidenceState, parseValue, DEFAULT_POLICY, sha256Hex } from './vendor/core.js';
+import { addPair } from './tscheck.ts';
 
 const json = (body, statusCode = 200) => ({
   statusCode,
@@ -32,7 +34,7 @@ async function migrate() {
 }
 
 const log = (kind, note) =>
-  sql.prepare('INSERT INTO probe_events (kind, note) VALUES (?, ?)').bindParams(kind, String(note).slice(0, 390)).execute();
+  sql.prepare('INSERT INTO probe_events (kind, note) VALUES (?, ?)').bindParams(kind, String(note).slice(0, 3000)).execute();
 
 export async function probe(req) {
   const t = (req.queryParameters?.t?.[0]) ?? 'help';
@@ -93,14 +95,23 @@ export async function probe(req) {
         const body = await r.json();
         return { status: r.status, pages: (body.results ?? []).map((p) => ({ id: p.id, title: p.title, ownerId: p.ownerId, version: p.version?.number })) };
       }));
+    case 'core':
+      return json({ ok: true, sha: sha256Hex('abc'), value: parseValue('6000 requests per hour').canonical, policy: DEFAULT_POLICY.version, hasDecide: typeof decide === 'function' && typeof buildEvidenceState === 'function', ts: addPair({ a: 2, b: 3 }) });
     default:
       return json({ tests: ['migrate', 'sql', 'llm', 'queue', 'events', 'jira', 'confluence'] });
   }
 }
 
+const shape = (o, d = 0) => {
+  if (o === null || typeof o !== 'object') return typeof o === 'string' ? 'str:' + o.slice(0, 24) : typeof o;
+  if (d >= 3) return '{..}';
+  if (Array.isArray(o)) return [o.length ? shape(o[0], d + 1) : 'empty'];
+  return Object.fromEntries(Object.keys(o).slice(0, 14).map((k) => [k, shape(o[k], d + 1)]));
+};
 export async function onEvent(event) {
   await migrate().catch(() => {});
-  await log('event', JSON.stringify({ type: event?.eventType, id: event?.id ?? null }).slice(0, 300));
+  await sql.prepare('ALTER TABLE probe_events MODIFY note TEXT').execute().catch(() => {});
+  await log('event-shape', JSON.stringify(shape(event)));
 }
 
 export async function consumer(event) {
@@ -128,5 +139,6 @@ export async function echoAction(payload, context) {
 // G0-4: a Jira event writes to SQL; the Confluence-side webtrigger reads it back.
 export async function onJiraEvent(event) {
   await migrate().catch(() => {});
-  await log('jira-event', JSON.stringify({ type: event?.eventType, key: event?.issue?.key ?? null }));
+  await sql.prepare('ALTER TABLE probe_events MODIFY note TEXT').execute().catch(() => {});
+  await log('jira-shape', JSON.stringify(shape(event)));
 }

@@ -20,7 +20,7 @@ Dates are 2026-12-18. **PASS** means verified by running it, not by reading docs
 | G0-12 | asUser visibility, 2 users | NOT TESTED | Needs the second user to accept the invitation. |
 | G0-13 | UI Kit surfaces | PARTIAL | Template macro + globalSettings deployed; not viewed. |
 | G0-14 | Production deploy + sharing + fresh site | NOT TESTED | |
-| G0-15 | Bundler resolves workspace packages | NOT TESTED | |
+| G0-15 | Bundler resolves workspace packages | PASS | An esbuild bundle of packages/core (about 800 KB) imported by a Forge function ran correctly on the platform (SHA-256 and the value parser verified), and a .ts file imported by a handler was bundled. The generated vendor bundle is not committed. |
 | G0-16 | Atlassian Rovo MCP from Claude | NOT TESTED | |
 | G0-17 | Server-side Confluence admin check | NOT TESTED | |
 | G0-18 | Page `ownerId` in the v2 response | PASS | Present in `GET /wiki/api/v2/pages`. |

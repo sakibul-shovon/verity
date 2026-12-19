@@ -36,3 +36,7 @@ npm-debug.log*
 
 # local credential notes (never commit)
 api.md
+
+# local MCP connections (never commit)
+.mcp.json
+apps/probe/src/vendor/
