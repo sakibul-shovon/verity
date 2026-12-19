@@ -76,7 +76,7 @@ logic was verified over the real database.
 - A false statement that nothing contradicts cannot be detected.
 - Extraction can still make mistakes; admission reduces them but is not a guarantee.
 - English; Confluence pages and Jira summary/description (no Jira comments); demo scale (about 100 pages and 100 issues per container).
-- Page edit times are not used, so "document edited after the release" is not detected (reported in the evaluation).
+- A page edited after a release that still shows the old value is reported as CONFLICTED, even if the edit was unrelated to the value (the page version time is used).
 - Results differ by user, by design (permissions).
 - Evaluation numbers are in [EVAL.md](EVAL.md). At the time of writing **no model-based results exist yet**; do not infer any.
 

@@ -257,7 +257,7 @@ async function buildPage(
         scopeOrigin: scope.origin,
         ...asRow(r.value),
         changeKind: null,
-        effectiveTime: null,
+        effectiveTime: f.updatedAt ? new Date(f.updatedAt).toISOString() : null,
         lifecycleJson: null,
       });
       for (const term of claimTerms(quote, [cand.subject_text, cand.attribute_text])) {
@@ -315,6 +315,10 @@ async function buildIssue(
         admissionReason: reason,
       });
     };
+    if (looksLikeInjection(source)) {
+      quarantine('injection_in_block');
+      continue;
+    }
     if (looksLikeInjection(quote) || looksLikeInjection(change.subject_text)) {
       quarantine('injection_suspect');
       continue;

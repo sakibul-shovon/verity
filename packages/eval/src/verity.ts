@@ -77,6 +77,7 @@ export function verity(client: LLMClient): System & { quarantined(): number } {
           url: p.url,
           ownerAccountId: p.ownerAccountId,
           version: p.updated,
+          updatedAt: p.updated,
           blocks: p.blocks,
         });
       }

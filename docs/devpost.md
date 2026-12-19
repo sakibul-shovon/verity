@@ -39,7 +39,7 @@ re-verified later and turns CHANGED when the evidence moves. Permissions are app
 - Verity never observes runtime state. It reports recorded evidence and what is not established.
 - A false statement that nothing contradicts cannot be detected.
 - A permission run with a second real restricted account, Rovo chat, and production installation on a fresh site: `[status at submission]`.
-- English only, demo scale, no Jira comments. Page edit times are not used.
+- English only, demo scale, no Jira comments.
 - The evaluation gold labels were written for this project and the status taxonomy was designed with the product; see EVAL.md.
 
 ## Try it

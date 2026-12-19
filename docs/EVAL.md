@@ -97,8 +97,10 @@ The **adversarial** set is ADV-01..12 in `apps/forge/test/adversarial.test.ts` a
 
 ### Known limitations of the setup (stated before running)
 
-- Page edit times are not ingested by the Verity pipeline (documented evidence has no time). SCN-20 (document newer than release)
-  is therefore expected to be **missed by V**. That miss will be reported, not hidden.
+- Amendment 2026-12-19 (made before any model run; datasets and hashes unchanged): the pipeline now dates documented evidence with
+  the page version time (`version.createdAt`), as PLAN §12.5 R6 requires. Before it, documented evidence had no time and V treated
+  every page as older than every release, so SCN-20 (document newer than release) was expected to be missed. A page edited after a
+  release that still shows the old value is now reported as CONFLICTED, even if the edit was unrelated to the value.
 - Questions that match several subjects are answered by V with the most severe subject, never the most flattering.
 - Retrieval differs by design: baselines use whole-corpus BM25 over chunks; V uses its claim index. This is part of what is compared.
 - Raw model outputs are stored with results, but model sampling makes a rerun differ slightly.

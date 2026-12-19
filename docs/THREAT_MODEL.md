@@ -45,7 +45,6 @@ Restricted page and issue content; the derived index; status integrity; receipts
 
 - The two-real-user permission test is not done (needs a second Atlassian account with restricted access).
 - Injection checks run against scripted models; behaviour of the real model under injection was observed live only for a small set of pages.
-- For Jira work items the injection heuristic is applied to the extracted quote and subject, not to the whole description (lifecycle comes from fields, so status cannot be escalated this way, but a whole-description check would be stricter).
+- The Jira injection check covers the whole description (a poisoned description quarantines its changes). The heuristic is phrase-based and will miss novel wording. Lifecycle always comes from Jira fields, never from text.
 - The first user to open Setup becomes admin until a platform admin check is verified.
-- Page edit times are not ingested.
 - Consent: Verity needs the user's one-time approval to read as that user; until given, answers fail closed.
