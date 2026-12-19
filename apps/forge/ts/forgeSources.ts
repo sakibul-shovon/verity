@@ -19,7 +19,7 @@ interface PageResponse {
   title: string;
   spaceId: string;
   ownerId?: string;
-  version: { number: number };
+  version: { number: number; createdAt?: string };
   body?: { storage?: { value?: string } };
   _links?: { webui?: string };
 }
@@ -70,6 +70,7 @@ export const forgeSources: Sources = {
         url: `/wiki${p._links?.webui ?? ''}`,
         ownerAccountId: p.ownerId ?? null,
         version: String(p.version.number),
+        ...(p.version.createdAt ? { updatedAt: p.version.createdAt } : {}),
         blocks: storageToBlocks(p.body?.storage?.value ?? ''),
       };
     }

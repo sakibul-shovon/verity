@@ -64,10 +64,17 @@ export const sqlGatewayStore: GatewayStore = {
   },
 
   async loadEvidence(subjectKey): Promise<LoadedEvidence[]> {
-    const out: LoadedEvidence[] = (await loadEvidence(subjectKey)).map((e) => ({
-      evidence: e,
-      authRef: e.source.ref,
-    }));
+    const hidden = new Set(
+      (
+        await select(
+          `SELECT evidence_id FROM dismissals WHERE subject_key = ? AND mode = 'global'`,
+          [subjectKey],
+        )
+      ).map((r) => String(r['evidence_id'])),
+    );
+    const out: LoadedEvidence[] = (await loadEvidence(subjectKey))
+      .filter((e) => !hidden.has(e.id))
+      .map((e) => ({ evidence: e, authRef: e.source.ref }));
     const now = new Date().toISOString();
     const atts = await select(
       'SELECT * FROM attestations WHERE subject_key = ? AND revoked_at IS NULL',

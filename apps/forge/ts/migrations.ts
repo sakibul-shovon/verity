@@ -94,4 +94,5 @@ export const MIGRATIONS: readonly (readonly [string, string])[] = [
       mode VARCHAR(10) NOT NULL, account_id VARCHAR(128) NOT NULL, reason VARCHAR(40),
       created_at DATETIME DEFAULT CURRENT_TIMESTAMP, INDEX idx_dis_subject (subject_key))`,
   ],
+  ['v013_dismissal_basis', 'ALTER TABLE dismissals ADD COLUMN authz_basis VARCHAR(20)'],
 ];

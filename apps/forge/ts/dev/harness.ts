@@ -23,6 +23,8 @@ import type { Visibility } from '../gateway/visibility.js';
 import { admit } from '@verity/core';
 import { extractClaims, makeVerifier } from '@verity/llm';
 import { sqlRepo } from '../sqlRepo.js';
+import * as ui from '../ui/api.js';
+import { sqlUiStore } from '../ui/store.js';
 import { AliasIndex } from '../subjects.js';
 import { evidenceSummary } from './summary.js';
 import { loadEvidence } from '../evidenceLoader.js';
@@ -230,6 +232,32 @@ export async function devApi(req: { queryParameters?: Record<string, string[] | 
             value: arg(q, 'value') ?? '',
           }),
         );
+      }
+      case 'ui': {
+        // The UI use cases over the real SQL store, with a persona instead of a signed-in user.
+        const g = await gateway(q);
+        const d = { gw: g.deps, ui: sqlUiStore, settings: kvsSettings };
+        const what = arg(q, 'what');
+        const subject = arg(q, 'subject') ?? '';
+        if (what === 'page') return json(await ui.pageClaims(d, g.principal, arg(q, 'ref') ?? ''));
+        if (what === 'banner')
+          return json(await ui.pageBanner(d, g.principal, arg(q, 'ref') ?? ''));
+        if (what === 'inspect') return json(await ui.inspect(d, g.principal, subject));
+        if (what === 'issue')
+          return json(await ui.issuePanel(d, g.principal, arg(q, 'issue') ?? ''));
+        if (what === 'setup') return json(await ui.loadSetup(d, g.principal));
+        if (what === 'attest')
+          return json(await ui.attest(d, g.principal, { subject, value: arg(q, 'value') ?? '' }));
+        if (what === 'dismiss')
+          return json(
+            await ui.dismiss(d, g.principal, {
+              subject,
+              evidenceId: arg(q, 'evidence') ?? '',
+              mode: arg(q, 'mode') === 'global' ? 'global' : 'personal',
+              reason: arg(q, 'reason') ?? '',
+            }),
+          );
+        return json({ what: ['page', 'banner', 'inspect', 'issue', 'setup', 'attest', 'dismiss'] });
       }
       case 'budgettest': {
         // Real-database concurrency check of the atomic reservation (INV-9). Uses a far-future hour bucket.

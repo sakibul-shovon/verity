@@ -10,6 +10,8 @@ export interface FetchedPage {
   url: string;
   ownerAccountId: string | null;
   version: string;
+  /** ISO time of this page version (last edit). Documented evidence is dated with it. */
+  updatedAt?: string;
   blocks: Block[];
 }
 

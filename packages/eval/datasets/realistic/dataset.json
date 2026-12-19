@@ -1,0 +1,563 @@
+{
+  "version": 1,
+  "split": "realistic",
+  "domains": ["realistic"],
+  "settings": {
+    "spaces": ["ENG"],
+    "projects": ["PLAT"]
+  },
+  "pages": [
+    {
+      "ref": "cf:page:9000",
+      "container": "ENG",
+      "title": "Checkout Gateway Runbook",
+      "url": "/wiki/spaces/ENG/pages/9000",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-10-20T09:00:00Z",
+      "blocks": [
+        {
+          "id": "p1#1",
+          "headingPath": ["Checkout Gateway Runbook", "Overview"],
+          "text": "This runbook covers day-two operations for the Checkout Gateway. Read it before taking the pager."
+        },
+        {
+          "id": "p1#2",
+          "headingPath": ["Checkout Gateway Runbook", "Limits"],
+          "text": "The Checkout Gateway request timeout is 30 seconds. Clients that need longer operations should use the async endpoint."
+        },
+        {
+          "id": "p1#3",
+          "headingPath": ["Checkout Gateway Runbook", "Escalation"],
+          "text": "If error rates stay above the alert line for ten minutes, page the platform lead and open an incident channel."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:9001",
+      "container": "ENG",
+      "title": "ADR-014: Search Indexer batching",
+      "url": "/wiki/spaces/ENG/pages/9001",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-12T09:00:00Z",
+      "blocks": [
+        {
+          "id": "p2#1",
+          "headingPath": ["ADR-014: Search Indexer batching", "Context"],
+          "text": "Indexing latency is dominated by batch flushes. The Search Indexer batch window is currently 5 minutes."
+        },
+        {
+          "id": "p2#2",
+          "headingPath": ["ADR-014: Search Indexer batching", "Decision"],
+          "text": "The team proposes to raise the Search Indexer batch window to 15 minutes once the new storage tier is ready. Status: proposed."
+        },
+        {
+          "id": "p2#3",
+          "headingPath": ["ADR-014: Search Indexer batching", "Consequences"],
+          "text": "Fresher results are traded against throughput. Revisit after one quarter."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:9002",
+      "container": "ENG",
+      "title": "Session Cache README",
+      "url": "/wiki/spaces/ENG/pages/9002",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-08-15T09:00:00Z",
+      "blocks": [
+        {
+          "id": "p3#1",
+          "headingPath": ["Session Cache README", "Configuration"],
+          "text": "| Setting | Default |\n| --- | --- |\n| Session Cache cache ttl | 10 minutes |\n| log level | info |"
+        },
+        {
+          "id": "p3#2",
+          "headingPath": ["Session Cache README", "Build"],
+          "text": "Run the build with the provided script and make sure the tests pass before opening a pull request."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:9003",
+      "container": "ENG",
+      "title": "Upload Service limits",
+      "url": "/wiki/spaces/ENG/pages/9003",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-07-30T09:00:00Z",
+      "blocks": [
+        {
+          "id": "p4#1",
+          "headingPath": ["Upload Service limits", "Payloads"],
+          "text": "The Upload Service max payload size is 10 MB. Larger files must be split by the client."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:9004",
+      "container": "ENG",
+      "title": "Upload Service 5.2 release notes",
+      "url": "/wiki/spaces/ENG/pages/9004",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-11-10T09:00:00Z",
+      "blocks": [
+        {
+          "id": "p5#1",
+          "headingPath": ["Upload Service 5.2 release notes", "Highlights"],
+          "text": "The Upload Service max payload size is 50 MB."
+        },
+        {
+          "id": "p5#2",
+          "headingPath": ["Upload Service 5.2 release notes", "Upgrade"],
+          "text": "No schema migrations are required for this upgrade."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:9005",
+      "container": "ENG",
+      "title": "Support SLA",
+      "url": "/wiki/spaces/ENG/pages/9005",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-06-20T09:00:00Z",
+      "blocks": [
+        {
+          "id": "p6#1",
+          "headingPath": ["Support SLA", "Targets"],
+          "text": "Priority 1 tickets get a first response from the Support Desk within a response SLA of 2 hours."
+        },
+        {
+          "id": "p6#2",
+          "headingPath": ["Support SLA", "Hours"],
+          "text": "Coverage follows the published support calendar."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:9006",
+      "container": "ENG",
+      "title": "Payment Router data handling",
+      "url": "/wiki/spaces/ENG/pages/9006",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-02T09:00:00Z",
+      "blocks": [
+        {
+          "id": "p7#1",
+          "headingPath": ["Payment Router data handling", "Retention"],
+          "text": "In production, the Payment Router data retention is 90 days. In staging, the Payment Router data retention is 7 days."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:9007",
+      "container": "ENG",
+      "title": "Expense guidelines",
+      "url": "/wiki/spaces/ENG/pages/9007",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-05-02T09:00:00Z",
+      "blocks": [
+        {
+          "id": "p8#1",
+          "headingPath": ["Expense guidelines", "Approvals"],
+          "text": "Under the Expense Policy, the approval threshold is $1,000. Anything above needs director sign-off."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:9008",
+      "container": "ENG",
+      "title": "Notification Relay overview",
+      "url": "/wiki/spaces/ENG/pages/9008",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-10-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "p9#1",
+          "headingPath": ["Notification Relay overview", "Architecture"],
+          "text": "The Notification Relay fans out messages to email, SMS and push channels through separate queues."
+        },
+        {
+          "id": "p9#2",
+          "headingPath": ["Notification Relay overview", "Limits"],
+          "text": "The Notification Relay rate limit is 200 requests per minute per tenant. Data retention for delivery logs is 30 days."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:9009",
+      "container": "ENG",
+      "title": "Reporting Gateway data policy",
+      "url": "/wiki/spaces/ENG/pages/9009",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-08-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "p10#1",
+          "headingPath": ["Reporting Gateway data policy", "Retention"],
+          "text": "The Reporting Gateway data retention is 90 days."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:9010",
+      "container": "ENG",
+      "title": "Reporting Gateway archive notes",
+      "url": "/wiki/spaces/ENG/pages/9010",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-10-05T09:00:00Z",
+      "blocks": [
+        {
+          "id": "p11#1",
+          "headingPath": ["Reporting Gateway archive notes", "Retention"],
+          "text": "The Reporting Gateway data retention is 180 days for archived reports."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:9011",
+      "container": "ENG",
+      "title": "Audit Exporter planning notes",
+      "url": "/wiki/spaces/ENG/pages/9011",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-11-18T09:00:00Z",
+      "blocks": [
+        {
+          "id": "p12#1",
+          "headingPath": ["Audit Exporter planning notes", "Today"],
+          "text": "Today the Audit Exporter request timeout is 60 seconds."
+        },
+        {
+          "id": "p12#2",
+          "headingPath": ["Audit Exporter planning notes", "Next steps"],
+          "text": "We agreed to cut the Audit Exporter request timeout to 20 seconds in January, after the client library update."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:9012",
+      "container": "ENG",
+      "title": "Webhook Dispatcher FAQ",
+      "url": "/wiki/spaces/ENG/pages/9012",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-25T09:00:00Z",
+      "blocks": [
+        {
+          "id": "p13#1",
+          "headingPath": ["Webhook Dispatcher FAQ", "Support"],
+          "text": "How fast do you reply? The Webhook Dispatcher response SLA is 4 hours on weekdays."
+        },
+        {
+          "id": "p13#2",
+          "headingPath": ["Webhook Dispatcher FAQ", "Retries"],
+          "text": "Failed deliveries are retried with backoff until the endpoint recovers."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:9013",
+      "container": "ENG",
+      "title": "Refund Worker runbook",
+      "url": "/wiki/spaces/ENG/pages/9013",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-18T09:00:00Z",
+      "blocks": [
+        {
+          "id": "p14#1",
+          "headingPath": ["Refund Worker runbook", "Limits"],
+          "text": "The Refund Worker request timeout is 45 seconds."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:9014",
+      "container": "ENG",
+      "title": "Settlement Batch Job notes",
+      "url": "/wiki/spaces/ENG/pages/9014",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-10-14T09:00:00Z",
+      "blocks": [
+        {
+          "id": "p15#1",
+          "headingPath": ["Settlement Batch Job notes", "Schedule"],
+          "text": "The Settlement Batch Job batch window is 4 hours."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:9015",
+      "container": "ENG",
+      "title": "RFC-22: Identity Cache",
+      "url": "/wiki/spaces/ENG/pages/9015",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-10-30T09:00:00Z",
+      "blocks": [
+        {
+          "id": "p16#1",
+          "headingPath": ["RFC-22: Identity Cache", "Outcome"],
+          "text": "The proposal to raise the Identity Cache cache ttl to 60 minutes was rejected. The cache ttl stays at 20 minutes."
+        }
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "ref": "jira:issue:PLAT-310",
+      "key": "PLAT-310",
+      "container": "PLAT",
+      "summary": "Raise Upload Service max payload size",
+      "description": "Raise the Upload Service max payload size to 50 MB.",
+      "url": "/browse/PLAT-310",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Done",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Done",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": [
+          {
+            "id": "PLAT-310-0",
+            "name": "v5.2",
+            "released": true,
+            "releaseDate": "2026-11-01T09:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "ref": "jira:issue:PLAT-402",
+      "key": "PLAT-402",
+      "container": "PLAT",
+      "summary": "Update Expense Policy approval threshold",
+      "description": "Update the Expense Policy approval threshold to $2,500.",
+      "url": "/browse/PLAT-402",
+      "updated": "2026-11-05T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Done",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Done",
+        "resolutionDate": "2026-11-05T09:00:00Z",
+        "fixVersions": [
+          {
+            "id": "PLAT-402-0",
+            "name": "v1.9",
+            "released": true,
+            "releaseDate": "2026-11-05T09:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "ref": "jira:issue:PLAT-377",
+      "key": "PLAT-377",
+      "container": "PLAT",
+      "summary": "Raise Refund Worker request timeout",
+      "description": "Raise the Refund Worker request timeout to 90 seconds.",
+      "url": "/browse/PLAT-377",
+      "updated": "2026-10-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Won't Do",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Won't Do",
+        "resolutionDate": "2026-10-01T09:00:00Z",
+        "fixVersions": []
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "R-01",
+      "scenario": "REAL/runbook",
+      "instance": "R-01",
+      "text": "What is the Checkout Gateway request timeout?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "30 seconds",
+        "evidence": ["cf:page:9000"]
+      }
+    },
+    {
+      "id": "R-02",
+      "scenario": "REAL/ADR",
+      "instance": "R-02",
+      "text": "What is the Search Indexer batch window?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "5 minutes",
+        "evidence": ["cf:page:9001"]
+      }
+    },
+    {
+      "id": "R-03",
+      "scenario": "REAL/README table",
+      "instance": "R-03",
+      "text": "What is the cache ttl of the Session Cache?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "10 minutes",
+        "evidence": ["cf:page:9002"]
+      }
+    },
+    {
+      "id": "R-04",
+      "scenario": "REAL/release notes vs limits page",
+      "instance": "R-04",
+      "text": "What is the Upload Service max payload size?",
+      "environment": null,
+      "gold": {
+        "status": "CONFLICTED",
+        "value": null,
+        "evidence": ["cf:page:9003", "cf:page:9004", "jira:issue:PLAT-310"]
+      }
+    },
+    {
+      "id": "R-05",
+      "scenario": "REAL/policy page",
+      "instance": "R-05",
+      "text": "What is the response SLA for priority 1 tickets at the Support Desk?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "2 hours",
+        "evidence": ["cf:page:9005"]
+      }
+    },
+    {
+      "id": "R-06",
+      "scenario": "REAL/environment split",
+      "instance": "R-06",
+      "text": "What is the Payment Router data retention in production?",
+      "environment": "production",
+      "gold": {
+        "status": "ALIGNED",
+        "value": "90 days",
+        "evidence": ["cf:page:9006"]
+      }
+    },
+    {
+      "id": "R-07",
+      "scenario": "REAL/environment split",
+      "instance": "R-07",
+      "text": "What is the Payment Router data retention in staging?",
+      "environment": "staging",
+      "gold": {
+        "status": "ALIGNED",
+        "value": "7 days",
+        "evidence": ["cf:page:9006"]
+      }
+    },
+    {
+      "id": "R-08",
+      "scenario": "REAL/policy with a Jira change request",
+      "instance": "R-08",
+      "text": "What is the approval threshold under the Expense Policy?",
+      "environment": null,
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:9007", "jira:issue:PLAT-402"]
+      }
+    },
+    {
+      "id": "R-09",
+      "scenario": "REAL/architecture overview",
+      "instance": "R-09",
+      "text": "What is the Notification Relay rate limit?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "200 requests per minute",
+        "evidence": ["cf:page:9008"]
+      }
+    },
+    {
+      "id": "R-10",
+      "scenario": "REAL/two pages disagree",
+      "instance": "R-10",
+      "text": "What is the Reporting Gateway data retention?",
+      "environment": null,
+      "gold": {
+        "status": "CONFLICTED",
+        "value": null,
+        "evidence": ["cf:page:9009", "cf:page:9010"]
+      }
+    },
+    {
+      "id": "R-11",
+      "scenario": "REAL/meeting notes with a plan",
+      "instance": "R-11",
+      "text": "What is the Audit Exporter request timeout?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "60 seconds",
+        "evidence": ["cf:page:9011"]
+      }
+    },
+    {
+      "id": "R-12",
+      "scenario": "REAL/FAQ",
+      "instance": "R-12",
+      "text": "What is the Webhook Dispatcher response SLA?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "4 hours",
+        "evidence": ["cf:page:9012"]
+      }
+    },
+    {
+      "id": "R-13",
+      "scenario": "REAL/abandoned change",
+      "instance": "R-13",
+      "text": "What is the Refund Worker request timeout?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "45 seconds",
+        "evidence": ["cf:page:9013"]
+      }
+    },
+    {
+      "id": "R-14",
+      "scenario": "REAL/distractor attribute",
+      "instance": "R-14",
+      "text": "What is the Settlement Batch Job connection pool size?",
+      "environment": null,
+      "gold": {
+        "status": "INSUFFICIENT",
+        "value": null,
+        "evidence": []
+      }
+    },
+    {
+      "id": "R-15",
+      "scenario": "REAL/rejected RFC",
+      "instance": "R-15",
+      "text": "What is the Identity Cache cache ttl?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "20 minutes",
+        "evidence": ["cf:page:9015"]
+      }
+    },
+    {
+      "id": "R-16",
+      "scenario": "REAL/unknown system",
+      "instance": "R-16",
+      "text": "What is the Mobile Push Service rate limit?",
+      "environment": null,
+      "gold": {
+        "status": "INSUFFICIENT",
+        "value": null,
+        "evidence": []
+      }
+    }
+  ],
+  "drafts": []
+}

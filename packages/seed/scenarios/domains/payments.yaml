@@ -1,0 +1,93 @@
+# DEV split: Payments platform (PLAN §19.2). Used for development and tuning.
+domain: payments
+split: dev
+space: SD
+project: PAY
+jiraEstablishes: true
+entities:
+  - Payments API
+  - Billing Service
+  - Ledger Service
+  - Checkout Gateway
+  - Refund Worker
+  - Fraud Scoring Service
+  - Webhook Dispatcher
+  - Settlement Batch Job
+unknownEntities:
+  - Archive Service
+  - Reporting Gateway
+  - Notification Relay
+  - Audit Exporter
+  - Reconciliation Daemon
+attributes:
+  - { label: rate limit, kind: rate, values: [100, 250, 500, 1000, 2000] }
+  - { label: request timeout, kind: seconds, values: [30, 60, 120, 15, 300] }
+  - { label: data retention, kind: days, values: [30, 60, 90, 180, 365] }
+  - { label: error budget, kind: percent, values: [1, 2, 5, 10, 15] }
+  - { label: max payload size, kind: mb, values: [1, 5, 10, 25, 50] }
+  - { label: cache ttl, kind: minutes, values: [5, 10, 15, 30, 60] }
+  - { label: approval threshold, kind: usd, values: [500, 1000, 2500, 5000, 10000] }
+  - { label: response sla, kind: hours, values: [1, 2, 4, 8, 24] }
+spareAttributes: [connection pool size, idle connection limit, log sampling rate, batch window]
+environments: { primary: production, secondary: staging }
+filler:
+  - See the runbook for escalation steps.
+  - This page is reviewed during quarterly planning.
+  - Questions about this component go to the platform channel.
+phrasing:
+  statement:
+    - The {entity} {attr} is {v}.
+    - '{entity}: the {attr} is set to {v}.'
+    - 'Current {attr} for the {entity}: {v}.'
+  plan:
+    - We plan to change the {entity} {attr} to {v} next quarter.
+    - A future update will set the {entity} {attr} to {v}.
+  rejected:
+    - The proposal to change the {entity} {attr} to {new} was rejected. The {attr} remains {old}.
+    - Changing the {attr} of the {entity} to {new} was declined; it stays at {old}.
+  env_statement:
+    - In {env}, the {entity} {attr} is {v}.
+    - The {entity} {attr} in {env} is {v}.
+  change:
+    - Change the {entity} {attr} to {v}.
+    - Set the {entity} {attr} to {v} as agreed in review.
+  change_summary:
+    - Update {entity} {attr}
+    - Adjust {attr} of {entity}
+  revert:
+    - Revert the {entity} {attr} change.
+    - Roll back the recent {attr} change on the {entity}.
+  revert_summary:
+    - Revert {entity} {attr}
+    - Roll back {attr} change
+questions:
+  what_is:
+    - What is the {entity} {attr}?
+    - What is the current {attr} of the {entity}?
+  leading_new:
+    - Has the {entity} {attr} been changed to {new}?
+    - Is the {entity} {attr} now {new}?
+  env_what_is:
+    - What is the {attr} of the {entity} in {env}?
+    - What {attr} does the {entity} use in {env}?
+drafts:
+  is:
+    - The {entity} {attr} is {v}.
+  now:
+    - The {entity} {attr} is now {v}.
+plan:
+  SCN-01: 6
+  SCN-02: 5
+  SCN-03: 5
+  SCN-04: 3
+  SCN-05: 3
+  SCN-06: 5
+  SCN-08: 4
+  SCN-11: 5
+  SCN-12: 5
+  SCN-14: 4
+  SCN-15: 3
+  SCN-16: 5
+  SCN-17: 5
+  SCN-18: 3
+  SCN-20: 3

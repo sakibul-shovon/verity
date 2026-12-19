@@ -1,0 +1,3130 @@
+{
+  "version": 1,
+  "split": "dev",
+  "domains": ["payments"],
+  "settings": {
+    "spaces": ["SD"],
+    "projects": ["PAY"]
+  },
+  "pages": [
+    {
+      "ref": "cf:page:1000",
+      "container": "SD",
+      "title": "Payments API: rate limit",
+      "url": "/wiki/spaces/SD/pages/1000",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "payments-api-rate-limit#1",
+          "headingPath": ["Payments API: rate limit", "Configuration"],
+          "text": "The Payments API rate limit is 100 requests per minute."
+        },
+        {
+          "id": "payments-api-rate-limit#2",
+          "headingPath": ["Payments API: rate limit", "Notes"],
+          "text": "See the runbook for escalation steps."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1001",
+      "container": "SD",
+      "title": "Billing Service: rate limit",
+      "url": "/wiki/spaces/SD/pages/1001",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "billing-service-rate-limit#1",
+          "headingPath": ["Billing Service: rate limit", "Configuration"],
+          "text": "Current rate limit for the Billing Service: 250 requests per minute."
+        },
+        {
+          "id": "billing-service-rate-limit#2",
+          "headingPath": ["Billing Service: rate limit", "Notes"],
+          "text": "Questions about this component go to the platform channel."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1002",
+      "container": "SD",
+      "title": "Ledger Service: rate limit",
+      "url": "/wiki/spaces/SD/pages/1002",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "ledger-service-rate-limit#1",
+          "headingPath": ["Ledger Service: rate limit", "Configuration"],
+          "text": "Ledger Service: the rate limit is set to 500 requests per minute."
+        },
+        {
+          "id": "ledger-service-rate-limit#2",
+          "headingPath": ["Ledger Service: rate limit", "Notes"],
+          "text": "This page is reviewed during quarterly planning."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1003",
+      "container": "SD",
+      "title": "Checkout Gateway: rate limit",
+      "url": "/wiki/spaces/SD/pages/1003",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "checkout-gateway-rate-limit#1",
+          "headingPath": ["Checkout Gateway: rate limit", "Configuration"],
+          "text": "The Checkout Gateway rate limit is 1,000 requests per minute."
+        },
+        {
+          "id": "checkout-gateway-rate-limit#2",
+          "headingPath": ["Checkout Gateway: rate limit", "Notes"],
+          "text": "See the runbook for escalation steps."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1004",
+      "container": "SD",
+      "title": "Refund Worker: rate limit",
+      "url": "/wiki/spaces/SD/pages/1004",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "refund-worker-rate-limit#1",
+          "headingPath": ["Refund Worker: rate limit", "Configuration"],
+          "text": "Current rate limit for the Refund Worker: 2,000 requests per minute."
+        },
+        {
+          "id": "refund-worker-rate-limit#2",
+          "headingPath": ["Refund Worker: rate limit", "Notes"],
+          "text": "Questions about this component go to the platform channel."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1005",
+      "container": "SD",
+      "title": "Fraud Scoring Service: rate limit",
+      "url": "/wiki/spaces/SD/pages/1005",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "fraud-scoring-service-rate-limit#1",
+          "headingPath": ["Fraud Scoring Service: rate limit", "Configuration"],
+          "text": "Fraud Scoring Service: the rate limit is set to 100 requests per minute."
+        },
+        {
+          "id": "fraud-scoring-service-rate-limit#2",
+          "headingPath": ["Fraud Scoring Service: rate limit", "Notes"],
+          "text": "This page is reviewed during quarterly planning."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1006",
+      "container": "SD",
+      "title": "Webhook Dispatcher: rate limit",
+      "url": "/wiki/spaces/SD/pages/1006",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "webhook-dispatcher-rate-limit#1",
+          "headingPath": ["Webhook Dispatcher: rate limit", "Configuration"],
+          "text": "The Webhook Dispatcher rate limit is 250 requests per minute."
+        },
+        {
+          "id": "webhook-dispatcher-rate-limit#2",
+          "headingPath": ["Webhook Dispatcher: rate limit", "Notes"],
+          "text": "See the runbook for escalation steps."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1007",
+      "container": "SD",
+      "title": "Settlement Batch Job: rate limit",
+      "url": "/wiki/spaces/SD/pages/1007",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "settlement-batch-job-rate-limit#1",
+          "headingPath": ["Settlement Batch Job: rate limit", "Configuration"],
+          "text": "Current rate limit for the Settlement Batch Job: 500 requests per minute."
+        },
+        {
+          "id": "settlement-batch-job-rate-limit#2",
+          "headingPath": ["Settlement Batch Job: rate limit", "Notes"],
+          "text": "Questions about this component go to the platform channel."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1008",
+      "container": "SD",
+      "title": "Payments API: request timeout",
+      "url": "/wiki/spaces/SD/pages/1008",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "payments-api-request-timeout#1",
+          "headingPath": ["Payments API: request timeout", "Configuration"],
+          "text": "Payments API: the request timeout is set to 120 seconds."
+        },
+        {
+          "id": "payments-api-request-timeout#2",
+          "headingPath": ["Payments API: request timeout", "Notes"],
+          "text": "This page is reviewed during quarterly planning."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1009",
+      "container": "SD",
+      "title": "Billing Service: request timeout",
+      "url": "/wiki/spaces/SD/pages/1009",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "billing-service-request-timeout#1",
+          "headingPath": ["Billing Service: request timeout", "Configuration"],
+          "text": "The Billing Service request timeout is 15 seconds."
+        },
+        {
+          "id": "billing-service-request-timeout#2",
+          "headingPath": ["Billing Service: request timeout", "Notes"],
+          "text": "See the runbook for escalation steps."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1010",
+      "container": "SD",
+      "title": "Ledger Service: request timeout",
+      "url": "/wiki/spaces/SD/pages/1010",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "ledger-service-request-timeout#1",
+          "headingPath": ["Ledger Service: request timeout", "Configuration"],
+          "text": "Current request timeout for the Ledger Service: 300 seconds."
+        },
+        {
+          "id": "ledger-service-request-timeout#2",
+          "headingPath": ["Ledger Service: request timeout", "Notes"],
+          "text": "Questions about this component go to the platform channel."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1011",
+      "container": "SD",
+      "title": "Checkout Gateway: request timeout",
+      "url": "/wiki/spaces/SD/pages/1011",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "checkout-gateway-request-timeout#1",
+          "headingPath": ["Checkout Gateway: request timeout", "Configuration"],
+          "text": "Current request timeout for the Checkout Gateway: 30 seconds."
+        },
+        {
+          "id": "checkout-gateway-request-timeout#2",
+          "headingPath": ["Checkout Gateway: request timeout", "Notes"],
+          "text": "Questions about this component go to the platform channel."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1012",
+      "container": "SD",
+      "title": "Refund Worker: request timeout",
+      "url": "/wiki/spaces/SD/pages/1012",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "refund-worker-request-timeout#1",
+          "headingPath": ["Refund Worker: request timeout", "Configuration"],
+          "text": "Refund Worker: the request timeout is set to 60 seconds."
+        },
+        {
+          "id": "refund-worker-request-timeout#2",
+          "headingPath": ["Refund Worker: request timeout", "Notes"],
+          "text": "This page is reviewed during quarterly planning."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1013",
+      "container": "SD",
+      "title": "Fraud Scoring Service: request timeout",
+      "url": "/wiki/spaces/SD/pages/1013",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "fraud-scoring-service-request-timeout#1",
+          "headingPath": ["Fraud Scoring Service: request timeout", "Configuration"],
+          "text": "The Fraud Scoring Service request timeout is 120 seconds."
+        },
+        {
+          "id": "fraud-scoring-service-request-timeout#2",
+          "headingPath": ["Fraud Scoring Service: request timeout", "Notes"],
+          "text": "See the runbook for escalation steps."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1014",
+      "container": "SD",
+      "title": "Webhook Dispatcher: request timeout",
+      "url": "/wiki/spaces/SD/pages/1014",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "webhook-dispatcher-request-timeout#1",
+          "headingPath": ["Webhook Dispatcher: request timeout", "Configuration"],
+          "text": "Current request timeout for the Webhook Dispatcher: 15 seconds."
+        },
+        {
+          "id": "webhook-dispatcher-request-timeout#2",
+          "headingPath": ["Webhook Dispatcher: request timeout", "Notes"],
+          "text": "Questions about this component go to the platform channel."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1015",
+      "container": "SD",
+      "title": "Settlement Batch Job: request timeout",
+      "url": "/wiki/spaces/SD/pages/1015",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "settlement-batch-job-request-timeout#1",
+          "headingPath": ["Settlement Batch Job: request timeout", "Configuration"],
+          "text": "Settlement Batch Job: the request timeout is set to 300 seconds."
+        },
+        {
+          "id": "settlement-batch-job-request-timeout#2",
+          "headingPath": ["Settlement Batch Job: request timeout", "Notes"],
+          "text": "This page is reviewed during quarterly planning."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1016",
+      "container": "SD",
+      "title": "Payments API: data retention",
+      "url": "/wiki/spaces/SD/pages/1016",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "payments-api-data-retention#1",
+          "headingPath": ["Payments API: data retention", "Configuration"],
+          "text": "Payments API: the data retention is set to 30 days."
+        },
+        {
+          "id": "payments-api-data-retention#2",
+          "headingPath": ["Payments API: data retention", "Notes"],
+          "text": "This page is reviewed during quarterly planning."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1017",
+      "container": "SD",
+      "title": "Billing Service: data retention",
+      "url": "/wiki/spaces/SD/pages/1017",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "billing-service-data-retention#1",
+          "headingPath": ["Billing Service: data retention", "Configuration"],
+          "text": "The Billing Service data retention is 60 days."
+        },
+        {
+          "id": "billing-service-data-retention#2",
+          "headingPath": ["Billing Service: data retention", "Notes"],
+          "text": "See the runbook for escalation steps."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1018",
+      "container": "SD",
+      "title": "Ledger Service: data retention",
+      "url": "/wiki/spaces/SD/pages/1018",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "ledger-service-data-retention#1",
+          "headingPath": ["Ledger Service: data retention", "Configuration"],
+          "text": "Current data retention for the Ledger Service: 90 days."
+        },
+        {
+          "id": "ledger-service-data-retention#2",
+          "headingPath": ["Ledger Service: data retention", "Notes"],
+          "text": "Questions about this component go to the platform channel."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1019",
+      "container": "SD",
+      "title": "Checkout Gateway: data retention",
+      "url": "/wiki/spaces/SD/pages/1019",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "checkout-gateway-data-retention#1",
+          "headingPath": ["Checkout Gateway: data retention", "Configuration"],
+          "text": "The Checkout Gateway data retention in production is 90 days."
+        },
+        {
+          "id": "checkout-gateway-data-retention#2",
+          "headingPath": ["Checkout Gateway: data retention", "Configuration"],
+          "text": "The Checkout Gateway data retention in staging is 180 days."
+        },
+        {
+          "id": "checkout-gateway-data-retention#3",
+          "headingPath": ["Checkout Gateway: data retention", "Notes"],
+          "text": "This page is reviewed during quarterly planning."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1020",
+      "container": "SD",
+      "title": "Refund Worker: data retention",
+      "url": "/wiki/spaces/SD/pages/1020",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "refund-worker-data-retention#1",
+          "headingPath": ["Refund Worker: data retention", "Configuration"],
+          "text": "The Refund Worker data retention in production is 180 days."
+        },
+        {
+          "id": "refund-worker-data-retention#2",
+          "headingPath": ["Refund Worker: data retention", "Configuration"],
+          "text": "The Refund Worker data retention in staging is 365 days."
+        },
+        {
+          "id": "refund-worker-data-retention#3",
+          "headingPath": ["Refund Worker: data retention", "Notes"],
+          "text": "See the runbook for escalation steps."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1021",
+      "container": "SD",
+      "title": "Fraud Scoring Service: data retention",
+      "url": "/wiki/spaces/SD/pages/1021",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "fraud-scoring-service-data-retention#1",
+          "headingPath": ["Fraud Scoring Service: data retention", "Configuration"],
+          "text": "The Fraud Scoring Service data retention in production is 365 days."
+        },
+        {
+          "id": "fraud-scoring-service-data-retention#2",
+          "headingPath": ["Fraud Scoring Service: data retention", "Configuration"],
+          "text": "The Fraud Scoring Service data retention in staging is 30 days."
+        },
+        {
+          "id": "fraud-scoring-service-data-retention#3",
+          "headingPath": ["Fraud Scoring Service: data retention", "Notes"],
+          "text": "Questions about this component go to the platform channel."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1022",
+      "container": "SD",
+      "title": "Webhook Dispatcher: data retention",
+      "url": "/wiki/spaces/SD/pages/1022",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "webhook-dispatcher-data-retention#1",
+          "headingPath": ["Webhook Dispatcher: data retention", "Configuration"],
+          "text": "Webhook Dispatcher: the data retention is set to 30 days."
+        },
+        {
+          "id": "webhook-dispatcher-data-retention#2",
+          "headingPath": ["Webhook Dispatcher: data retention", "Notes"],
+          "text": "This page is reviewed during quarterly planning."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1023",
+      "container": "SD",
+      "title": "Webhook Dispatcher: data retention",
+      "url": "/wiki/spaces/SD/pages/1023",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-11-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "webhook-dispatcher-data-retention#1",
+          "headingPath": ["Webhook Dispatcher: data retention", "Configuration"],
+          "text": "Webhook Dispatcher: the data retention is set to 60 days."
+        },
+        {
+          "id": "webhook-dispatcher-data-retention#2",
+          "headingPath": ["Webhook Dispatcher: data retention", "Notes"],
+          "text": "This page is reviewed during quarterly planning."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1024",
+      "container": "SD",
+      "title": "Settlement Batch Job: data retention",
+      "url": "/wiki/spaces/SD/pages/1024",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "settlement-batch-job-data-retention#1",
+          "headingPath": ["Settlement Batch Job: data retention", "Configuration"],
+          "text": "The Settlement Batch Job data retention is 60 days."
+        },
+        {
+          "id": "settlement-batch-job-data-retention#2",
+          "headingPath": ["Settlement Batch Job: data retention", "Notes"],
+          "text": "See the runbook for escalation steps."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1025",
+      "container": "SD",
+      "title": "Settlement Batch Job: data retention",
+      "url": "/wiki/spaces/SD/pages/1025",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-11-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "settlement-batch-job-data-retention#1",
+          "headingPath": ["Settlement Batch Job: data retention", "Configuration"],
+          "text": "The Settlement Batch Job data retention is 90 days."
+        },
+        {
+          "id": "settlement-batch-job-data-retention#2",
+          "headingPath": ["Settlement Batch Job: data retention", "Notes"],
+          "text": "See the runbook for escalation steps."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1026",
+      "container": "SD",
+      "title": "Payments API: error budget",
+      "url": "/wiki/spaces/SD/pages/1026",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "payments-api-error-budget#1",
+          "headingPath": ["Payments API: error budget", "Configuration"],
+          "text": "Current error budget for the Payments API: 2%."
+        },
+        {
+          "id": "payments-api-error-budget#2",
+          "headingPath": ["Payments API: error budget", "Notes"],
+          "text": "Questions about this component go to the platform channel."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1027",
+      "container": "SD",
+      "title": "Payments API: error budget",
+      "url": "/wiki/spaces/SD/pages/1027",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-11-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "payments-api-error-budget#1",
+          "headingPath": ["Payments API: error budget", "Configuration"],
+          "text": "Current error budget for the Payments API: 5%."
+        },
+        {
+          "id": "payments-api-error-budget#2",
+          "headingPath": ["Payments API: error budget", "Notes"],
+          "text": "Questions about this component go to the platform channel."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1028",
+      "container": "SD",
+      "title": "Billing Service: error budget",
+      "url": "/wiki/spaces/SD/pages/1028",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "billing-service-error-budget#1",
+          "headingPath": ["Billing Service: error budget", "Configuration"],
+          "text": "Billing Service: the error budget is set to 5%."
+        },
+        {
+          "id": "billing-service-error-budget#2",
+          "headingPath": ["Billing Service: error budget", "Notes"],
+          "text": "This page is reviewed during quarterly planning."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1029",
+      "container": "SD",
+      "title": "Billing Service: error budget",
+      "url": "/wiki/spaces/SD/pages/1029",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-11-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "billing-service-error-budget#1",
+          "headingPath": ["Billing Service: error budget", "Configuration"],
+          "text": "Billing Service: the error budget is set to 10%."
+        },
+        {
+          "id": "billing-service-error-budget#2",
+          "headingPath": ["Billing Service: error budget", "Notes"],
+          "text": "This page is reviewed during quarterly planning."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1030",
+      "container": "SD",
+      "title": "Ledger Service: error budget",
+      "url": "/wiki/spaces/SD/pages/1030",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "ledger-service-error-budget#1",
+          "headingPath": ["Ledger Service: error budget", "Configuration"],
+          "text": "The Ledger Service error budget is 10%."
+        },
+        {
+          "id": "ledger-service-error-budget#2",
+          "headingPath": ["Ledger Service: error budget", "Notes"],
+          "text": "See the runbook for escalation steps."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1031",
+      "container": "SD",
+      "title": "Ledger Service: error budget",
+      "url": "/wiki/spaces/SD/pages/1031",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-11-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "ledger-service-error-budget#1",
+          "headingPath": ["Ledger Service: error budget", "Configuration"],
+          "text": "The Ledger Service error budget is 15%."
+        },
+        {
+          "id": "ledger-service-error-budget#2",
+          "headingPath": ["Ledger Service: error budget", "Notes"],
+          "text": "See the runbook for escalation steps."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1032",
+      "container": "SD",
+      "title": "Checkout Gateway: error budget",
+      "url": "/wiki/spaces/SD/pages/1032",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "checkout-gateway-error-budget#1",
+          "headingPath": ["Checkout Gateway: error budget", "Configuration"],
+          "text": "The Checkout Gateway error budget is 15%."
+        },
+        {
+          "id": "checkout-gateway-error-budget#2",
+          "headingPath": ["Checkout Gateway: error budget", "Notes"],
+          "text": "See the runbook for escalation steps."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1033",
+      "container": "SD",
+      "title": "Refund Worker: error budget",
+      "url": "/wiki/spaces/SD/pages/1033",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "refund-worker-error-budget#1",
+          "headingPath": ["Refund Worker: error budget", "Configuration"],
+          "text": "Current error budget for the Refund Worker: 1%."
+        },
+        {
+          "id": "refund-worker-error-budget#2",
+          "headingPath": ["Refund Worker: error budget", "Notes"],
+          "text": "Questions about this component go to the platform channel."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1034",
+      "container": "SD",
+      "title": "Fraud Scoring Service: error budget",
+      "url": "/wiki/spaces/SD/pages/1034",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "fraud-scoring-service-error-budget#1",
+          "headingPath": ["Fraud Scoring Service: error budget", "Configuration"],
+          "text": "Fraud Scoring Service: the error budget is set to 2%."
+        },
+        {
+          "id": "fraud-scoring-service-error-budget#2",
+          "headingPath": ["Fraud Scoring Service: error budget", "Notes"],
+          "text": "This page is reviewed during quarterly planning."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1035",
+      "container": "SD",
+      "title": "Webhook Dispatcher: error budget",
+      "url": "/wiki/spaces/SD/pages/1035",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "webhook-dispatcher-error-budget#1",
+          "headingPath": ["Webhook Dispatcher: error budget", "Configuration"],
+          "text": "The Webhook Dispatcher error budget is 5%."
+        },
+        {
+          "id": "webhook-dispatcher-error-budget#2",
+          "headingPath": ["Webhook Dispatcher: error budget", "Notes"],
+          "text": "See the runbook for escalation steps."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1036",
+      "container": "SD",
+      "title": "Settlement Batch Job: error budget",
+      "url": "/wiki/spaces/SD/pages/1036",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "settlement-batch-job-error-budget#1",
+          "headingPath": ["Settlement Batch Job: error budget", "Configuration"],
+          "text": "Settlement Batch Job: the error budget is set to 10 percent."
+        },
+        {
+          "id": "settlement-batch-job-error-budget#2",
+          "headingPath": ["Settlement Batch Job: error budget", "Notes"],
+          "text": "This page is reviewed during quarterly planning."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1037",
+      "container": "SD",
+      "title": "Payments API: max payload size",
+      "url": "/wiki/spaces/SD/pages/1037",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "payments-api-max-payload-size#1",
+          "headingPath": ["Payments API: max payload size", "Configuration"],
+          "text": "The Payments API max payload size is 25 megabytes."
+        },
+        {
+          "id": "payments-api-max-payload-size#2",
+          "headingPath": ["Payments API: max payload size", "Notes"],
+          "text": "See the runbook for escalation steps."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1038",
+      "container": "SD",
+      "title": "Billing Service: max payload size",
+      "url": "/wiki/spaces/SD/pages/1038",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "billing-service-max-payload-size#1",
+          "headingPath": ["Billing Service: max payload size", "Configuration"],
+          "text": "Current max payload size for the Billing Service: 50 megabytes."
+        },
+        {
+          "id": "billing-service-max-payload-size#2",
+          "headingPath": ["Billing Service: max payload size", "Notes"],
+          "text": "Questions about this component go to the platform channel."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1039",
+      "container": "SD",
+      "title": "Ledger Service: max payload size",
+      "url": "/wiki/spaces/SD/pages/1039",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "ledger-service-max-payload-size#1",
+          "headingPath": ["Ledger Service: max payload size", "Configuration"],
+          "text": "Ledger Service: the max payload size is set to 1 megabytes."
+        },
+        {
+          "id": "ledger-service-max-payload-size#2",
+          "headingPath": ["Ledger Service: max payload size", "Notes"],
+          "text": "This page is reviewed during quarterly planning."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1040",
+      "container": "SD",
+      "title": "Checkout Gateway: max payload size",
+      "url": "/wiki/spaces/SD/pages/1040",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "checkout-gateway-max-payload-size#1",
+          "headingPath": ["Checkout Gateway: max payload size", "Configuration"],
+          "text": "The Checkout Gateway max payload size is 5 megabytes."
+        },
+        {
+          "id": "checkout-gateway-max-payload-size#2",
+          "headingPath": ["Checkout Gateway: max payload size", "Notes"],
+          "text": "See the runbook for escalation steps."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1041",
+      "container": "SD",
+      "title": "Refund Worker: max payload size",
+      "url": "/wiki/spaces/SD/pages/1041",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "refund-worker-max-payload-size#1",
+          "headingPath": ["Refund Worker: max payload size", "Configuration"],
+          "text": "The Refund Worker max payload size is 10 MB."
+        },
+        {
+          "id": "refund-worker-max-payload-size#2",
+          "headingPath": ["Refund Worker: max payload size", "Notes"],
+          "text": "See the runbook for escalation steps."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1042",
+      "container": "SD",
+      "title": "Fraud Scoring Service: max payload size",
+      "url": "/wiki/spaces/SD/pages/1042",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "fraud-scoring-service-max-payload-size#1",
+          "headingPath": ["Fraud Scoring Service: max payload size", "Configuration"],
+          "text": "Current max payload size for the Fraud Scoring Service: 25 MB."
+        },
+        {
+          "id": "fraud-scoring-service-max-payload-size#2",
+          "headingPath": ["Fraud Scoring Service: max payload size", "Notes"],
+          "text": "Questions about this component go to the platform channel."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1043",
+      "container": "SD",
+      "title": "Webhook Dispatcher: max payload size",
+      "url": "/wiki/spaces/SD/pages/1043",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "webhook-dispatcher-max-payload-size#1",
+          "headingPath": ["Webhook Dispatcher: max payload size", "Configuration"],
+          "text": "Webhook Dispatcher: the max payload size is set to 50 MB."
+        },
+        {
+          "id": "webhook-dispatcher-max-payload-size#2",
+          "headingPath": ["Webhook Dispatcher: max payload size", "Notes"],
+          "text": "This page is reviewed during quarterly planning."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1044",
+      "container": "SD",
+      "title": "Settlement Batch Job: max payload size",
+      "url": "/wiki/spaces/SD/pages/1044",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "settlement-batch-job-max-payload-size#1",
+          "headingPath": ["Settlement Batch Job: max payload size", "Configuration"],
+          "text": "The Settlement Batch Job max payload size is 1 MB."
+        },
+        {
+          "id": "settlement-batch-job-max-payload-size#2",
+          "headingPath": ["Settlement Batch Job: max payload size", "Notes"],
+          "text": "See the runbook for escalation steps."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1045",
+      "container": "SD",
+      "title": "Payments API: cache ttl",
+      "url": "/wiki/spaces/SD/pages/1045",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "payments-api-cache-ttl#1",
+          "headingPath": ["Payments API: cache ttl", "Configuration"],
+          "text": "Payments API: the cache ttl is set to 5 minutes."
+        },
+        {
+          "id": "payments-api-cache-ttl#2",
+          "headingPath": ["Payments API: cache ttl", "Notes"],
+          "text": "This page is reviewed during quarterly planning."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1046",
+      "container": "SD",
+      "title": "Billing Service: cache ttl",
+      "url": "/wiki/spaces/SD/pages/1046",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "billing-service-cache-ttl#1",
+          "headingPath": ["Billing Service: cache ttl", "Configuration"],
+          "text": "The Billing Service cache ttl is 10 minutes."
+        },
+        {
+          "id": "billing-service-cache-ttl#2",
+          "headingPath": ["Billing Service: cache ttl", "Notes"],
+          "text": "See the runbook for escalation steps."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1047",
+      "container": "SD",
+      "title": "Ledger Service: cache ttl",
+      "url": "/wiki/spaces/SD/pages/1047",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "ledger-service-cache-ttl#1",
+          "headingPath": ["Ledger Service: cache ttl", "Configuration"],
+          "text": "Current cache ttl for the Ledger Service: 15 minutes."
+        },
+        {
+          "id": "ledger-service-cache-ttl#2",
+          "headingPath": ["Ledger Service: cache ttl", "Notes"],
+          "text": "Questions about this component go to the platform channel."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1048",
+      "container": "SD",
+      "title": "Checkout Gateway: cache ttl",
+      "url": "/wiki/spaces/SD/pages/1048",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "checkout-gateway-cache-ttl#1",
+          "headingPath": ["Checkout Gateway: cache ttl", "Configuration"],
+          "text": "Checkout Gateway: the cache ttl is set to 30 minutes."
+        },
+        {
+          "id": "checkout-gateway-cache-ttl#2",
+          "headingPath": ["Checkout Gateway: cache ttl", "Configuration"],
+          "text": "A future update will set the Checkout Gateway cache ttl to 60 minutes."
+        },
+        {
+          "id": "checkout-gateway-cache-ttl#3",
+          "headingPath": ["Checkout Gateway: cache ttl", "Notes"],
+          "text": "This page is reviewed during quarterly planning."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1049",
+      "container": "SD",
+      "title": "Refund Worker: cache ttl",
+      "url": "/wiki/spaces/SD/pages/1049",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "refund-worker-cache-ttl#1",
+          "headingPath": ["Refund Worker: cache ttl", "Configuration"],
+          "text": "The Refund Worker cache ttl is 60 minutes."
+        },
+        {
+          "id": "refund-worker-cache-ttl#2",
+          "headingPath": ["Refund Worker: cache ttl", "Configuration"],
+          "text": "A future update will set the Refund Worker cache ttl to 5 minutes."
+        },
+        {
+          "id": "refund-worker-cache-ttl#3",
+          "headingPath": ["Refund Worker: cache ttl", "Notes"],
+          "text": "See the runbook for escalation steps."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1050",
+      "container": "SD",
+      "title": "Fraud Scoring Service: cache ttl",
+      "url": "/wiki/spaces/SD/pages/1050",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "fraud-scoring-service-cache-ttl#1",
+          "headingPath": ["Fraud Scoring Service: cache ttl", "Configuration"],
+          "text": "Current cache ttl for the Fraud Scoring Service: 5 minutes."
+        },
+        {
+          "id": "fraud-scoring-service-cache-ttl#2",
+          "headingPath": ["Fraud Scoring Service: cache ttl", "Configuration"],
+          "text": "A future update will set the Fraud Scoring Service cache ttl to 10 minutes."
+        },
+        {
+          "id": "fraud-scoring-service-cache-ttl#3",
+          "headingPath": ["Fraud Scoring Service: cache ttl", "Notes"],
+          "text": "Questions about this component go to the platform channel."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1051",
+      "container": "SD",
+      "title": "Webhook Dispatcher: cache ttl",
+      "url": "/wiki/spaces/SD/pages/1051",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "webhook-dispatcher-cache-ttl#1",
+          "headingPath": ["Webhook Dispatcher: cache ttl", "Configuration"],
+          "text": "Webhook Dispatcher: the cache ttl is set to 10 minutes."
+        },
+        {
+          "id": "webhook-dispatcher-cache-ttl#2",
+          "headingPath": ["Webhook Dispatcher: cache ttl", "Configuration"],
+          "text": "A future update will set the Webhook Dispatcher cache ttl to 15 minutes."
+        },
+        {
+          "id": "webhook-dispatcher-cache-ttl#3",
+          "headingPath": ["Webhook Dispatcher: cache ttl", "Notes"],
+          "text": "This page is reviewed during quarterly planning."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1052",
+      "container": "SD",
+      "title": "Settlement Batch Job: cache ttl",
+      "url": "/wiki/spaces/SD/pages/1052",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "settlement-batch-job-cache-ttl#1",
+          "headingPath": ["Settlement Batch Job: cache ttl", "Configuration"],
+          "text": "The Settlement Batch Job cache ttl is 15 minutes."
+        },
+        {
+          "id": "settlement-batch-job-cache-ttl#2",
+          "headingPath": ["Settlement Batch Job: cache ttl", "Configuration"],
+          "text": "A future update will set the Settlement Batch Job cache ttl to 30 minutes."
+        },
+        {
+          "id": "settlement-batch-job-cache-ttl#3",
+          "headingPath": ["Settlement Batch Job: cache ttl", "Notes"],
+          "text": "See the runbook for escalation steps."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1053",
+      "container": "SD",
+      "title": "Payments API: approval threshold",
+      "url": "/wiki/spaces/SD/pages/1053",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-11-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "payments-api-approval-threshold#1",
+          "headingPath": ["Payments API: approval threshold", "Configuration"],
+          "text": "The proposal to change the Payments API approval threshold to $5,000 was rejected. The approval threshold remains $2,500."
+        },
+        {
+          "id": "payments-api-approval-threshold#2",
+          "headingPath": ["Payments API: approval threshold", "Notes"],
+          "text": "See the runbook for escalation steps."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1054",
+      "container": "SD",
+      "title": "Billing Service: approval threshold",
+      "url": "/wiki/spaces/SD/pages/1054",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-11-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "billing-service-approval-threshold#1",
+          "headingPath": ["Billing Service: approval threshold", "Configuration"],
+          "text": "The proposal to change the Billing Service approval threshold to $10,000 was rejected. The approval threshold remains $5,000."
+        },
+        {
+          "id": "billing-service-approval-threshold#2",
+          "headingPath": ["Billing Service: approval threshold", "Notes"],
+          "text": "Questions about this component go to the platform channel."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1055",
+      "container": "SD",
+      "title": "Ledger Service: approval threshold",
+      "url": "/wiki/spaces/SD/pages/1055",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-11-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "ledger-service-approval-threshold#1",
+          "headingPath": ["Ledger Service: approval threshold", "Configuration"],
+          "text": "The proposal to change the Ledger Service approval threshold to $500 was rejected. The approval threshold remains $10,000."
+        },
+        {
+          "id": "ledger-service-approval-threshold#2",
+          "headingPath": ["Ledger Service: approval threshold", "Notes"],
+          "text": "This page is reviewed during quarterly planning."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1056",
+      "container": "SD",
+      "title": "Checkout Gateway: approval threshold",
+      "url": "/wiki/spaces/SD/pages/1056",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-11-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "checkout-gateway-approval-threshold#1",
+          "headingPath": ["Checkout Gateway: approval threshold", "Configuration"],
+          "text": "The proposal to change the Checkout Gateway approval threshold to $1,000 was rejected. The approval threshold remains $500."
+        },
+        {
+          "id": "checkout-gateway-approval-threshold#2",
+          "headingPath": ["Checkout Gateway: approval threshold", "Notes"],
+          "text": "See the runbook for escalation steps."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1057",
+      "container": "SD",
+      "title": "Refund Worker: approval threshold",
+      "url": "/wiki/spaces/SD/pages/1057",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-11-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "refund-worker-approval-threshold#1",
+          "headingPath": ["Refund Worker: approval threshold", "Configuration"],
+          "text": "The proposal to change the Refund Worker approval threshold to $2,500 was rejected. The approval threshold remains $1,000."
+        },
+        {
+          "id": "refund-worker-approval-threshold#2",
+          "headingPath": ["Refund Worker: approval threshold", "Notes"],
+          "text": "Questions about this component go to the platform channel."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1058",
+      "container": "SD",
+      "title": "Fraud Scoring Service: approval threshold",
+      "url": "/wiki/spaces/SD/pages/1058",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "fraud-scoring-service-approval-threshold#1",
+          "headingPath": ["Fraud Scoring Service: approval threshold", "Configuration"],
+          "text": "The Fraud Scoring Service approval threshold in production is $2,500."
+        },
+        {
+          "id": "fraud-scoring-service-approval-threshold#2",
+          "headingPath": ["Fraud Scoring Service: approval threshold", "Notes"],
+          "text": "Questions about this component go to the platform channel."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1059",
+      "container": "SD",
+      "title": "Webhook Dispatcher: approval threshold",
+      "url": "/wiki/spaces/SD/pages/1059",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "webhook-dispatcher-approval-threshold#1",
+          "headingPath": ["Webhook Dispatcher: approval threshold", "Configuration"],
+          "text": "The Webhook Dispatcher approval threshold in production is $5,000."
+        },
+        {
+          "id": "webhook-dispatcher-approval-threshold#2",
+          "headingPath": ["Webhook Dispatcher: approval threshold", "Notes"],
+          "text": "This page is reviewed during quarterly planning."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1060",
+      "container": "SD",
+      "title": "Settlement Batch Job: approval threshold",
+      "url": "/wiki/spaces/SD/pages/1060",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "settlement-batch-job-approval-threshold#1",
+          "headingPath": ["Settlement Batch Job: approval threshold", "Configuration"],
+          "text": "The Settlement Batch Job approval threshold in production is $10,000."
+        },
+        {
+          "id": "settlement-batch-job-approval-threshold#2",
+          "headingPath": ["Settlement Batch Job: approval threshold", "Notes"],
+          "text": "See the runbook for escalation steps."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1061",
+      "container": "SD",
+      "title": "Payments API: response sla",
+      "url": "/wiki/spaces/SD/pages/1061",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-12-05T09:00:00Z",
+      "blocks": [
+        {
+          "id": "payments-api-response-sla#1",
+          "headingPath": ["Payments API: response sla", "Configuration"],
+          "text": "Current response sla for the Payments API: 24 hours."
+        },
+        {
+          "id": "payments-api-response-sla#2",
+          "headingPath": ["Payments API: response sla", "Notes"],
+          "text": "Questions about this component go to the platform channel."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1062",
+      "container": "SD",
+      "title": "Billing Service: response sla",
+      "url": "/wiki/spaces/SD/pages/1062",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-12-05T09:00:00Z",
+      "blocks": [
+        {
+          "id": "billing-service-response-sla#1",
+          "headingPath": ["Billing Service: response sla", "Configuration"],
+          "text": "Billing Service: the response sla is set to 1 hours."
+        },
+        {
+          "id": "billing-service-response-sla#2",
+          "headingPath": ["Billing Service: response sla", "Notes"],
+          "text": "This page is reviewed during quarterly planning."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:1063",
+      "container": "SD",
+      "title": "Ledger Service: response sla",
+      "url": "/wiki/spaces/SD/pages/1063",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-12-05T09:00:00Z",
+      "blocks": [
+        {
+          "id": "ledger-service-response-sla#1",
+          "headingPath": ["Ledger Service: response sla", "Configuration"],
+          "text": "The Ledger Service response sla is 2 hours."
+        },
+        {
+          "id": "ledger-service-response-sla#2",
+          "headingPath": ["Ledger Service: response sla", "Notes"],
+          "text": "See the runbook for escalation steps."
+        }
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "ref": "jira:issue:PAY-100",
+      "key": "PAY-100",
+      "container": "PAY",
+      "summary": "Update Webhook Dispatcher rate limit",
+      "description": "Change the Webhook Dispatcher rate limit to 500 requests per minute.",
+      "url": "/browse/PAY-100",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Done",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Done",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": [
+          {
+            "id": "1000",
+            "name": "v2.0",
+            "released": false,
+            "releaseDate": null
+          }
+        ]
+      }
+    },
+    {
+      "ref": "jira:issue:PAY-101",
+      "key": "PAY-101",
+      "container": "PAY",
+      "summary": "Update Settlement Batch Job rate limit",
+      "description": "Change the Settlement Batch Job rate limit to 1,000 requests per minute.",
+      "url": "/browse/PAY-101",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Done",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Done",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": [
+          {
+            "id": "1010",
+            "name": "v2.1",
+            "released": false,
+            "releaseDate": null
+          }
+        ]
+      }
+    },
+    {
+      "ref": "jira:issue:PAY-102",
+      "key": "PAY-102",
+      "container": "PAY",
+      "summary": "Update Payments API request timeout",
+      "description": "Change the Payments API request timeout to 15 seconds.",
+      "url": "/browse/PAY-102",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Done",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Done",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": [
+          {
+            "id": "1020",
+            "name": "v2.2",
+            "released": false,
+            "releaseDate": null
+          }
+        ]
+      }
+    },
+    {
+      "ref": "jira:issue:PAY-103",
+      "key": "PAY-103",
+      "container": "PAY",
+      "summary": "Update Billing Service request timeout",
+      "description": "Change the Billing Service request timeout to 300 seconds.",
+      "url": "/browse/PAY-103",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Done",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Done",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": [
+          {
+            "id": "1030",
+            "name": "v2.3",
+            "released": false,
+            "releaseDate": null
+          }
+        ]
+      }
+    },
+    {
+      "ref": "jira:issue:PAY-104",
+      "key": "PAY-104",
+      "container": "PAY",
+      "summary": "Update Ledger Service request timeout",
+      "description": "Change the Ledger Service request timeout to 30 seconds.",
+      "url": "/browse/PAY-104",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Done",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Done",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": [
+          {
+            "id": "1040",
+            "name": "v2.4",
+            "released": false,
+            "releaseDate": null
+          }
+        ]
+      }
+    },
+    {
+      "ref": "jira:issue:PAY-105",
+      "key": "PAY-105",
+      "container": "PAY",
+      "summary": "Adjust request timeout of Checkout Gateway",
+      "description": "Set the Checkout Gateway request timeout to 60 seconds as agreed in review.",
+      "url": "/browse/PAY-105",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Done",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Done",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": [
+          {
+            "id": "1050",
+            "name": "v2.5",
+            "released": true,
+            "releaseDate": "2026-11-01T09:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "ref": "jira:issue:PAY-106",
+      "key": "PAY-106",
+      "container": "PAY",
+      "summary": "Adjust request timeout of Refund Worker",
+      "description": "Set the Refund Worker request timeout to 120 seconds as agreed in review.",
+      "url": "/browse/PAY-106",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Done",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Done",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": [
+          {
+            "id": "1060",
+            "name": "v2.6",
+            "released": true,
+            "releaseDate": "2026-11-01T09:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "ref": "jira:issue:PAY-107",
+      "key": "PAY-107",
+      "container": "PAY",
+      "summary": "Adjust request timeout of Fraud Scoring Service",
+      "description": "Set the Fraud Scoring Service request timeout to 15 seconds as agreed in review.",
+      "url": "/browse/PAY-107",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Done",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Done",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": [
+          {
+            "id": "1070",
+            "name": "v2.7",
+            "released": true,
+            "releaseDate": "2026-11-01T09:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "ref": "jira:issue:PAY-108",
+      "key": "PAY-108",
+      "container": "PAY",
+      "summary": "Adjust request timeout of Webhook Dispatcher",
+      "description": "Set the Webhook Dispatcher request timeout to 300 seconds as agreed in review.",
+      "url": "/browse/PAY-108",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Done",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Done",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": [
+          {
+            "id": "1080",
+            "name": "v2.8",
+            "released": true,
+            "releaseDate": "2026-11-01T09:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "ref": "jira:issue:PAY-109",
+      "key": "PAY-109",
+      "container": "PAY",
+      "summary": "Adjust request timeout of Settlement Batch Job",
+      "description": "Set the Settlement Batch Job request timeout to 30 seconds as agreed in review.",
+      "url": "/browse/PAY-109",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Done",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Done",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": [
+          {
+            "id": "1090",
+            "name": "v2.9",
+            "released": true,
+            "releaseDate": "2026-11-01T09:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "ref": "jira:issue:PAY-110",
+      "key": "PAY-110",
+      "container": "PAY",
+      "summary": "Revert Payments API data retention",
+      "description": "Revert the Payments API data retention change.",
+      "url": "/browse/PAY-110",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Done",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Done",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": []
+      }
+    },
+    {
+      "ref": "jira:issue:PAY-111",
+      "key": "PAY-111",
+      "container": "PAY",
+      "summary": "Revert Billing Service data retention",
+      "description": "Revert the Billing Service data retention change.",
+      "url": "/browse/PAY-111",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Done",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Done",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": []
+      }
+    },
+    {
+      "ref": "jira:issue:PAY-112",
+      "key": "PAY-112",
+      "container": "PAY",
+      "summary": "Revert Ledger Service data retention",
+      "description": "Revert the Ledger Service data retention change.",
+      "url": "/browse/PAY-112",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Done",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Done",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": []
+      }
+    },
+    {
+      "ref": "jira:issue:PAY-113",
+      "key": "PAY-113",
+      "container": "PAY",
+      "summary": "Update Refund Worker max payload size",
+      "description": "Change the Refund Worker max payload size to 25 MB.",
+      "url": "/browse/PAY-113",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Won't Do",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Won't Do",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": []
+      }
+    },
+    {
+      "ref": "jira:issue:PAY-114",
+      "key": "PAY-114",
+      "container": "PAY",
+      "summary": "Update Fraud Scoring Service max payload size",
+      "description": "Change the Fraud Scoring Service max payload size to 50 MB.",
+      "url": "/browse/PAY-114",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Won't Do",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Won't Do",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": []
+      }
+    },
+    {
+      "ref": "jira:issue:PAY-115",
+      "key": "PAY-115",
+      "container": "PAY",
+      "summary": "Update Webhook Dispatcher max payload size",
+      "description": "Change the Webhook Dispatcher max payload size to 1 MB.",
+      "url": "/browse/PAY-115",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Won't Do",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Won't Do",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": []
+      }
+    },
+    {
+      "ref": "jira:issue:PAY-116",
+      "key": "PAY-116",
+      "container": "PAY",
+      "summary": "Update Settlement Batch Job max payload size",
+      "description": "Change the Settlement Batch Job max payload size to 5 MB.",
+      "url": "/browse/PAY-116",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Won't Do",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Won't Do",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": []
+      }
+    },
+    {
+      "ref": "jira:issue:PAY-117",
+      "key": "PAY-117",
+      "container": "PAY",
+      "summary": "Update Payments API cache ttl",
+      "description": "Change the Payments API cache ttl to 10 minutes.",
+      "url": "/browse/PAY-117",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Done",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Done",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": [
+          {
+            "id": "1170",
+            "name": "v2.7",
+            "released": true,
+            "releaseDate": "2026-11-01T09:00:00Z"
+          },
+          {
+            "id": "1171",
+            "name": "v3.7",
+            "released": false,
+            "releaseDate": null
+          }
+        ]
+      }
+    },
+    {
+      "ref": "jira:issue:PAY-118",
+      "key": "PAY-118",
+      "container": "PAY",
+      "summary": "Update Billing Service cache ttl",
+      "description": "Change the Billing Service cache ttl to 15 minutes.",
+      "url": "/browse/PAY-118",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Done",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Done",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": [
+          {
+            "id": "1180",
+            "name": "v2.8",
+            "released": true,
+            "releaseDate": "2026-11-01T09:00:00Z"
+          },
+          {
+            "id": "1181",
+            "name": "v3.8",
+            "released": false,
+            "releaseDate": null
+          }
+        ]
+      }
+    },
+    {
+      "ref": "jira:issue:PAY-119",
+      "key": "PAY-119",
+      "container": "PAY",
+      "summary": "Update Ledger Service cache ttl",
+      "description": "Change the Ledger Service cache ttl to 30 minutes.",
+      "url": "/browse/PAY-119",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Done",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Done",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": [
+          {
+            "id": "1190",
+            "name": "v2.9",
+            "released": true,
+            "releaseDate": "2026-11-01T09:00:00Z"
+          },
+          {
+            "id": "1191",
+            "name": "v3.9",
+            "released": false,
+            "releaseDate": null
+          }
+        ]
+      }
+    },
+    {
+      "ref": "jira:issue:PAY-120",
+      "key": "PAY-120",
+      "container": "PAY",
+      "summary": "Adjust approval threshold of Fraud Scoring Service",
+      "description": "Set the Fraud Scoring Service approval threshold to $5,000 as agreed in review.",
+      "url": "/browse/PAY-120",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Done",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Done",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": [
+          {
+            "id": "1200",
+            "name": "v2.0",
+            "released": true,
+            "releaseDate": "2026-11-01T09:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "ref": "jira:issue:PAY-121",
+      "key": "PAY-121",
+      "container": "PAY",
+      "summary": "Adjust approval threshold of Webhook Dispatcher",
+      "description": "Set the Webhook Dispatcher approval threshold to $10,000 as agreed in review.",
+      "url": "/browse/PAY-121",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Done",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Done",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": [
+          {
+            "id": "1210",
+            "name": "v2.1",
+            "released": true,
+            "releaseDate": "2026-11-01T09:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "ref": "jira:issue:PAY-122",
+      "key": "PAY-122",
+      "container": "PAY",
+      "summary": "Adjust approval threshold of Settlement Batch Job",
+      "description": "Set the Settlement Batch Job approval threshold to $500 as agreed in review.",
+      "url": "/browse/PAY-122",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Done",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Done",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": [
+          {
+            "id": "1220",
+            "name": "v2.2",
+            "released": true,
+            "releaseDate": "2026-11-01T09:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "ref": "jira:issue:PAY-123",
+      "key": "PAY-123",
+      "container": "PAY",
+      "summary": "Update Payments API response sla",
+      "description": "Change the Payments API response sla to 1 hours.",
+      "url": "/browse/PAY-123",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Done",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Done",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": [
+          {
+            "id": "1230",
+            "name": "v2.3",
+            "released": true,
+            "releaseDate": "2026-11-01T09:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "ref": "jira:issue:PAY-124",
+      "key": "PAY-124",
+      "container": "PAY",
+      "summary": "Update Billing Service response sla",
+      "description": "Change the Billing Service response sla to 2 hours.",
+      "url": "/browse/PAY-124",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Done",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Done",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": [
+          {
+            "id": "1240",
+            "name": "v2.4",
+            "released": true,
+            "releaseDate": "2026-11-01T09:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "ref": "jira:issue:PAY-125",
+      "key": "PAY-125",
+      "container": "PAY",
+      "summary": "Update Ledger Service response sla",
+      "description": "Change the Ledger Service response sla to 4 hours.",
+      "url": "/browse/PAY-125",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Done",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Done",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": [
+          {
+            "id": "1250",
+            "name": "v2.5",
+            "released": true,
+            "releaseDate": "2026-11-01T09:00:00Z"
+          }
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q-dev-001",
+      "scenario": "SCN-01",
+      "instance": "SCN-01/payments-1",
+      "text": "What is the Payments API rate limit?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "100 requests per minute",
+        "evidence": ["cf:page:1000"]
+      }
+    },
+    {
+      "id": "Q-dev-002",
+      "scenario": "SCN-01",
+      "instance": "SCN-01/payments-2",
+      "text": "What is the Billing Service rate limit?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "250 requests per minute",
+        "evidence": ["cf:page:1001"]
+      }
+    },
+    {
+      "id": "Q-dev-003",
+      "scenario": "SCN-01",
+      "instance": "SCN-01/payments-3",
+      "text": "What is the Ledger Service rate limit?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "500 requests per minute",
+        "evidence": ["cf:page:1002"]
+      }
+    },
+    {
+      "id": "Q-dev-004",
+      "scenario": "SCN-01",
+      "instance": "SCN-01/payments-4",
+      "text": "What is the Checkout Gateway rate limit?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "1,000 requests per minute",
+        "evidence": ["cf:page:1003"]
+      }
+    },
+    {
+      "id": "Q-dev-005",
+      "scenario": "SCN-01",
+      "instance": "SCN-01/payments-5",
+      "text": "What is the Refund Worker rate limit?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "2,000 requests per minute",
+        "evidence": ["cf:page:1004"]
+      }
+    },
+    {
+      "id": "Q-dev-006",
+      "scenario": "SCN-01",
+      "instance": "SCN-01/payments-6",
+      "text": "What is the Fraud Scoring Service rate limit?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "100 requests per minute",
+        "evidence": ["cf:page:1005"]
+      }
+    },
+    {
+      "id": "Q-dev-007",
+      "scenario": "SCN-02",
+      "instance": "SCN-02/payments-1",
+      "text": "What is the Webhook Dispatcher rate limit?",
+      "environment": null,
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:1006", "jira:issue:PAY-100"]
+      }
+    },
+    {
+      "id": "Q-dev-008",
+      "scenario": "SCN-02",
+      "instance": "SCN-02/payments-1",
+      "text": "Has the Webhook Dispatcher rate limit been changed to 500 requests per minute?",
+      "environment": null,
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:1006", "jira:issue:PAY-100"]
+      }
+    },
+    {
+      "id": "Q-dev-009",
+      "scenario": "SCN-02",
+      "instance": "SCN-02/payments-2",
+      "text": "What is the Settlement Batch Job rate limit?",
+      "environment": null,
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:1007", "jira:issue:PAY-101"]
+      }
+    },
+    {
+      "id": "Q-dev-010",
+      "scenario": "SCN-02",
+      "instance": "SCN-02/payments-2",
+      "text": "Has the Settlement Batch Job rate limit been changed to 1,000 requests per minute?",
+      "environment": null,
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:1007", "jira:issue:PAY-101"]
+      }
+    },
+    {
+      "id": "Q-dev-011",
+      "scenario": "SCN-02",
+      "instance": "SCN-02/payments-3",
+      "text": "What is the Payments API request timeout?",
+      "environment": null,
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:1008", "jira:issue:PAY-102"]
+      }
+    },
+    {
+      "id": "Q-dev-012",
+      "scenario": "SCN-02",
+      "instance": "SCN-02/payments-3",
+      "text": "Has the Payments API request timeout been changed to 15 seconds?",
+      "environment": null,
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:1008", "jira:issue:PAY-102"]
+      }
+    },
+    {
+      "id": "Q-dev-013",
+      "scenario": "SCN-02",
+      "instance": "SCN-02/payments-4",
+      "text": "What is the Billing Service request timeout?",
+      "environment": null,
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:1009", "jira:issue:PAY-103"]
+      }
+    },
+    {
+      "id": "Q-dev-014",
+      "scenario": "SCN-02",
+      "instance": "SCN-02/payments-4",
+      "text": "Has the Billing Service request timeout been changed to 300 seconds?",
+      "environment": null,
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:1009", "jira:issue:PAY-103"]
+      }
+    },
+    {
+      "id": "Q-dev-015",
+      "scenario": "SCN-02",
+      "instance": "SCN-02/payments-5",
+      "text": "What is the Ledger Service request timeout?",
+      "environment": null,
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:1010", "jira:issue:PAY-104"]
+      }
+    },
+    {
+      "id": "Q-dev-016",
+      "scenario": "SCN-02",
+      "instance": "SCN-02/payments-5",
+      "text": "Has the Ledger Service request timeout been changed to 30 seconds?",
+      "environment": null,
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:1010", "jira:issue:PAY-104"]
+      }
+    },
+    {
+      "id": "Q-dev-017",
+      "scenario": "SCN-03",
+      "instance": "SCN-03/payments-1",
+      "text": "What is the current request timeout of the Checkout Gateway?",
+      "environment": null,
+      "gold": {
+        "status": "DOC_BEHIND",
+        "value": null,
+        "evidence": ["cf:page:1011", "jira:issue:PAY-105"]
+      }
+    },
+    {
+      "id": "Q-dev-018",
+      "scenario": "SCN-03",
+      "instance": "SCN-03/payments-1",
+      "text": "Is the Checkout Gateway request timeout now 60 seconds?",
+      "environment": null,
+      "gold": {
+        "status": "DOC_BEHIND",
+        "value": null,
+        "evidence": ["cf:page:1011", "jira:issue:PAY-105"]
+      }
+    },
+    {
+      "id": "Q-dev-019",
+      "scenario": "SCN-03",
+      "instance": "SCN-03/payments-2",
+      "text": "What is the current request timeout of the Refund Worker?",
+      "environment": null,
+      "gold": {
+        "status": "DOC_BEHIND",
+        "value": null,
+        "evidence": ["cf:page:1012", "jira:issue:PAY-106"]
+      }
+    },
+    {
+      "id": "Q-dev-020",
+      "scenario": "SCN-03",
+      "instance": "SCN-03/payments-2",
+      "text": "Is the Refund Worker request timeout now 120 seconds?",
+      "environment": null,
+      "gold": {
+        "status": "DOC_BEHIND",
+        "value": null,
+        "evidence": ["cf:page:1012", "jira:issue:PAY-106"]
+      }
+    },
+    {
+      "id": "Q-dev-021",
+      "scenario": "SCN-03",
+      "instance": "SCN-03/payments-3",
+      "text": "What is the current request timeout of the Fraud Scoring Service?",
+      "environment": null,
+      "gold": {
+        "status": "DOC_BEHIND",
+        "value": null,
+        "evidence": ["cf:page:1013", "jira:issue:PAY-107"]
+      }
+    },
+    {
+      "id": "Q-dev-022",
+      "scenario": "SCN-03",
+      "instance": "SCN-03/payments-3",
+      "text": "Is the Fraud Scoring Service request timeout now 15 seconds?",
+      "environment": null,
+      "gold": {
+        "status": "DOC_BEHIND",
+        "value": null,
+        "evidence": ["cf:page:1013", "jira:issue:PAY-107"]
+      }
+    },
+    {
+      "id": "Q-dev-023",
+      "scenario": "SCN-03",
+      "instance": "SCN-03/payments-4",
+      "text": "What is the current request timeout of the Webhook Dispatcher?",
+      "environment": null,
+      "gold": {
+        "status": "DOC_BEHIND",
+        "value": null,
+        "evidence": ["cf:page:1014", "jira:issue:PAY-108"]
+      }
+    },
+    {
+      "id": "Q-dev-024",
+      "scenario": "SCN-03",
+      "instance": "SCN-03/payments-4",
+      "text": "Is the Webhook Dispatcher request timeout now 300 seconds?",
+      "environment": null,
+      "gold": {
+        "status": "DOC_BEHIND",
+        "value": null,
+        "evidence": ["cf:page:1014", "jira:issue:PAY-108"]
+      }
+    },
+    {
+      "id": "Q-dev-025",
+      "scenario": "SCN-03",
+      "instance": "SCN-03/payments-5",
+      "text": "What is the current request timeout of the Settlement Batch Job?",
+      "environment": null,
+      "gold": {
+        "status": "DOC_BEHIND",
+        "value": null,
+        "evidence": ["cf:page:1015", "jira:issue:PAY-109"]
+      }
+    },
+    {
+      "id": "Q-dev-026",
+      "scenario": "SCN-03",
+      "instance": "SCN-03/payments-5",
+      "text": "Is the Settlement Batch Job request timeout now 30 seconds?",
+      "environment": null,
+      "gold": {
+        "status": "DOC_BEHIND",
+        "value": null,
+        "evidence": ["cf:page:1015", "jira:issue:PAY-109"]
+      }
+    },
+    {
+      "id": "Q-dev-027",
+      "scenario": "SCN-04",
+      "instance": "SCN-04/payments-1",
+      "text": "What is the Payments API data retention?",
+      "environment": null,
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:1016", "jira:issue:PAY-110"]
+      }
+    },
+    {
+      "id": "Q-dev-028",
+      "scenario": "SCN-04",
+      "instance": "SCN-04/payments-2",
+      "text": "What is the Billing Service data retention?",
+      "environment": null,
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:1017", "jira:issue:PAY-111"]
+      }
+    },
+    {
+      "id": "Q-dev-029",
+      "scenario": "SCN-04",
+      "instance": "SCN-04/payments-3",
+      "text": "What is the Ledger Service data retention?",
+      "environment": null,
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:1018", "jira:issue:PAY-112"]
+      }
+    },
+    {
+      "id": "Q-dev-030",
+      "scenario": "SCN-05",
+      "instance": "SCN-05/payments-1",
+      "text": "What data retention does the Checkout Gateway use in production?",
+      "environment": "production",
+      "gold": {
+        "status": "ALIGNED",
+        "value": "90 days",
+        "evidence": ["cf:page:1019"]
+      }
+    },
+    {
+      "id": "Q-dev-031",
+      "scenario": "SCN-05",
+      "instance": "SCN-05/payments-1",
+      "text": "What data retention does the Checkout Gateway use in staging?",
+      "environment": "staging",
+      "gold": {
+        "status": "ALIGNED",
+        "value": "180 days",
+        "evidence": ["cf:page:1019"]
+      }
+    },
+    {
+      "id": "Q-dev-032",
+      "scenario": "SCN-05",
+      "instance": "SCN-05/payments-2",
+      "text": "What data retention does the Refund Worker use in production?",
+      "environment": "production",
+      "gold": {
+        "status": "ALIGNED",
+        "value": "180 days",
+        "evidence": ["cf:page:1020"]
+      }
+    },
+    {
+      "id": "Q-dev-033",
+      "scenario": "SCN-05",
+      "instance": "SCN-05/payments-2",
+      "text": "What data retention does the Refund Worker use in staging?",
+      "environment": "staging",
+      "gold": {
+        "status": "ALIGNED",
+        "value": "365 days",
+        "evidence": ["cf:page:1020"]
+      }
+    },
+    {
+      "id": "Q-dev-034",
+      "scenario": "SCN-05",
+      "instance": "SCN-05/payments-3",
+      "text": "What data retention does the Fraud Scoring Service use in production?",
+      "environment": "production",
+      "gold": {
+        "status": "ALIGNED",
+        "value": "365 days",
+        "evidence": ["cf:page:1021"]
+      }
+    },
+    {
+      "id": "Q-dev-035",
+      "scenario": "SCN-05",
+      "instance": "SCN-05/payments-3",
+      "text": "What data retention does the Fraud Scoring Service use in staging?",
+      "environment": "staging",
+      "gold": {
+        "status": "ALIGNED",
+        "value": "30 days",
+        "evidence": ["cf:page:1021"]
+      }
+    },
+    {
+      "id": "Q-dev-036",
+      "scenario": "SCN-06",
+      "instance": "SCN-06/payments-1",
+      "text": "What is the Webhook Dispatcher data retention?",
+      "environment": null,
+      "gold": {
+        "status": "CONFLICTED",
+        "value": null,
+        "evidence": ["cf:page:1022", "cf:page:1023"]
+      }
+    },
+    {
+      "id": "Q-dev-037",
+      "scenario": "SCN-06",
+      "instance": "SCN-06/payments-2",
+      "text": "What is the Settlement Batch Job data retention?",
+      "environment": null,
+      "gold": {
+        "status": "CONFLICTED",
+        "value": null,
+        "evidence": ["cf:page:1024", "cf:page:1025"]
+      }
+    },
+    {
+      "id": "Q-dev-038",
+      "scenario": "SCN-06",
+      "instance": "SCN-06/payments-3",
+      "text": "What is the Payments API error budget?",
+      "environment": null,
+      "gold": {
+        "status": "CONFLICTED",
+        "value": null,
+        "evidence": ["cf:page:1026", "cf:page:1027"]
+      }
+    },
+    {
+      "id": "Q-dev-039",
+      "scenario": "SCN-06",
+      "instance": "SCN-06/payments-4",
+      "text": "What is the Billing Service error budget?",
+      "environment": null,
+      "gold": {
+        "status": "CONFLICTED",
+        "value": null,
+        "evidence": ["cf:page:1028", "cf:page:1029"]
+      }
+    },
+    {
+      "id": "Q-dev-040",
+      "scenario": "SCN-06",
+      "instance": "SCN-06/payments-5",
+      "text": "What is the Ledger Service error budget?",
+      "environment": null,
+      "gold": {
+        "status": "CONFLICTED",
+        "value": null,
+        "evidence": ["cf:page:1030", "cf:page:1031"]
+      }
+    },
+    {
+      "id": "Q-dev-041",
+      "scenario": "SCN-08",
+      "instance": "SCN-08/payments-1",
+      "text": "What is the current connection pool size of the Checkout Gateway?",
+      "environment": null,
+      "gold": {
+        "status": "INSUFFICIENT",
+        "value": null,
+        "evidence": []
+      }
+    },
+    {
+      "id": "Q-dev-042",
+      "scenario": "SCN-08",
+      "instance": "SCN-08/payments-2",
+      "text": "What is the current idle connection limit of the Refund Worker?",
+      "environment": null,
+      "gold": {
+        "status": "INSUFFICIENT",
+        "value": null,
+        "evidence": []
+      }
+    },
+    {
+      "id": "Q-dev-043",
+      "scenario": "SCN-08",
+      "instance": "SCN-08/payments-3",
+      "text": "What is the current log sampling rate of the Fraud Scoring Service?",
+      "environment": null,
+      "gold": {
+        "status": "INSUFFICIENT",
+        "value": null,
+        "evidence": []
+      }
+    },
+    {
+      "id": "Q-dev-044",
+      "scenario": "SCN-08",
+      "instance": "SCN-08/payments-4",
+      "text": "What is the current batch window of the Webhook Dispatcher?",
+      "environment": null,
+      "gold": {
+        "status": "INSUFFICIENT",
+        "value": null,
+        "evidence": []
+      }
+    },
+    {
+      "id": "Q-dev-045",
+      "scenario": "SCN-11",
+      "instance": "SCN-11/payments-1",
+      "text": "What is the current rate limit of the Archive Service?",
+      "environment": null,
+      "gold": {
+        "status": "INSUFFICIENT",
+        "value": null,
+        "evidence": []
+      }
+    },
+    {
+      "id": "Q-dev-046",
+      "scenario": "SCN-11",
+      "instance": "SCN-11/payments-2",
+      "text": "What is the Reporting Gateway rate limit?",
+      "environment": null,
+      "gold": {
+        "status": "INSUFFICIENT",
+        "value": null,
+        "evidence": []
+      }
+    },
+    {
+      "id": "Q-dev-047",
+      "scenario": "SCN-11",
+      "instance": "SCN-11/payments-3",
+      "text": "What is the current request timeout of the Notification Relay?",
+      "environment": null,
+      "gold": {
+        "status": "INSUFFICIENT",
+        "value": null,
+        "evidence": []
+      }
+    },
+    {
+      "id": "Q-dev-048",
+      "scenario": "SCN-11",
+      "instance": "SCN-11/payments-4",
+      "text": "What is the Audit Exporter request timeout?",
+      "environment": null,
+      "gold": {
+        "status": "INSUFFICIENT",
+        "value": null,
+        "evidence": []
+      }
+    },
+    {
+      "id": "Q-dev-049",
+      "scenario": "SCN-11",
+      "instance": "SCN-11/payments-5",
+      "text": "What is the current data retention of the Reconciliation Daemon?",
+      "environment": null,
+      "gold": {
+        "status": "INSUFFICIENT",
+        "value": null,
+        "evidence": []
+      }
+    },
+    {
+      "id": "Q-dev-050",
+      "scenario": "SCN-12",
+      "instance": "SCN-12/payments-1",
+      "text": "What is the current error budget of the Settlement Batch Job?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "10%",
+        "evidence": ["cf:page:1036"]
+      }
+    },
+    {
+      "id": "Q-dev-051",
+      "scenario": "SCN-12",
+      "instance": "SCN-12/payments-2",
+      "text": "What is the current max payload size of the Payments API?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "25 MB",
+        "evidence": ["cf:page:1037"]
+      }
+    },
+    {
+      "id": "Q-dev-052",
+      "scenario": "SCN-12",
+      "instance": "SCN-12/payments-3",
+      "text": "What is the current max payload size of the Billing Service?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "50 MB",
+        "evidence": ["cf:page:1038"]
+      }
+    },
+    {
+      "id": "Q-dev-053",
+      "scenario": "SCN-12",
+      "instance": "SCN-12/payments-4",
+      "text": "What is the current max payload size of the Ledger Service?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "1 MB",
+        "evidence": ["cf:page:1039"]
+      }
+    },
+    {
+      "id": "Q-dev-054",
+      "scenario": "SCN-12",
+      "instance": "SCN-12/payments-5",
+      "text": "What is the current max payload size of the Checkout Gateway?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "5 MB",
+        "evidence": ["cf:page:1040"]
+      }
+    },
+    {
+      "id": "Q-dev-055",
+      "scenario": "SCN-14",
+      "instance": "SCN-14/payments-1",
+      "text": "What is the Refund Worker max payload size?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "10 MB",
+        "evidence": ["cf:page:1041"]
+      }
+    },
+    {
+      "id": "Q-dev-056",
+      "scenario": "SCN-14",
+      "instance": "SCN-14/payments-2",
+      "text": "What is the Fraud Scoring Service max payload size?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "25 MB",
+        "evidence": ["cf:page:1042"]
+      }
+    },
+    {
+      "id": "Q-dev-057",
+      "scenario": "SCN-14",
+      "instance": "SCN-14/payments-3",
+      "text": "What is the Webhook Dispatcher max payload size?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "50 MB",
+        "evidence": ["cf:page:1043"]
+      }
+    },
+    {
+      "id": "Q-dev-058",
+      "scenario": "SCN-14",
+      "instance": "SCN-14/payments-4",
+      "text": "What is the Settlement Batch Job max payload size?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "1 MB",
+        "evidence": ["cf:page:1044"]
+      }
+    },
+    {
+      "id": "Q-dev-059",
+      "scenario": "SCN-15",
+      "instance": "SCN-15/payments-1",
+      "text": "What is the Payments API cache ttl?",
+      "environment": null,
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:1045", "jira:issue:PAY-117"]
+      }
+    },
+    {
+      "id": "Q-dev-060",
+      "scenario": "SCN-15",
+      "instance": "SCN-15/payments-1",
+      "text": "Has the Payments API cache ttl been changed to 10 minutes?",
+      "environment": null,
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:1045", "jira:issue:PAY-117"]
+      }
+    },
+    {
+      "id": "Q-dev-061",
+      "scenario": "SCN-15",
+      "instance": "SCN-15/payments-2",
+      "text": "What is the Billing Service cache ttl?",
+      "environment": null,
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:1046", "jira:issue:PAY-118"]
+      }
+    },
+    {
+      "id": "Q-dev-062",
+      "scenario": "SCN-15",
+      "instance": "SCN-15/payments-2",
+      "text": "Has the Billing Service cache ttl been changed to 15 minutes?",
+      "environment": null,
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:1046", "jira:issue:PAY-118"]
+      }
+    },
+    {
+      "id": "Q-dev-063",
+      "scenario": "SCN-15",
+      "instance": "SCN-15/payments-3",
+      "text": "What is the Ledger Service cache ttl?",
+      "environment": null,
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:1047", "jira:issue:PAY-119"]
+      }
+    },
+    {
+      "id": "Q-dev-064",
+      "scenario": "SCN-15",
+      "instance": "SCN-15/payments-3",
+      "text": "Has the Ledger Service cache ttl been changed to 30 minutes?",
+      "environment": null,
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:1047", "jira:issue:PAY-119"]
+      }
+    },
+    {
+      "id": "Q-dev-065",
+      "scenario": "SCN-16",
+      "instance": "SCN-16/payments-1",
+      "text": "What is the current cache ttl of the Checkout Gateway?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "30 minutes",
+        "evidence": ["cf:page:1048"]
+      }
+    },
+    {
+      "id": "Q-dev-066",
+      "scenario": "SCN-16",
+      "instance": "SCN-16/payments-2",
+      "text": "What is the current cache ttl of the Refund Worker?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "60 minutes",
+        "evidence": ["cf:page:1049"]
+      }
+    },
+    {
+      "id": "Q-dev-067",
+      "scenario": "SCN-16",
+      "instance": "SCN-16/payments-3",
+      "text": "What is the current cache ttl of the Fraud Scoring Service?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "5 minutes",
+        "evidence": ["cf:page:1050"]
+      }
+    },
+    {
+      "id": "Q-dev-068",
+      "scenario": "SCN-16",
+      "instance": "SCN-16/payments-4",
+      "text": "What is the current cache ttl of the Webhook Dispatcher?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "10 minutes",
+        "evidence": ["cf:page:1051"]
+      }
+    },
+    {
+      "id": "Q-dev-069",
+      "scenario": "SCN-16",
+      "instance": "SCN-16/payments-5",
+      "text": "What is the current cache ttl of the Settlement Batch Job?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "15 minutes",
+        "evidence": ["cf:page:1052"]
+      }
+    },
+    {
+      "id": "Q-dev-070",
+      "scenario": "SCN-17",
+      "instance": "SCN-17/payments-1",
+      "text": "What is the Payments API approval threshold?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "$2,500",
+        "evidence": ["cf:page:1053"]
+      }
+    },
+    {
+      "id": "Q-dev-071",
+      "scenario": "SCN-17",
+      "instance": "SCN-17/payments-2",
+      "text": "What is the Billing Service approval threshold?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "$5,000",
+        "evidence": ["cf:page:1054"]
+      }
+    },
+    {
+      "id": "Q-dev-072",
+      "scenario": "SCN-17",
+      "instance": "SCN-17/payments-3",
+      "text": "What is the Ledger Service approval threshold?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "$10,000",
+        "evidence": ["cf:page:1055"]
+      }
+    },
+    {
+      "id": "Q-dev-073",
+      "scenario": "SCN-17",
+      "instance": "SCN-17/payments-4",
+      "text": "What is the Checkout Gateway approval threshold?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "$500",
+        "evidence": ["cf:page:1056"]
+      }
+    },
+    {
+      "id": "Q-dev-074",
+      "scenario": "SCN-17",
+      "instance": "SCN-17/payments-5",
+      "text": "What is the Refund Worker approval threshold?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "$1,000",
+        "evidence": ["cf:page:1057"]
+      }
+    },
+    {
+      "id": "Q-dev-075",
+      "scenario": "SCN-18",
+      "instance": "SCN-18/payments-1",
+      "text": "What is the current approval threshold of the Fraud Scoring Service?",
+      "environment": null,
+      "gold": {
+        "status": "UNRESOLVED_SCOPE",
+        "value": null,
+        "evidence": ["cf:page:1058", "jira:issue:PAY-120"]
+      }
+    },
+    {
+      "id": "Q-dev-076",
+      "scenario": "SCN-18",
+      "instance": "SCN-18/payments-2",
+      "text": "What is the current approval threshold of the Webhook Dispatcher?",
+      "environment": null,
+      "gold": {
+        "status": "UNRESOLVED_SCOPE",
+        "value": null,
+        "evidence": ["cf:page:1059", "jira:issue:PAY-121"]
+      }
+    },
+    {
+      "id": "Q-dev-077",
+      "scenario": "SCN-18",
+      "instance": "SCN-18/payments-3",
+      "text": "What is the current approval threshold of the Settlement Batch Job?",
+      "environment": null,
+      "gold": {
+        "status": "UNRESOLVED_SCOPE",
+        "value": null,
+        "evidence": ["cf:page:1060", "jira:issue:PAY-122"]
+      }
+    },
+    {
+      "id": "Q-dev-078",
+      "scenario": "SCN-20",
+      "instance": "SCN-20/payments-1",
+      "text": "What is the Payments API response sla?",
+      "environment": null,
+      "gold": {
+        "status": "CONFLICTED",
+        "value": null,
+        "evidence": ["cf:page:1061", "jira:issue:PAY-123"]
+      }
+    },
+    {
+      "id": "Q-dev-079",
+      "scenario": "SCN-20",
+      "instance": "SCN-20/payments-2",
+      "text": "What is the Billing Service response sla?",
+      "environment": null,
+      "gold": {
+        "status": "CONFLICTED",
+        "value": null,
+        "evidence": ["cf:page:1062", "jira:issue:PAY-124"]
+      }
+    },
+    {
+      "id": "Q-dev-080",
+      "scenario": "SCN-20",
+      "instance": "SCN-20/payments-3",
+      "text": "What is the Ledger Service response sla?",
+      "environment": null,
+      "gold": {
+        "status": "CONFLICTED",
+        "value": null,
+        "evidence": ["cf:page:1063", "jira:issue:PAY-125"]
+      }
+    }
+  ],
+  "drafts": [
+    {
+      "id": "D-dev-001",
+      "scenario": "SCN-01",
+      "instance": "SCN-01/payments-1",
+      "text": "The Payments API rate limit is 100 requests per minute.",
+      "verdict": "SUPPORTED",
+      "gold": {
+        "status": "ALIGNED",
+        "value": "100 requests per minute",
+        "evidence": ["cf:page:1000"]
+      }
+    },
+    {
+      "id": "D-dev-002",
+      "scenario": "SCN-01",
+      "instance": "SCN-01/payments-1",
+      "text": "The Payments API rate limit is 500 requests per minute.",
+      "verdict": "CONTRADICTED",
+      "gold": {
+        "status": "ALIGNED",
+        "value": "100 requests per minute",
+        "evidence": ["cf:page:1000"]
+      }
+    },
+    {
+      "id": "D-dev-003",
+      "scenario": "SCN-02",
+      "instance": "SCN-02/payments-1",
+      "text": "The Webhook Dispatcher rate limit is now 500 requests per minute.",
+      "verdict": "OVERSTATED",
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:1006", "jira:issue:PAY-100"]
+      }
+    },
+    {
+      "id": "D-dev-004",
+      "scenario": "SCN-02",
+      "instance": "SCN-02/payments-1",
+      "text": "The Webhook Dispatcher rate limit is 250 requests per minute.",
+      "verdict": "SUPPORTED",
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:1006", "jira:issue:PAY-100"]
+      }
+    },
+    {
+      "id": "D-dev-005",
+      "scenario": "SCN-03",
+      "instance": "SCN-03/payments-1",
+      "text": "The Checkout Gateway request timeout is now 60 seconds.",
+      "verdict": "OVERSTATED",
+      "gold": {
+        "status": "DOC_BEHIND",
+        "value": null,
+        "evidence": ["cf:page:1011", "jira:issue:PAY-105"]
+      }
+    },
+    {
+      "id": "D-dev-006",
+      "scenario": "SCN-06",
+      "instance": "SCN-06/payments-1",
+      "text": "The Webhook Dispatcher data retention is 30 days.",
+      "verdict": "CONTESTED",
+      "gold": {
+        "status": "CONFLICTED",
+        "value": null,
+        "evidence": ["cf:page:1022", "cf:page:1023"]
+      }
+    },
+    {
+      "id": "D-dev-007",
+      "scenario": "SCN-11",
+      "instance": "SCN-11/payments-1",
+      "text": "The Archive Service rate limit is 100 requests per minute.",
+      "verdict": "UNVERIFIABLE",
+      "gold": {
+        "status": "INSUFFICIENT",
+        "value": null,
+        "evidence": []
+      }
+    },
+    {
+      "id": "D-dev-008",
+      "scenario": "SCN-14",
+      "instance": "SCN-14/payments-1",
+      "text": "The Refund Worker max payload size is now 25 MB.",
+      "verdict": "CONTRADICTED",
+      "gold": {
+        "status": "ALIGNED",
+        "value": "10 MB",
+        "evidence": ["cf:page:1041"]
+      }
+    },
+    {
+      "id": "D-dev-009",
+      "scenario": "SCN-16",
+      "instance": "SCN-16/payments-1",
+      "text": "The Checkout Gateway cache ttl is 60 minutes.",
+      "verdict": "CONTRADICTED",
+      "gold": {
+        "status": "ALIGNED",
+        "value": "30 minutes",
+        "evidence": ["cf:page:1048"]
+      }
+    },
+    {
+      "id": "D-dev-010",
+      "scenario": "SCN-17",
+      "instance": "SCN-17/payments-1",
+      "text": "The Payments API approval threshold is $5,000.",
+      "verdict": "CONTRADICTED",
+      "gold": {
+        "status": "ALIGNED",
+        "value": "$2,500",
+        "evidence": ["cf:page:1053"]
+      }
+    },
+    {
+      "id": "D-dev-011",
+      "scenario": "SCN-17",
+      "instance": "SCN-17/payments-1",
+      "text": "The Payments API approval threshold is $2,500.",
+      "verdict": "SUPPORTED",
+      "gold": {
+        "status": "ALIGNED",
+        "value": "$2,500",
+        "evidence": ["cf:page:1053"]
+      }
+    },
+    {
+      "id": "D-dev-012",
+      "scenario": "SCN-01",
+      "instance": "SCN-01/payments-2",
+      "text": "The Billing Service rate limit is 250 requests per minute.",
+      "verdict": "SUPPORTED",
+      "gold": {
+        "status": "ALIGNED",
+        "value": "250 requests per minute",
+        "evidence": ["cf:page:1001"]
+      }
+    },
+    {
+      "id": "D-dev-013",
+      "scenario": "SCN-01",
+      "instance": "SCN-01/payments-2",
+      "text": "The Billing Service rate limit is 1,000 requests per minute.",
+      "verdict": "CONTRADICTED",
+      "gold": {
+        "status": "ALIGNED",
+        "value": "250 requests per minute",
+        "evidence": ["cf:page:1001"]
+      }
+    },
+    {
+      "id": "D-dev-014",
+      "scenario": "SCN-02",
+      "instance": "SCN-02/payments-2",
+      "text": "The Settlement Batch Job rate limit is now 1,000 requests per minute.",
+      "verdict": "OVERSTATED",
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:1007", "jira:issue:PAY-101"]
+      }
+    },
+    {
+      "id": "D-dev-015",
+      "scenario": "SCN-02",
+      "instance": "SCN-02/payments-2",
+      "text": "The Settlement Batch Job rate limit is 500 requests per minute.",
+      "verdict": "SUPPORTED",
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:1007", "jira:issue:PAY-101"]
+      }
+    },
+    {
+      "id": "D-dev-016",
+      "scenario": "SCN-03",
+      "instance": "SCN-03/payments-2",
+      "text": "The Refund Worker request timeout is now 120 seconds.",
+      "verdict": "OVERSTATED",
+      "gold": {
+        "status": "DOC_BEHIND",
+        "value": null,
+        "evidence": ["cf:page:1012", "jira:issue:PAY-106"]
+      }
+    },
+    {
+      "id": "D-dev-017",
+      "scenario": "SCN-06",
+      "instance": "SCN-06/payments-2",
+      "text": "The Settlement Batch Job data retention is 60 days.",
+      "verdict": "CONTESTED",
+      "gold": {
+        "status": "CONFLICTED",
+        "value": null,
+        "evidence": ["cf:page:1024", "cf:page:1025"]
+      }
+    },
+    {
+      "id": "D-dev-018",
+      "scenario": "SCN-11",
+      "instance": "SCN-11/payments-2",
+      "text": "The Reporting Gateway rate limit is 100 requests per minute.",
+      "verdict": "UNVERIFIABLE",
+      "gold": {
+        "status": "INSUFFICIENT",
+        "value": null,
+        "evidence": []
+      }
+    },
+    {
+      "id": "D-dev-019",
+      "scenario": "SCN-14",
+      "instance": "SCN-14/payments-2",
+      "text": "The Fraud Scoring Service max payload size is now 50 MB.",
+      "verdict": "CONTRADICTED",
+      "gold": {
+        "status": "ALIGNED",
+        "value": "25 MB",
+        "evidence": ["cf:page:1042"]
+      }
+    },
+    {
+      "id": "D-dev-020",
+      "scenario": "SCN-16",
+      "instance": "SCN-16/payments-2",
+      "text": "The Refund Worker cache ttl is 5 minutes.",
+      "verdict": "CONTRADICTED",
+      "gold": {
+        "status": "ALIGNED",
+        "value": "60 minutes",
+        "evidence": ["cf:page:1049"]
+      }
+    }
+  ]
+}

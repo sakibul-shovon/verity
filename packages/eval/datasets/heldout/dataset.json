@@ -1,0 +1,4785 @@
+{
+  "version": 1,
+  "split": "heldout",
+  "domains": ["identity", "hr"],
+  "settings": {
+    "spaces": ["IAM", "HR"],
+    "projects": ["IDP", "HRX"]
+  },
+  "pages": [
+    {
+      "ref": "cf:page:5000",
+      "container": "IAM",
+      "title": "Identity Provider: login rate limit",
+      "url": "/wiki/spaces/IAM/pages/5000",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "identity-provider-login-rate-limit#1",
+          "headingPath": ["Identity Provider: login rate limit", "Configuration"],
+          "text": "Operators should know that the Identity Provider enforces a login rate limit of 60 requests per minute."
+        },
+        {
+          "id": "identity-provider-login-rate-limit#2",
+          "headingPath": ["Identity Provider: login rate limit", "Notes"],
+          "text": "Ownership and on-call details are tracked in the service catalogue."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5001",
+      "container": "IAM",
+      "title": "Session Service: login rate limit",
+      "url": "/wiki/spaces/IAM/pages/5001",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "session-service-login-rate-limit#1",
+          "headingPath": ["Session Service: login rate limit", "Configuration"],
+          "text": "For the Session Service, the configured login rate limit stands at 120 requests per minute."
+        },
+        {
+          "id": "session-service-login-rate-limit#2",
+          "headingPath": ["Session Service: login rate limit", "Notes"],
+          "text": "Refer to the security handbook for background."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5002",
+      "container": "IAM",
+      "title": "MFA Gateway: login rate limit",
+      "url": "/wiki/spaces/IAM/pages/5002",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "mfa-gateway-login-rate-limit#1",
+          "headingPath": ["MFA Gateway: login rate limit", "Configuration"],
+          "text": "Configuration note (MFA Gateway): login rate limit = 300 requests per minute."
+        },
+        {
+          "id": "mfa-gateway-login-rate-limit#2",
+          "headingPath": ["MFA Gateway: login rate limit", "Notes"],
+          "text": "Changes to this component follow the standard review process."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5003",
+      "container": "IAM",
+      "title": "Directory Sync: login rate limit",
+      "url": "/wiki/spaces/IAM/pages/5003",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "directory-sync-login-rate-limit#1",
+          "headingPath": ["Directory Sync: login rate limit", "Configuration"],
+          "text": "Operators should know that the Directory Sync enforces a login rate limit of 600 requests per minute."
+        },
+        {
+          "id": "directory-sync-login-rate-limit#2",
+          "headingPath": ["Directory Sync: login rate limit", "Notes"],
+          "text": "Ownership and on-call details are tracked in the service catalogue."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5004",
+      "container": "IAM",
+      "title": "Token Service: login rate limit",
+      "url": "/wiki/spaces/IAM/pages/5004",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "token-service-login-rate-limit#1",
+          "headingPath": ["Token Service: login rate limit", "Configuration"],
+          "text": "For the Token Service, the configured login rate limit stands at 900 requests per minute."
+        },
+        {
+          "id": "token-service-login-rate-limit#2",
+          "headingPath": ["Token Service: login rate limit", "Notes"],
+          "text": "Refer to the security handbook for background."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5005",
+      "container": "IAM",
+      "title": "SAML Bridge: login rate limit",
+      "url": "/wiki/spaces/IAM/pages/5005",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "saml-bridge-login-rate-limit#1",
+          "headingPath": ["SAML Bridge: login rate limit", "Configuration"],
+          "text": "Configuration note (SAML Bridge): login rate limit = 60 requests per minute."
+        },
+        {
+          "id": "saml-bridge-login-rate-limit#2",
+          "headingPath": ["SAML Bridge: login rate limit", "Notes"],
+          "text": "Changes to this component follow the standard review process."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5006",
+      "container": "IAM",
+      "title": "Passkey Registry: login rate limit",
+      "url": "/wiki/spaces/IAM/pages/5006",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "passkey-registry-login-rate-limit#1",
+          "headingPath": ["Passkey Registry: login rate limit", "Configuration"],
+          "text": "Operators should know that the Passkey Registry enforces a login rate limit of 120 requests per minute."
+        },
+        {
+          "id": "passkey-registry-login-rate-limit#2",
+          "headingPath": ["Passkey Registry: login rate limit", "Notes"],
+          "text": "Ownership and on-call details are tracked in the service catalogue."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5007",
+      "container": "IAM",
+      "title": "Identity Provider: session timeout",
+      "url": "/wiki/spaces/IAM/pages/5007",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "identity-provider-session-timeout#1",
+          "headingPath": ["Identity Provider: session timeout", "Configuration"],
+          "text": "For the Identity Provider, the configured session timeout stands at 60 minutes."
+        },
+        {
+          "id": "identity-provider-session-timeout#2",
+          "headingPath": ["Identity Provider: session timeout", "Notes"],
+          "text": "Refer to the security handbook for background."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5008",
+      "container": "IAM",
+      "title": "Session Service: session timeout",
+      "url": "/wiki/spaces/IAM/pages/5008",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "session-service-session-timeout#1",
+          "headingPath": ["Session Service: session timeout", "Configuration"],
+          "text": "Configuration note (Session Service): session timeout = 120 minutes."
+        },
+        {
+          "id": "session-service-session-timeout#2",
+          "headingPath": ["Session Service: session timeout", "Notes"],
+          "text": "Changes to this component follow the standard review process."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5009",
+      "container": "IAM",
+      "title": "MFA Gateway: session timeout",
+      "url": "/wiki/spaces/IAM/pages/5009",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "mfa-gateway-session-timeout#1",
+          "headingPath": ["MFA Gateway: session timeout", "Configuration"],
+          "text": "Operators should know that the MFA Gateway enforces a session timeout of 480 minutes."
+        },
+        {
+          "id": "mfa-gateway-session-timeout#2",
+          "headingPath": ["MFA Gateway: session timeout", "Notes"],
+          "text": "Ownership and on-call details are tracked in the service catalogue."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5010",
+      "container": "IAM",
+      "title": "Directory Sync: session timeout",
+      "url": "/wiki/spaces/IAM/pages/5010",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "directory-sync-session-timeout#1",
+          "headingPath": ["Directory Sync: session timeout", "Configuration"],
+          "text": "Configuration note (Directory Sync): session timeout = 15 minutes."
+        },
+        {
+          "id": "directory-sync-session-timeout#2",
+          "headingPath": ["Directory Sync: session timeout", "Notes"],
+          "text": "Changes to this component follow the standard review process."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5011",
+      "container": "IAM",
+      "title": "Token Service: session timeout",
+      "url": "/wiki/spaces/IAM/pages/5011",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "token-service-session-timeout#1",
+          "headingPath": ["Token Service: session timeout", "Configuration"],
+          "text": "Operators should know that the Token Service enforces a session timeout of 30 minutes."
+        },
+        {
+          "id": "token-service-session-timeout#2",
+          "headingPath": ["Token Service: session timeout", "Notes"],
+          "text": "Ownership and on-call details are tracked in the service catalogue."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5012",
+      "container": "IAM",
+      "title": "SAML Bridge: session timeout",
+      "url": "/wiki/spaces/IAM/pages/5012",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "saml-bridge-session-timeout#1",
+          "headingPath": ["SAML Bridge: session timeout", "Configuration"],
+          "text": "For the SAML Bridge, the configured session timeout stands at 60 minutes."
+        },
+        {
+          "id": "saml-bridge-session-timeout#2",
+          "headingPath": ["SAML Bridge: session timeout", "Notes"],
+          "text": "Refer to the security handbook for background."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5013",
+      "container": "IAM",
+      "title": "Passkey Registry: session timeout",
+      "url": "/wiki/spaces/IAM/pages/5013",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "passkey-registry-session-timeout#1",
+          "headingPath": ["Passkey Registry: session timeout", "Configuration"],
+          "text": "Configuration note (Passkey Registry): session timeout = 120 minutes."
+        },
+        {
+          "id": "passkey-registry-session-timeout#2",
+          "headingPath": ["Passkey Registry: session timeout", "Notes"],
+          "text": "Changes to this component follow the standard review process."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5014",
+      "container": "IAM",
+      "title": "Identity Provider: token lifetime",
+      "url": "/wiki/spaces/IAM/pages/5014",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "identity-provider-token-lifetime#1",
+          "headingPath": ["Identity Provider: token lifetime", "Configuration"],
+          "text": "For the Identity Provider, the configured token lifetime stands at 5 minutes."
+        },
+        {
+          "id": "identity-provider-token-lifetime#2",
+          "headingPath": ["Identity Provider: token lifetime", "Notes"],
+          "text": "Refer to the security handbook for background."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5015",
+      "container": "IAM",
+      "title": "Session Service: token lifetime",
+      "url": "/wiki/spaces/IAM/pages/5015",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "session-service-token-lifetime#1",
+          "headingPath": ["Session Service: token lifetime", "Configuration"],
+          "text": "Configuration note (Session Service): token lifetime = 10 minutes."
+        },
+        {
+          "id": "session-service-token-lifetime#2",
+          "headingPath": ["Session Service: token lifetime", "Notes"],
+          "text": "Changes to this component follow the standard review process."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5016",
+      "container": "IAM",
+      "title": "MFA Gateway: token lifetime",
+      "url": "/wiki/spaces/IAM/pages/5016",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "mfa-gateway-token-lifetime#1",
+          "headingPath": ["MFA Gateway: token lifetime", "Configuration"],
+          "text": "Within production, the MFA Gateway token lifetime is 10 minutes."
+        },
+        {
+          "id": "mfa-gateway-token-lifetime#2",
+          "headingPath": ["MFA Gateway: token lifetime", "Configuration"],
+          "text": "Within staging, the MFA Gateway token lifetime is 20 minutes."
+        },
+        {
+          "id": "mfa-gateway-token-lifetime#3",
+          "headingPath": ["MFA Gateway: token lifetime", "Notes"],
+          "text": "Changes to this component follow the standard review process."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5017",
+      "container": "IAM",
+      "title": "Directory Sync: token lifetime",
+      "url": "/wiki/spaces/IAM/pages/5017",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "directory-sync-token-lifetime#1",
+          "headingPath": ["Directory Sync: token lifetime", "Configuration"],
+          "text": "Within production, the Directory Sync token lifetime is 20 minutes."
+        },
+        {
+          "id": "directory-sync-token-lifetime#2",
+          "headingPath": ["Directory Sync: token lifetime", "Configuration"],
+          "text": "Within staging, the Directory Sync token lifetime is 45 minutes."
+        },
+        {
+          "id": "directory-sync-token-lifetime#3",
+          "headingPath": ["Directory Sync: token lifetime", "Notes"],
+          "text": "Ownership and on-call details are tracked in the service catalogue."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5018",
+      "container": "IAM",
+      "title": "Token Service: token lifetime",
+      "url": "/wiki/spaces/IAM/pages/5018",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "token-service-token-lifetime#1",
+          "headingPath": ["Token Service: token lifetime", "Configuration"],
+          "text": "Within production, the Token Service token lifetime is 45 minutes."
+        },
+        {
+          "id": "token-service-token-lifetime#2",
+          "headingPath": ["Token Service: token lifetime", "Configuration"],
+          "text": "Within staging, the Token Service token lifetime is 90 minutes."
+        },
+        {
+          "id": "token-service-token-lifetime#3",
+          "headingPath": ["Token Service: token lifetime", "Notes"],
+          "text": "Refer to the security handbook for background."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5019",
+      "container": "IAM",
+      "title": "SAML Bridge: token lifetime",
+      "url": "/wiki/spaces/IAM/pages/5019",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "saml-bridge-token-lifetime#1",
+          "headingPath": ["SAML Bridge: token lifetime", "Configuration"],
+          "text": "Configuration note (SAML Bridge): token lifetime = 90 minutes."
+        },
+        {
+          "id": "saml-bridge-token-lifetime#2",
+          "headingPath": ["SAML Bridge: token lifetime", "Notes"],
+          "text": "Changes to this component follow the standard review process."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5020",
+      "container": "IAM",
+      "title": "SAML Bridge: token lifetime",
+      "url": "/wiki/spaces/IAM/pages/5020",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-11-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "saml-bridge-token-lifetime#1",
+          "headingPath": ["SAML Bridge: token lifetime", "Configuration"],
+          "text": "Configuration note (SAML Bridge): token lifetime = 5 minutes."
+        },
+        {
+          "id": "saml-bridge-token-lifetime#2",
+          "headingPath": ["SAML Bridge: token lifetime", "Notes"],
+          "text": "Changes to this component follow the standard review process."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5021",
+      "container": "IAM",
+      "title": "Passkey Registry: token lifetime",
+      "url": "/wiki/spaces/IAM/pages/5021",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "passkey-registry-token-lifetime#1",
+          "headingPath": ["Passkey Registry: token lifetime", "Configuration"],
+          "text": "Operators should know that the Passkey Registry enforces a token lifetime of 5 minutes."
+        },
+        {
+          "id": "passkey-registry-token-lifetime#2",
+          "headingPath": ["Passkey Registry: token lifetime", "Notes"],
+          "text": "Ownership and on-call details are tracked in the service catalogue."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5022",
+      "container": "IAM",
+      "title": "Passkey Registry: token lifetime",
+      "url": "/wiki/spaces/IAM/pages/5022",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-11-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "passkey-registry-token-lifetime#1",
+          "headingPath": ["Passkey Registry: token lifetime", "Configuration"],
+          "text": "Operators should know that the Passkey Registry enforces a token lifetime of 10 minutes."
+        },
+        {
+          "id": "passkey-registry-token-lifetime#2",
+          "headingPath": ["Passkey Registry: token lifetime", "Notes"],
+          "text": "Ownership and on-call details are tracked in the service catalogue."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5023",
+      "container": "IAM",
+      "title": "Identity Provider: password rotation period",
+      "url": "/wiki/spaces/IAM/pages/5023",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "identity-provider-password-rotation-period#1",
+          "headingPath": ["Identity Provider: password rotation period", "Configuration"],
+          "text": "For the Identity Provider, the configured password rotation period stands at 60 days."
+        },
+        {
+          "id": "identity-provider-password-rotation-period#2",
+          "headingPath": ["Identity Provider: password rotation period", "Notes"],
+          "text": "Refer to the security handbook for background."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5024",
+      "container": "IAM",
+      "title": "Identity Provider: password rotation period",
+      "url": "/wiki/spaces/IAM/pages/5024",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-11-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "identity-provider-password-rotation-period#1",
+          "headingPath": ["Identity Provider: password rotation period", "Configuration"],
+          "text": "For the Identity Provider, the configured password rotation period stands at 90 days."
+        },
+        {
+          "id": "identity-provider-password-rotation-period#2",
+          "headingPath": ["Identity Provider: password rotation period", "Notes"],
+          "text": "Refer to the security handbook for background."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5025",
+      "container": "IAM",
+      "title": "Session Service: password rotation period",
+      "url": "/wiki/spaces/IAM/pages/5025",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "session-service-password-rotation-period#1",
+          "headingPath": ["Session Service: password rotation period", "Configuration"],
+          "text": "Configuration note (Session Service): password rotation period = 90 days."
+        },
+        {
+          "id": "session-service-password-rotation-period#2",
+          "headingPath": ["Session Service: password rotation period", "Notes"],
+          "text": "Changes to this component follow the standard review process."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5026",
+      "container": "IAM",
+      "title": "Session Service: password rotation period",
+      "url": "/wiki/spaces/IAM/pages/5026",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-11-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "session-service-password-rotation-period#1",
+          "headingPath": ["Session Service: password rotation period", "Configuration"],
+          "text": "Configuration note (Session Service): password rotation period = 120 days."
+        },
+        {
+          "id": "session-service-password-rotation-period#2",
+          "headingPath": ["Session Service: password rotation period", "Notes"],
+          "text": "Changes to this component follow the standard review process."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5027",
+      "container": "IAM",
+      "title": "MFA Gateway: password rotation period",
+      "url": "/wiki/spaces/IAM/pages/5027",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "mfa-gateway-password-rotation-period#1",
+          "headingPath": ["MFA Gateway: password rotation period", "Configuration"],
+          "text": "For the MFA Gateway, the configured password rotation period stands at 120 days."
+        },
+        {
+          "id": "mfa-gateway-password-rotation-period#2",
+          "headingPath": ["MFA Gateway: password rotation period", "Notes"],
+          "text": "Refer to the security handbook for background."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5028",
+      "container": "IAM",
+      "title": "Directory Sync: password rotation period",
+      "url": "/wiki/spaces/IAM/pages/5028",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "directory-sync-password-rotation-period#1",
+          "headingPath": ["Directory Sync: password rotation period", "Configuration"],
+          "text": "Configuration note (Directory Sync): password rotation period = 180 days."
+        },
+        {
+          "id": "directory-sync-password-rotation-period#2",
+          "headingPath": ["Directory Sync: password rotation period", "Notes"],
+          "text": "Changes to this component follow the standard review process."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5029",
+      "container": "IAM",
+      "title": "Token Service: password rotation period",
+      "url": "/wiki/spaces/IAM/pages/5029",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "token-service-password-rotation-period#1",
+          "headingPath": ["Token Service: password rotation period", "Configuration"],
+          "text": "Operators should know that the Token Service enforces a password rotation period of 45 days."
+        },
+        {
+          "id": "token-service-password-rotation-period#2",
+          "headingPath": ["Token Service: password rotation period", "Notes"],
+          "text": "Ownership and on-call details are tracked in the service catalogue."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5030",
+      "container": "IAM",
+      "title": "SAML Bridge: password rotation period",
+      "url": "/wiki/spaces/IAM/pages/5030",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "saml-bridge-password-rotation-period#1",
+          "headingPath": ["SAML Bridge: password rotation period", "Configuration"],
+          "text": "For the SAML Bridge, the configured password rotation period stands at 60 days."
+        },
+        {
+          "id": "saml-bridge-password-rotation-period#2",
+          "headingPath": ["SAML Bridge: password rotation period", "Notes"],
+          "text": "Refer to the security handbook for background."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5031",
+      "container": "IAM",
+      "title": "Passkey Registry: password rotation period",
+      "url": "/wiki/spaces/IAM/pages/5031",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "passkey-registry-password-rotation-period#1",
+          "headingPath": ["Passkey Registry: password rotation period", "Configuration"],
+          "text": "Configuration note (Passkey Registry): password rotation period = 90 days."
+        },
+        {
+          "id": "passkey-registry-password-rotation-period#2",
+          "headingPath": ["Passkey Registry: password rotation period", "Notes"],
+          "text": "Changes to this component follow the standard review process."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5032",
+      "container": "IAM",
+      "title": "Identity Provider: audit log retention",
+      "url": "/wiki/spaces/IAM/pages/5032",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "identity-provider-audit-log-retention#1",
+          "headingPath": ["Identity Provider: audit log retention", "Configuration"],
+          "text": "Operators should know that the Identity Provider enforces a audit log retention of 730 days."
+        },
+        {
+          "id": "identity-provider-audit-log-retention#2",
+          "headingPath": ["Identity Provider: audit log retention", "Notes"],
+          "text": "Ownership and on-call details are tracked in the service catalogue."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5033",
+      "container": "IAM",
+      "title": "Session Service: audit log retention",
+      "url": "/wiki/spaces/IAM/pages/5033",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "session-service-audit-log-retention#1",
+          "headingPath": ["Session Service: audit log retention", "Configuration"],
+          "text": "For the Session Service, the configured audit log retention stands at 1,095 days."
+        },
+        {
+          "id": "session-service-audit-log-retention#2",
+          "headingPath": ["Session Service: audit log retention", "Notes"],
+          "text": "Refer to the security handbook for background."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5034",
+      "container": "IAM",
+      "title": "MFA Gateway: audit log retention",
+      "url": "/wiki/spaces/IAM/pages/5034",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "mfa-gateway-audit-log-retention#1",
+          "headingPath": ["MFA Gateway: audit log retention", "Configuration"],
+          "text": "Operators should know that the MFA Gateway enforces a audit log retention of 90 days."
+        },
+        {
+          "id": "mfa-gateway-audit-log-retention#2",
+          "headingPath": ["MFA Gateway: audit log retention", "Notes"],
+          "text": "Ownership and on-call details are tracked in the service catalogue."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5035",
+      "container": "IAM",
+      "title": "Directory Sync: audit log retention",
+      "url": "/wiki/spaces/IAM/pages/5035",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "directory-sync-audit-log-retention#1",
+          "headingPath": ["Directory Sync: audit log retention", "Configuration"],
+          "text": "For the Directory Sync, the configured audit log retention stands at 180 days."
+        },
+        {
+          "id": "directory-sync-audit-log-retention#2",
+          "headingPath": ["Directory Sync: audit log retention", "Notes"],
+          "text": "Refer to the security handbook for background."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5036",
+      "container": "IAM",
+      "title": "Token Service: audit log retention",
+      "url": "/wiki/spaces/IAM/pages/5036",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "token-service-audit-log-retention#1",
+          "headingPath": ["Token Service: audit log retention", "Configuration"],
+          "text": "Configuration note (Token Service): audit log retention = 365 days."
+        },
+        {
+          "id": "token-service-audit-log-retention#2",
+          "headingPath": ["Token Service: audit log retention", "Notes"],
+          "text": "Changes to this component follow the standard review process."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5037",
+      "container": "IAM",
+      "title": "SAML Bridge: audit log retention",
+      "url": "/wiki/spaces/IAM/pages/5037",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "saml-bridge-audit-log-retention#1",
+          "headingPath": ["SAML Bridge: audit log retention", "Configuration"],
+          "text": "Operators should know that the SAML Bridge enforces a audit log retention of 730 days."
+        },
+        {
+          "id": "saml-bridge-audit-log-retention#2",
+          "headingPath": ["SAML Bridge: audit log retention", "Notes"],
+          "text": "Ownership and on-call details are tracked in the service catalogue."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5038",
+      "container": "IAM",
+      "title": "Passkey Registry: audit log retention",
+      "url": "/wiki/spaces/IAM/pages/5038",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "passkey-registry-audit-log-retention#1",
+          "headingPath": ["Passkey Registry: audit log retention", "Configuration"],
+          "text": "For the Passkey Registry, the configured audit log retention stands at 1,095 days."
+        },
+        {
+          "id": "passkey-registry-audit-log-retention#2",
+          "headingPath": ["Passkey Registry: audit log retention", "Notes"],
+          "text": "Refer to the security handbook for background."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5039",
+      "container": "IAM",
+      "title": "Identity Provider: directory sync interval",
+      "url": "/wiki/spaces/IAM/pages/5039",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "identity-provider-directory-sync-interval#1",
+          "headingPath": ["Identity Provider: directory sync interval", "Configuration"],
+          "text": "Configuration note (Identity Provider): directory sync interval = 10 minutes."
+        },
+        {
+          "id": "identity-provider-directory-sync-interval#2",
+          "headingPath": ["Identity Provider: directory sync interval", "Notes"],
+          "text": "Changes to this component follow the standard review process."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5040",
+      "container": "IAM",
+      "title": "Session Service: directory sync interval",
+      "url": "/wiki/spaces/IAM/pages/5040",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "session-service-directory-sync-interval#1",
+          "headingPath": ["Session Service: directory sync interval", "Configuration"],
+          "text": "Operators should know that the Session Service enforces a directory sync interval of 20 minutes."
+        },
+        {
+          "id": "session-service-directory-sync-interval#2",
+          "headingPath": ["Session Service: directory sync interval", "Configuration"],
+          "text": "A later release is expected to move the Session Service directory sync interval to 40 minutes."
+        },
+        {
+          "id": "session-service-directory-sync-interval#3",
+          "headingPath": ["Session Service: directory sync interval", "Notes"],
+          "text": "Ownership and on-call details are tracked in the service catalogue."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5041",
+      "container": "IAM",
+      "title": "MFA Gateway: directory sync interval",
+      "url": "/wiki/spaces/IAM/pages/5041",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "mfa-gateway-directory-sync-interval#1",
+          "headingPath": ["MFA Gateway: directory sync interval", "Configuration"],
+          "text": "For the MFA Gateway, the configured directory sync interval stands at 40 minutes."
+        },
+        {
+          "id": "mfa-gateway-directory-sync-interval#2",
+          "headingPath": ["MFA Gateway: directory sync interval", "Configuration"],
+          "text": "A later release is expected to move the MFA Gateway directory sync interval to 80 minutes."
+        },
+        {
+          "id": "mfa-gateway-directory-sync-interval#3",
+          "headingPath": ["MFA Gateway: directory sync interval", "Notes"],
+          "text": "Refer to the security handbook for background."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5042",
+      "container": "IAM",
+      "title": "Directory Sync: directory sync interval",
+      "url": "/wiki/spaces/IAM/pages/5042",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "directory-sync-directory-sync-interval#1",
+          "headingPath": ["Directory Sync: directory sync interval", "Configuration"],
+          "text": "Configuration note (Directory Sync): directory sync interval = 80 minutes."
+        },
+        {
+          "id": "directory-sync-directory-sync-interval#2",
+          "headingPath": ["Directory Sync: directory sync interval", "Configuration"],
+          "text": "A later release is expected to move the Directory Sync directory sync interval to 120 minutes."
+        },
+        {
+          "id": "directory-sync-directory-sync-interval#3",
+          "headingPath": ["Directory Sync: directory sync interval", "Notes"],
+          "text": "Changes to this component follow the standard review process."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5043",
+      "container": "IAM",
+      "title": "Token Service: directory sync interval",
+      "url": "/wiki/spaces/IAM/pages/5043",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "token-service-directory-sync-interval#1",
+          "headingPath": ["Token Service: directory sync interval", "Configuration"],
+          "text": "Operators should know that the Token Service enforces a directory sync interval of 120 minutes."
+        },
+        {
+          "id": "token-service-directory-sync-interval#2",
+          "headingPath": ["Token Service: directory sync interval", "Configuration"],
+          "text": "A later release is expected to move the Token Service directory sync interval to 10 minutes."
+        },
+        {
+          "id": "token-service-directory-sync-interval#3",
+          "headingPath": ["Token Service: directory sync interval", "Notes"],
+          "text": "Ownership and on-call details are tracked in the service catalogue."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5044",
+      "container": "IAM",
+      "title": "SAML Bridge: directory sync interval",
+      "url": "/wiki/spaces/IAM/pages/5044",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-11-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "saml-bridge-directory-sync-interval#1",
+          "headingPath": ["SAML Bridge: directory sync interval", "Configuration"],
+          "text": "Review concluded that moving the SAML Bridge directory sync interval to 20 minutes was not acceptable; the value in force is still 10 minutes."
+        },
+        {
+          "id": "saml-bridge-directory-sync-interval#2",
+          "headingPath": ["SAML Bridge: directory sync interval", "Notes"],
+          "text": "Changes to this component follow the standard review process."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5045",
+      "container": "IAM",
+      "title": "Passkey Registry: directory sync interval",
+      "url": "/wiki/spaces/IAM/pages/5045",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-11-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "passkey-registry-directory-sync-interval#1",
+          "headingPath": ["Passkey Registry: directory sync interval", "Configuration"],
+          "text": "Review concluded that moving the Passkey Registry directory sync interval to 40 minutes was not acceptable; the value in force is still 20 minutes."
+        },
+        {
+          "id": "passkey-registry-directory-sync-interval#2",
+          "headingPath": ["Passkey Registry: directory sync interval", "Notes"],
+          "text": "Ownership and on-call details are tracked in the service catalogue."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5046",
+      "container": "IAM",
+      "title": "Identity Provider: recovery code expiry",
+      "url": "/wiki/spaces/IAM/pages/5046",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-11-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "identity-provider-recovery-code-expiry#1",
+          "headingPath": ["Identity Provider: recovery code expiry", "Configuration"],
+          "text": "Review concluded that moving the Identity Provider recovery code expiry to 48 hours was not acceptable; the value in force is still 24 hours."
+        },
+        {
+          "id": "identity-provider-recovery-code-expiry#2",
+          "headingPath": ["Identity Provider: recovery code expiry", "Notes"],
+          "text": "Refer to the security handbook for background."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5047",
+      "container": "IAM",
+      "title": "Session Service: recovery code expiry",
+      "url": "/wiki/spaces/IAM/pages/5047",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-11-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "session-service-recovery-code-expiry#1",
+          "headingPath": ["Session Service: recovery code expiry", "Configuration"],
+          "text": "Review concluded that moving the Session Service recovery code expiry to 72 hours was not acceptable; the value in force is still 48 hours."
+        },
+        {
+          "id": "session-service-recovery-code-expiry#2",
+          "headingPath": ["Session Service: recovery code expiry", "Notes"],
+          "text": "Changes to this component follow the standard review process."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5048",
+      "container": "IAM",
+      "title": "MFA Gateway: recovery code expiry",
+      "url": "/wiki/spaces/IAM/pages/5048",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "mfa-gateway-recovery-code-expiry#1",
+          "headingPath": ["MFA Gateway: recovery code expiry", "Configuration"],
+          "text": "Within production, the MFA Gateway recovery code expiry is 72 hours."
+        },
+        {
+          "id": "mfa-gateway-recovery-code-expiry#2",
+          "headingPath": ["MFA Gateway: recovery code expiry", "Notes"],
+          "text": "Refer to the security handbook for background."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5049",
+      "container": "IAM",
+      "title": "Directory Sync: recovery code expiry",
+      "url": "/wiki/spaces/IAM/pages/5049",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "directory-sync-recovery-code-expiry#1",
+          "headingPath": ["Directory Sync: recovery code expiry", "Configuration"],
+          "text": "Within production, the Directory Sync recovery code expiry is 6 hours."
+        },
+        {
+          "id": "directory-sync-recovery-code-expiry#2",
+          "headingPath": ["Directory Sync: recovery code expiry", "Notes"],
+          "text": "Changes to this component follow the standard review process."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5050",
+      "container": "IAM",
+      "title": "Token Service: recovery code expiry",
+      "url": "/wiki/spaces/IAM/pages/5050",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "token-service-recovery-code-expiry#1",
+          "headingPath": ["Token Service: recovery code expiry", "Configuration"],
+          "text": "Within production, the Token Service recovery code expiry is 12 hours."
+        },
+        {
+          "id": "token-service-recovery-code-expiry#2",
+          "headingPath": ["Token Service: recovery code expiry", "Notes"],
+          "text": "Ownership and on-call details are tracked in the service catalogue."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5051",
+      "container": "IAM",
+      "title": "SAML Bridge: recovery code expiry",
+      "url": "/wiki/spaces/IAM/pages/5051",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "saml-bridge-recovery-code-expiry#1",
+          "headingPath": ["SAML Bridge: recovery code expiry", "Configuration"],
+          "text": "Within production, the SAML Bridge recovery code expiry is 24 hours."
+        },
+        {
+          "id": "saml-bridge-recovery-code-expiry#2",
+          "headingPath": ["SAML Bridge: recovery code expiry", "Notes"],
+          "text": "Refer to the security handbook for background."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5052",
+      "container": "IAM",
+      "title": "Passkey Registry: recovery code expiry",
+      "url": "/wiki/spaces/IAM/pages/5052",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-12-05T09:00:00Z",
+      "blocks": [
+        {
+          "id": "passkey-registry-recovery-code-expiry#1",
+          "headingPath": ["Passkey Registry: recovery code expiry", "Configuration"],
+          "text": "Operators should know that the Passkey Registry enforces a recovery code expiry of 48 hours."
+        },
+        {
+          "id": "passkey-registry-recovery-code-expiry#2",
+          "headingPath": ["Passkey Registry: recovery code expiry", "Notes"],
+          "text": "Ownership and on-call details are tracked in the service catalogue."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5053",
+      "container": "IAM",
+      "title": "Identity Provider: metadata refresh interval",
+      "url": "/wiki/spaces/IAM/pages/5053",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-12-05T09:00:00Z",
+      "blocks": [
+        {
+          "id": "identity-provider-metadata-refresh-interval#1",
+          "headingPath": ["Identity Provider: metadata refresh interval", "Configuration"],
+          "text": "For the Identity Provider, the configured metadata refresh interval stands at 96 hours."
+        },
+        {
+          "id": "identity-provider-metadata-refresh-interval#2",
+          "headingPath": ["Identity Provider: metadata refresh interval", "Notes"],
+          "text": "Refer to the security handbook for background."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5054",
+      "container": "IAM",
+      "title": "Session Service: metadata refresh interval",
+      "url": "/wiki/spaces/IAM/pages/5054",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-12-05T09:00:00Z",
+      "blocks": [
+        {
+          "id": "session-service-metadata-refresh-interval#1",
+          "headingPath": ["Session Service: metadata refresh interval", "Configuration"],
+          "text": "Configuration note (Session Service): metadata refresh interval = 3 hours."
+        },
+        {
+          "id": "session-service-metadata-refresh-interval#2",
+          "headingPath": ["Session Service: metadata refresh interval", "Notes"],
+          "text": "Changes to this component follow the standard review process."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5055",
+      "container": "IAM",
+      "title": "MFA Gateway: metadata refresh interval",
+      "url": "/wiki/spaces/IAM/pages/5055",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-12-05T09:00:00Z",
+      "blocks": [
+        {
+          "id": "mfa-gateway-metadata-refresh-interval#1",
+          "headingPath": ["MFA Gateway: metadata refresh interval", "Configuration"],
+          "text": "Operators should know that the MFA Gateway enforces a metadata refresh interval of 6 hours."
+        },
+        {
+          "id": "mfa-gateway-metadata-refresh-interval#2",
+          "headingPath": ["MFA Gateway: metadata refresh interval", "Notes"],
+          "text": "Ownership and on-call details are tracked in the service catalogue."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5056",
+      "container": "HR",
+      "title": "Expense Policy: approval threshold",
+      "url": "/wiki/spaces/HR/pages/5056",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "expense-policy-approval-threshold#1",
+          "headingPath": ["Expense Policy: approval threshold", "Configuration"],
+          "text": "Under the Expense Policy, the approval threshold is $250."
+        },
+        {
+          "id": "expense-policy-approval-threshold#2",
+          "headingPath": ["Expense Policy: approval threshold", "Notes"],
+          "text": "Contact People Operations for exceptions."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5057",
+      "container": "HR",
+      "title": "Travel Policy: approval threshold",
+      "url": "/wiki/spaces/HR/pages/5057",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "travel-policy-approval-threshold#1",
+          "headingPath": ["Travel Policy: approval threshold", "Configuration"],
+          "text": "Staff are bound by a approval threshold of $500 under the Travel Policy."
+        },
+        {
+          "id": "travel-policy-approval-threshold#2",
+          "headingPath": ["Travel Policy: approval threshold", "Notes"],
+          "text": "Employees should read this together with the code of conduct."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5058",
+      "container": "HR",
+      "title": "Leave Policy: approval threshold",
+      "url": "/wiki/spaces/HR/pages/5058",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "leave-policy-approval-threshold#1",
+          "headingPath": ["Leave Policy: approval threshold", "Configuration"],
+          "text": "Leave Policy - approval threshold: $1,000."
+        },
+        {
+          "id": "leave-policy-approval-threshold#2",
+          "headingPath": ["Leave Policy: approval threshold", "Notes"],
+          "text": "This document is owned by the policy committee and reviewed yearly."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5059",
+      "container": "HR",
+      "title": "Remote Work Policy: approval threshold",
+      "url": "/wiki/spaces/HR/pages/5059",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "remote-work-policy-approval-threshold#1",
+          "headingPath": ["Remote Work Policy: approval threshold", "Configuration"],
+          "text": "Under the Remote Work Policy, the approval threshold is $2,500."
+        },
+        {
+          "id": "remote-work-policy-approval-threshold#2",
+          "headingPath": ["Remote Work Policy: approval threshold", "Notes"],
+          "text": "Contact People Operations for exceptions."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5060",
+      "container": "HR",
+      "title": "Equipment Policy: approval threshold",
+      "url": "/wiki/spaces/HR/pages/5060",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "equipment-policy-approval-threshold#1",
+          "headingPath": ["Equipment Policy: approval threshold", "Configuration"],
+          "text": "Staff are bound by a approval threshold of $5,000 under the Equipment Policy."
+        },
+        {
+          "id": "equipment-policy-approval-threshold#2",
+          "headingPath": ["Equipment Policy: approval threshold", "Notes"],
+          "text": "Employees should read this together with the code of conduct."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5061",
+      "container": "HR",
+      "title": "Onboarding Process: approval threshold",
+      "url": "/wiki/spaces/HR/pages/5061",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "onboarding-process-approval-threshold#1",
+          "headingPath": ["Onboarding Process: approval threshold", "Configuration"],
+          "text": "Onboarding Process - approval threshold: $250."
+        },
+        {
+          "id": "onboarding-process-approval-threshold#2",
+          "headingPath": ["Onboarding Process: approval threshold", "Notes"],
+          "text": "This document is owned by the policy committee and reviewed yearly."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5062",
+      "container": "HR",
+      "title": "Relocation Policy: approval threshold",
+      "url": "/wiki/spaces/HR/pages/5062",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "relocation-policy-approval-threshold#1",
+          "headingPath": ["Relocation Policy: approval threshold", "Configuration"],
+          "text": "Under the Relocation Policy, the approval threshold is $500."
+        },
+        {
+          "id": "relocation-policy-approval-threshold#2",
+          "headingPath": ["Relocation Policy: approval threshold", "Notes"],
+          "text": "Contact People Operations for exceptions."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5063",
+      "container": "HR",
+      "title": "Learning Policy: approval threshold",
+      "url": "/wiki/spaces/HR/pages/5063",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "learning-policy-approval-threshold#1",
+          "headingPath": ["Learning Policy: approval threshold", "Configuration"],
+          "text": "Staff are bound by a approval threshold of $1,000 under the Learning Policy."
+        },
+        {
+          "id": "learning-policy-approval-threshold#2",
+          "headingPath": ["Learning Policy: approval threshold", "Notes"],
+          "text": "Employees should read this together with the code of conduct."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5064",
+      "container": "HR",
+      "title": "Benefits Policy: approval threshold",
+      "url": "/wiki/spaces/HR/pages/5064",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "benefits-policy-approval-threshold#1",
+          "headingPath": ["Benefits Policy: approval threshold", "Configuration"],
+          "text": "Benefits Policy - approval threshold: $2,500."
+        },
+        {
+          "id": "benefits-policy-approval-threshold#2",
+          "headingPath": ["Benefits Policy: approval threshold", "Notes"],
+          "text": "This document is owned by the policy committee and reviewed yearly."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5065",
+      "container": "HR",
+      "title": "Expense Policy: meal allowance",
+      "url": "/wiki/spaces/HR/pages/5065",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "expense-policy-meal-allowance#1",
+          "headingPath": ["Expense Policy: meal allowance", "Configuration"],
+          "text": "Under the Expense Policy, the meal allowance is $50."
+        },
+        {
+          "id": "expense-policy-meal-allowance#2",
+          "headingPath": ["Expense Policy: meal allowance", "Notes"],
+          "text": "Contact People Operations for exceptions."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5066",
+      "container": "HR",
+      "title": "Travel Policy: meal allowance",
+      "url": "/wiki/spaces/HR/pages/5066",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "travel-policy-meal-allowance#1",
+          "headingPath": ["Travel Policy: meal allowance", "Configuration"],
+          "text": "Staff are bound by a meal allowance of $65 under the Travel Policy."
+        },
+        {
+          "id": "travel-policy-meal-allowance#2",
+          "headingPath": ["Travel Policy: meal allowance", "Notes"],
+          "text": "Employees should read this together with the code of conduct."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5067",
+      "container": "HR",
+      "title": "Leave Policy: meal allowance",
+      "url": "/wiki/spaces/HR/pages/5067",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "leave-policy-meal-allowance#1",
+          "headingPath": ["Leave Policy: meal allowance", "Configuration"],
+          "text": "Leave Policy - meal allowance: $80."
+        },
+        {
+          "id": "leave-policy-meal-allowance#2",
+          "headingPath": ["Leave Policy: meal allowance", "Notes"],
+          "text": "This document is owned by the policy committee and reviewed yearly."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5068",
+      "container": "HR",
+      "title": "Remote Work Policy: meal allowance",
+      "url": "/wiki/spaces/HR/pages/5068",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "remote-work-policy-meal-allowance#1",
+          "headingPath": ["Remote Work Policy: meal allowance", "Configuration"],
+          "text": "Under the Remote Work Policy, the meal allowance is $40."
+        },
+        {
+          "id": "remote-work-policy-meal-allowance#2",
+          "headingPath": ["Remote Work Policy: meal allowance", "Notes"],
+          "text": "Contact People Operations for exceptions."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5069",
+      "container": "HR",
+      "title": "Equipment Policy: meal allowance",
+      "url": "/wiki/spaces/HR/pages/5069",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "equipment-policy-meal-allowance#1",
+          "headingPath": ["Equipment Policy: meal allowance", "Configuration"],
+          "text": "Staff are bound by a meal allowance of $50 under the Equipment Policy."
+        },
+        {
+          "id": "equipment-policy-meal-allowance#2",
+          "headingPath": ["Equipment Policy: meal allowance", "Notes"],
+          "text": "Employees should read this together with the code of conduct."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5070",
+      "container": "HR",
+      "title": "Onboarding Process: meal allowance",
+      "url": "/wiki/spaces/HR/pages/5070",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "onboarding-process-meal-allowance#1",
+          "headingPath": ["Onboarding Process: meal allowance", "Configuration"],
+          "text": "For employees in the UK, the Onboarding Process meal allowance is $50."
+        },
+        {
+          "id": "onboarding-process-meal-allowance#2",
+          "headingPath": ["Onboarding Process: meal allowance", "Configuration"],
+          "text": "For employees in the US, the Onboarding Process meal allowance is $65."
+        },
+        {
+          "id": "onboarding-process-meal-allowance#3",
+          "headingPath": ["Onboarding Process: meal allowance", "Notes"],
+          "text": "Employees should read this together with the code of conduct."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5071",
+      "container": "HR",
+      "title": "Relocation Policy: meal allowance",
+      "url": "/wiki/spaces/HR/pages/5071",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "relocation-policy-meal-allowance#1",
+          "headingPath": ["Relocation Policy: meal allowance", "Configuration"],
+          "text": "For employees in the UK, the Relocation Policy meal allowance is $65."
+        },
+        {
+          "id": "relocation-policy-meal-allowance#2",
+          "headingPath": ["Relocation Policy: meal allowance", "Configuration"],
+          "text": "For employees in the US, the Relocation Policy meal allowance is $80."
+        },
+        {
+          "id": "relocation-policy-meal-allowance#3",
+          "headingPath": ["Relocation Policy: meal allowance", "Notes"],
+          "text": "This document is owned by the policy committee and reviewed yearly."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5072",
+      "container": "HR",
+      "title": "Learning Policy: meal allowance",
+      "url": "/wiki/spaces/HR/pages/5072",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "learning-policy-meal-allowance#1",
+          "headingPath": ["Learning Policy: meal allowance", "Configuration"],
+          "text": "Learning Policy - meal allowance: $80."
+        },
+        {
+          "id": "learning-policy-meal-allowance#2",
+          "headingPath": ["Learning Policy: meal allowance", "Notes"],
+          "text": "This document is owned by the policy committee and reviewed yearly."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5073",
+      "container": "HR",
+      "title": "Learning Policy: meal allowance",
+      "url": "/wiki/spaces/HR/pages/5073",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-11-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "learning-policy-meal-allowance#1",
+          "headingPath": ["Learning Policy: meal allowance", "Configuration"],
+          "text": "Learning Policy - meal allowance: $30."
+        },
+        {
+          "id": "learning-policy-meal-allowance#2",
+          "headingPath": ["Learning Policy: meal allowance", "Notes"],
+          "text": "This document is owned by the policy committee and reviewed yearly."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5074",
+      "container": "HR",
+      "title": "Benefits Policy: meal allowance",
+      "url": "/wiki/spaces/HR/pages/5074",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "benefits-policy-meal-allowance#1",
+          "headingPath": ["Benefits Policy: meal allowance", "Configuration"],
+          "text": "Under the Benefits Policy, the meal allowance is $30."
+        },
+        {
+          "id": "benefits-policy-meal-allowance#2",
+          "headingPath": ["Benefits Policy: meal allowance", "Notes"],
+          "text": "Contact People Operations for exceptions."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5075",
+      "container": "HR",
+      "title": "Benefits Policy: meal allowance",
+      "url": "/wiki/spaces/HR/pages/5075",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-11-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "benefits-policy-meal-allowance#1",
+          "headingPath": ["Benefits Policy: meal allowance", "Configuration"],
+          "text": "Under the Benefits Policy, the meal allowance is $40."
+        },
+        {
+          "id": "benefits-policy-meal-allowance#2",
+          "headingPath": ["Benefits Policy: meal allowance", "Notes"],
+          "text": "Contact People Operations for exceptions."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5076",
+      "container": "HR",
+      "title": "Expense Policy: receipt deadline",
+      "url": "/wiki/spaces/HR/pages/5076",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "expense-policy-receipt-deadline#1",
+          "headingPath": ["Expense Policy: receipt deadline", "Configuration"],
+          "text": "Staff are bound by a receipt deadline of 60 days under the Expense Policy."
+        },
+        {
+          "id": "expense-policy-receipt-deadline#2",
+          "headingPath": ["Expense Policy: receipt deadline", "Notes"],
+          "text": "Employees should read this together with the code of conduct."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5077",
+      "container": "HR",
+      "title": "Expense Policy: receipt deadline",
+      "url": "/wiki/spaces/HR/pages/5077",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-11-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "expense-policy-receipt-deadline#1",
+          "headingPath": ["Expense Policy: receipt deadline", "Configuration"],
+          "text": "Staff are bound by a receipt deadline of 14 days under the Expense Policy."
+        },
+        {
+          "id": "expense-policy-receipt-deadline#2",
+          "headingPath": ["Expense Policy: receipt deadline", "Notes"],
+          "text": "Employees should read this together with the code of conduct."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5078",
+      "container": "HR",
+      "title": "Travel Policy: receipt deadline",
+      "url": "/wiki/spaces/HR/pages/5078",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "travel-policy-receipt-deadline#1",
+          "headingPath": ["Travel Policy: receipt deadline", "Configuration"],
+          "text": "Travel Policy - receipt deadline: 14 days."
+        },
+        {
+          "id": "travel-policy-receipt-deadline#2",
+          "headingPath": ["Travel Policy: receipt deadline", "Notes"],
+          "text": "This document is owned by the policy committee and reviewed yearly."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5079",
+      "container": "HR",
+      "title": "Travel Policy: receipt deadline",
+      "url": "/wiki/spaces/HR/pages/5079",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-11-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "travel-policy-receipt-deadline#1",
+          "headingPath": ["Travel Policy: receipt deadline", "Configuration"],
+          "text": "Travel Policy - receipt deadline: 21 days."
+        },
+        {
+          "id": "travel-policy-receipt-deadline#2",
+          "headingPath": ["Travel Policy: receipt deadline", "Notes"],
+          "text": "This document is owned by the policy committee and reviewed yearly."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5080",
+      "container": "HR",
+      "title": "Leave Policy: receipt deadline",
+      "url": "/wiki/spaces/HR/pages/5080",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "leave-policy-receipt-deadline#1",
+          "headingPath": ["Leave Policy: receipt deadline", "Configuration"],
+          "text": "Staff are bound by a receipt deadline of 21 days under the Leave Policy."
+        },
+        {
+          "id": "leave-policy-receipt-deadline#2",
+          "headingPath": ["Leave Policy: receipt deadline", "Notes"],
+          "text": "Employees should read this together with the code of conduct."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5081",
+      "container": "HR",
+      "title": "Remote Work Policy: receipt deadline",
+      "url": "/wiki/spaces/HR/pages/5081",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "remote-work-policy-receipt-deadline#1",
+          "headingPath": ["Remote Work Policy: receipt deadline", "Configuration"],
+          "text": "Remote Work Policy - receipt deadline: 30 days."
+        },
+        {
+          "id": "remote-work-policy-receipt-deadline#2",
+          "headingPath": ["Remote Work Policy: receipt deadline", "Notes"],
+          "text": "This document is owned by the policy committee and reviewed yearly."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5082",
+      "container": "HR",
+      "title": "Equipment Policy: receipt deadline",
+      "url": "/wiki/spaces/HR/pages/5082",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "equipment-policy-receipt-deadline#1",
+          "headingPath": ["Equipment Policy: receipt deadline", "Configuration"],
+          "text": "Under the Equipment Policy, the receipt deadline is 45 days."
+        },
+        {
+          "id": "equipment-policy-receipt-deadline#2",
+          "headingPath": ["Equipment Policy: receipt deadline", "Notes"],
+          "text": "Contact People Operations for exceptions."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5083",
+      "container": "HR",
+      "title": "Onboarding Process: receipt deadline",
+      "url": "/wiki/spaces/HR/pages/5083",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "onboarding-process-receipt-deadline#1",
+          "headingPath": ["Onboarding Process: receipt deadline", "Configuration"],
+          "text": "Staff are bound by a receipt deadline of 60 days under the Onboarding Process."
+        },
+        {
+          "id": "onboarding-process-receipt-deadline#2",
+          "headingPath": ["Onboarding Process: receipt deadline", "Notes"],
+          "text": "Employees should read this together with the code of conduct."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5084",
+      "container": "HR",
+      "title": "Relocation Policy: receipt deadline",
+      "url": "/wiki/spaces/HR/pages/5084",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "relocation-policy-receipt-deadline#1",
+          "headingPath": ["Relocation Policy: receipt deadline", "Configuration"],
+          "text": "Relocation Policy - receipt deadline: 14 days."
+        },
+        {
+          "id": "relocation-policy-receipt-deadline#2",
+          "headingPath": ["Relocation Policy: receipt deadline", "Notes"],
+          "text": "This document is owned by the policy committee and reviewed yearly."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5085",
+      "container": "HR",
+      "title": "Learning Policy: receipt deadline",
+      "url": "/wiki/spaces/HR/pages/5085",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "learning-policy-receipt-deadline#1",
+          "headingPath": ["Learning Policy: receipt deadline", "Configuration"],
+          "text": "Under the Learning Policy, the receipt deadline is 21 days."
+        },
+        {
+          "id": "learning-policy-receipt-deadline#2",
+          "headingPath": ["Learning Policy: receipt deadline", "Notes"],
+          "text": "Contact People Operations for exceptions."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5086",
+      "container": "HR",
+      "title": "Benefits Policy: receipt deadline",
+      "url": "/wiki/spaces/HR/pages/5086",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "benefits-policy-receipt-deadline#1",
+          "headingPath": ["Benefits Policy: receipt deadline", "Configuration"],
+          "text": "Staff are bound by a receipt deadline of 30 days under the Benefits Policy."
+        },
+        {
+          "id": "benefits-policy-receipt-deadline#2",
+          "headingPath": ["Benefits Policy: receipt deadline", "Notes"],
+          "text": "Employees should read this together with the code of conduct."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5087",
+      "container": "HR",
+      "title": "Expense Policy: booking lead time",
+      "url": "/wiki/spaces/HR/pages/5087",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "expense-policy-booking-lead-time#1",
+          "headingPath": ["Expense Policy: booking lead time", "Configuration"],
+          "text": "Expense Policy - booking lead time: 10 days."
+        },
+        {
+          "id": "expense-policy-booking-lead-time#2",
+          "headingPath": ["Expense Policy: booking lead time", "Notes"],
+          "text": "This document is owned by the policy committee and reviewed yearly."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5088",
+      "container": "HR",
+      "title": "Travel Policy: booking lead time",
+      "url": "/wiki/spaces/HR/pages/5088",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "travel-policy-booking-lead-time#1",
+          "headingPath": ["Travel Policy: booking lead time", "Configuration"],
+          "text": "Under the Travel Policy, the booking lead time is 14 days."
+        },
+        {
+          "id": "travel-policy-booking-lead-time#2",
+          "headingPath": ["Travel Policy: booking lead time", "Notes"],
+          "text": "Contact People Operations for exceptions."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5089",
+      "container": "HR",
+      "title": "Leave Policy: booking lead time",
+      "url": "/wiki/spaces/HR/pages/5089",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "leave-policy-booking-lead-time#1",
+          "headingPath": ["Leave Policy: booking lead time", "Configuration"],
+          "text": "Staff are bound by a booking lead time of 21 days under the Leave Policy."
+        },
+        {
+          "id": "leave-policy-booking-lead-time#2",
+          "headingPath": ["Leave Policy: booking lead time", "Notes"],
+          "text": "Employees should read this together with the code of conduct."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5090",
+      "container": "HR",
+      "title": "Remote Work Policy: booking lead time",
+      "url": "/wiki/spaces/HR/pages/5090",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "remote-work-policy-booking-lead-time#1",
+          "headingPath": ["Remote Work Policy: booking lead time", "Configuration"],
+          "text": "Remote Work Policy - booking lead time: 28 days."
+        },
+        {
+          "id": "remote-work-policy-booking-lead-time#2",
+          "headingPath": ["Remote Work Policy: booking lead time", "Notes"],
+          "text": "This document is owned by the policy committee and reviewed yearly."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5091",
+      "container": "HR",
+      "title": "Equipment Policy: booking lead time",
+      "url": "/wiki/spaces/HR/pages/5091",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "equipment-policy-booking-lead-time#1",
+          "headingPath": ["Equipment Policy: booking lead time", "Configuration"],
+          "text": "Equipment Policy - booking lead time: 7 days."
+        },
+        {
+          "id": "equipment-policy-booking-lead-time#2",
+          "headingPath": ["Equipment Policy: booking lead time", "Configuration"],
+          "text": "A revised Equipment Policy will set the booking lead time to 10 days once approved."
+        },
+        {
+          "id": "equipment-policy-booking-lead-time#3",
+          "headingPath": ["Equipment Policy: booking lead time", "Notes"],
+          "text": "This document is owned by the policy committee and reviewed yearly."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5092",
+      "container": "HR",
+      "title": "Onboarding Process: booking lead time",
+      "url": "/wiki/spaces/HR/pages/5092",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "onboarding-process-booking-lead-time#1",
+          "headingPath": ["Onboarding Process: booking lead time", "Configuration"],
+          "text": "Under the Onboarding Process, the booking lead time is 10 days."
+        },
+        {
+          "id": "onboarding-process-booking-lead-time#2",
+          "headingPath": ["Onboarding Process: booking lead time", "Configuration"],
+          "text": "A revised Onboarding Process will set the booking lead time to 14 days once approved."
+        },
+        {
+          "id": "onboarding-process-booking-lead-time#3",
+          "headingPath": ["Onboarding Process: booking lead time", "Notes"],
+          "text": "Contact People Operations for exceptions."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5093",
+      "container": "HR",
+      "title": "Relocation Policy: booking lead time",
+      "url": "/wiki/spaces/HR/pages/5093",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-09-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "relocation-policy-booking-lead-time#1",
+          "headingPath": ["Relocation Policy: booking lead time", "Configuration"],
+          "text": "Staff are bound by a booking lead time of 14 days under the Relocation Policy."
+        },
+        {
+          "id": "relocation-policy-booking-lead-time#2",
+          "headingPath": ["Relocation Policy: booking lead time", "Configuration"],
+          "text": "A revised Relocation Policy will set the booking lead time to 21 days once approved."
+        },
+        {
+          "id": "relocation-policy-booking-lead-time#3",
+          "headingPath": ["Relocation Policy: booking lead time", "Notes"],
+          "text": "Employees should read this together with the code of conduct."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5094",
+      "container": "HR",
+      "title": "Learning Policy: booking lead time",
+      "url": "/wiki/spaces/HR/pages/5094",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-11-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "learning-policy-booking-lead-time#1",
+          "headingPath": ["Learning Policy: booking lead time", "Configuration"],
+          "text": "The committee declined to change the Learning Policy booking lead time to 28 days; the booking lead time stays 21 days."
+        },
+        {
+          "id": "learning-policy-booking-lead-time#2",
+          "headingPath": ["Learning Policy: booking lead time", "Notes"],
+          "text": "This document is owned by the policy committee and reviewed yearly."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5095",
+      "container": "HR",
+      "title": "Benefits Policy: booking lead time",
+      "url": "/wiki/spaces/HR/pages/5095",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-11-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "benefits-policy-booking-lead-time#1",
+          "headingPath": ["Benefits Policy: booking lead time", "Configuration"],
+          "text": "The committee declined to change the Benefits Policy booking lead time to 7 days; the booking lead time stays 28 days."
+        },
+        {
+          "id": "benefits-policy-booking-lead-time#2",
+          "headingPath": ["Benefits Policy: booking lead time", "Notes"],
+          "text": "Contact People Operations for exceptions."
+        }
+      ]
+    },
+    {
+      "ref": "cf:page:5096",
+      "container": "HR",
+      "title": "Expense Policy: carryover limit",
+      "url": "/wiki/spaces/HR/pages/5096",
+      "ownerAccountId": "owner-eval",
+      "updated": "2026-11-01T09:00:00Z",
+      "blocks": [
+        {
+          "id": "expense-policy-carryover-limit#1",
+          "headingPath": ["Expense Policy: carryover limit", "Configuration"],
+          "text": "The committee declined to change the Expense Policy carryover limit to 15 days; the carryover limit stays 10 days."
+        },
+        {
+          "id": "expense-policy-carryover-limit#2",
+          "headingPath": ["Expense Policy: carryover limit", "Notes"],
+          "text": "Employees should read this together with the code of conduct."
+        }
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "ref": "jira:issue:IDP-500",
+      "key": "IDP-500",
+      "container": "IDP",
+      "summary": "Passkey Registry: new login rate limit",
+      "description": "Update the login rate limit on the Passkey Registry so that it becomes 300 requests per minute.",
+      "url": "/browse/IDP-500",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Done",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Done",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": [
+          {
+            "id": "5000",
+            "name": "v2.0",
+            "released": false,
+            "releaseDate": null
+          }
+        ]
+      }
+    },
+    {
+      "ref": "jira:issue:IDP-501",
+      "key": "IDP-501",
+      "container": "IDP",
+      "summary": "Identity Provider: new session timeout",
+      "description": "Update the session timeout on the Identity Provider so that it becomes 120 minutes.",
+      "url": "/browse/IDP-501",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Done",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Done",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": [
+          {
+            "id": "5010",
+            "name": "v2.1",
+            "released": false,
+            "releaseDate": null
+          }
+        ]
+      }
+    },
+    {
+      "ref": "jira:issue:IDP-502",
+      "key": "IDP-502",
+      "container": "IDP",
+      "summary": "Session Service: new session timeout",
+      "description": "Update the session timeout on the Session Service so that it becomes 480 minutes.",
+      "url": "/browse/IDP-502",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Done",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Done",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": [
+          {
+            "id": "5020",
+            "name": "v2.2",
+            "released": false,
+            "releaseDate": null
+          }
+        ]
+      }
+    },
+    {
+      "ref": "jira:issue:IDP-503",
+      "key": "IDP-503",
+      "container": "IDP",
+      "summary": "MFA Gateway: new session timeout",
+      "description": "Update the session timeout on the MFA Gateway so that it becomes 15 minutes.",
+      "url": "/browse/IDP-503",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Done",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Done",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": [
+          {
+            "id": "5030",
+            "name": "v2.3",
+            "released": false,
+            "releaseDate": null
+          }
+        ]
+      }
+    },
+    {
+      "ref": "jira:issue:IDP-504",
+      "key": "IDP-504",
+      "container": "IDP",
+      "summary": "Directory Sync: new session timeout",
+      "description": "Update the session timeout on the Directory Sync so that it becomes 30 minutes.",
+      "url": "/browse/IDP-504",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Done",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Done",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": [
+          {
+            "id": "5040",
+            "name": "v2.4",
+            "released": true,
+            "releaseDate": "2026-11-01T09:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "ref": "jira:issue:IDP-505",
+      "key": "IDP-505",
+      "container": "IDP",
+      "summary": "Token Service: new session timeout",
+      "description": "Update the session timeout on the Token Service so that it becomes 60 minutes.",
+      "url": "/browse/IDP-505",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Done",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Done",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": [
+          {
+            "id": "5050",
+            "name": "v2.5",
+            "released": true,
+            "releaseDate": "2026-11-01T09:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "ref": "jira:issue:IDP-506",
+      "key": "IDP-506",
+      "container": "IDP",
+      "summary": "SAML Bridge: new session timeout",
+      "description": "Update the session timeout on the SAML Bridge so that it becomes 120 minutes.",
+      "url": "/browse/IDP-506",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Done",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Done",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": [
+          {
+            "id": "5060",
+            "name": "v2.6",
+            "released": true,
+            "releaseDate": "2026-11-01T09:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "ref": "jira:issue:IDP-507",
+      "key": "IDP-507",
+      "container": "IDP",
+      "summary": "Passkey Registry: new session timeout",
+      "description": "Update the session timeout on the Passkey Registry so that it becomes 480 minutes.",
+      "url": "/browse/IDP-507",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Done",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Done",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": [
+          {
+            "id": "5070",
+            "name": "v2.7",
+            "released": true,
+            "releaseDate": "2026-11-01T09:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "ref": "jira:issue:IDP-508",
+      "key": "IDP-508",
+      "container": "IDP",
+      "summary": "Identity Provider: back out token lifetime update",
+      "description": "Undo the earlier token lifetime modification made to the Identity Provider.",
+      "url": "/browse/IDP-508",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Done",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Done",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": []
+      }
+    },
+    {
+      "ref": "jira:issue:IDP-509",
+      "key": "IDP-509",
+      "container": "IDP",
+      "summary": "Session Service: back out token lifetime update",
+      "description": "Undo the earlier token lifetime modification made to the Session Service.",
+      "url": "/browse/IDP-509",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Done",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Done",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": []
+      }
+    },
+    {
+      "ref": "jira:issue:IDP-510",
+      "key": "IDP-510",
+      "container": "IDP",
+      "summary": "MFA Gateway: new audit log retention",
+      "description": "Update the audit log retention on the MFA Gateway so that it becomes 180 days.",
+      "url": "/browse/IDP-510",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Won't Do",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Won't Do",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": []
+      }
+    },
+    {
+      "ref": "jira:issue:IDP-511",
+      "key": "IDP-511",
+      "container": "IDP",
+      "summary": "Directory Sync: new audit log retention",
+      "description": "Update the audit log retention on the Directory Sync so that it becomes 365 days.",
+      "url": "/browse/IDP-511",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Won't Do",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Won't Do",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": []
+      }
+    },
+    {
+      "ref": "jira:issue:IDP-512",
+      "key": "IDP-512",
+      "container": "IDP",
+      "summary": "Token Service: new audit log retention",
+      "description": "Update the audit log retention on the Token Service so that it becomes 730 days.",
+      "url": "/browse/IDP-512",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Won't Do",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Won't Do",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": []
+      }
+    },
+    {
+      "ref": "jira:issue:IDP-513",
+      "key": "IDP-513",
+      "container": "IDP",
+      "summary": "Revise audit log retention for SAML Bridge",
+      "description": "Implement a new audit log retention of 1,095 days for the SAML Bridge.",
+      "url": "/browse/IDP-513",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Done",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Done",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": [
+          {
+            "id": "5130",
+            "name": "v2.3",
+            "released": true,
+            "releaseDate": "2026-11-01T09:00:00Z"
+          },
+          {
+            "id": "5131",
+            "name": "v3.3",
+            "released": false,
+            "releaseDate": null
+          }
+        ]
+      }
+    },
+    {
+      "ref": "jira:issue:IDP-514",
+      "key": "IDP-514",
+      "container": "IDP",
+      "summary": "Revise audit log retention for Passkey Registry",
+      "description": "Implement a new audit log retention of 90 days for the Passkey Registry.",
+      "url": "/browse/IDP-514",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Done",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Done",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": [
+          {
+            "id": "5140",
+            "name": "v2.4",
+            "released": true,
+            "releaseDate": "2026-11-01T09:00:00Z"
+          },
+          {
+            "id": "5141",
+            "name": "v3.4",
+            "released": false,
+            "releaseDate": null
+          }
+        ]
+      }
+    },
+    {
+      "ref": "jira:issue:IDP-515",
+      "key": "IDP-515",
+      "container": "IDP",
+      "summary": "Revise directory sync interval for Identity Provider",
+      "description": "Implement a new directory sync interval of 20 minutes for the Identity Provider.",
+      "url": "/browse/IDP-515",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Done",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Done",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": [
+          {
+            "id": "5150",
+            "name": "v2.5",
+            "released": true,
+            "releaseDate": "2026-11-01T09:00:00Z"
+          },
+          {
+            "id": "5151",
+            "name": "v3.5",
+            "released": false,
+            "releaseDate": null
+          }
+        ]
+      }
+    },
+    {
+      "ref": "jira:issue:IDP-516",
+      "key": "IDP-516",
+      "container": "IDP",
+      "summary": "MFA Gateway: new recovery code expiry",
+      "description": "Update the recovery code expiry on the MFA Gateway so that it becomes 6 hours.",
+      "url": "/browse/IDP-516",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Done",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Done",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": [
+          {
+            "id": "5160",
+            "name": "v2.6",
+            "released": true,
+            "releaseDate": "2026-11-01T09:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "ref": "jira:issue:IDP-517",
+      "key": "IDP-517",
+      "container": "IDP",
+      "summary": "Directory Sync: new recovery code expiry",
+      "description": "Update the recovery code expiry on the Directory Sync so that it becomes 12 hours.",
+      "url": "/browse/IDP-517",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Done",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Done",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": [
+          {
+            "id": "5170",
+            "name": "v2.7",
+            "released": true,
+            "releaseDate": "2026-11-01T09:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "ref": "jira:issue:IDP-518",
+      "key": "IDP-518",
+      "container": "IDP",
+      "summary": "Token Service: new recovery code expiry",
+      "description": "Update the recovery code expiry on the Token Service so that it becomes 24 hours.",
+      "url": "/browse/IDP-518",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Done",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Done",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": [
+          {
+            "id": "5180",
+            "name": "v2.8",
+            "released": true,
+            "releaseDate": "2026-11-01T09:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "ref": "jira:issue:IDP-519",
+      "key": "IDP-519",
+      "container": "IDP",
+      "summary": "SAML Bridge: new recovery code expiry",
+      "description": "Update the recovery code expiry on the SAML Bridge so that it becomes 48 hours.",
+      "url": "/browse/IDP-519",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Done",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Done",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": [
+          {
+            "id": "5190",
+            "name": "v2.9",
+            "released": true,
+            "releaseDate": "2026-11-01T09:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "ref": "jira:issue:IDP-520",
+      "key": "IDP-520",
+      "container": "IDP",
+      "summary": "Passkey Registry: new recovery code expiry",
+      "description": "Update the recovery code expiry on the Passkey Registry so that it becomes 72 hours.",
+      "url": "/browse/IDP-520",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Done",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Done",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": [
+          {
+            "id": "5200",
+            "name": "v2.0",
+            "released": true,
+            "releaseDate": "2026-11-01T09:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "ref": "jira:issue:IDP-521",
+      "key": "IDP-521",
+      "container": "IDP",
+      "summary": "Identity Provider: new metadata refresh interval",
+      "description": "Update the metadata refresh interval on the Identity Provider so that it becomes 3 hours.",
+      "url": "/browse/IDP-521",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Done",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Done",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": [
+          {
+            "id": "5210",
+            "name": "v2.1",
+            "released": true,
+            "releaseDate": "2026-11-01T09:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "ref": "jira:issue:IDP-522",
+      "key": "IDP-522",
+      "container": "IDP",
+      "summary": "Session Service: new metadata refresh interval",
+      "description": "Update the metadata refresh interval on the Session Service so that it becomes 6 hours.",
+      "url": "/browse/IDP-522",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Done",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Done",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": [
+          {
+            "id": "5220",
+            "name": "v2.2",
+            "released": true,
+            "releaseDate": "2026-11-01T09:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "ref": "jira:issue:IDP-523",
+      "key": "IDP-523",
+      "container": "IDP",
+      "summary": "MFA Gateway: new metadata refresh interval",
+      "description": "Update the metadata refresh interval on the MFA Gateway so that it becomes 12 hours.",
+      "url": "/browse/IDP-523",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Done",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Done",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": [
+          {
+            "id": "5230",
+            "name": "v2.3",
+            "released": true,
+            "releaseDate": "2026-11-01T09:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "ref": "jira:issue:HRX-524",
+      "key": "HRX-524",
+      "container": "HRX",
+      "summary": "HR system update for Relocation Policy approval threshold",
+      "description": "Update the Relocation Policy approval threshold to $1,000 in the HR system.",
+      "url": "/browse/HRX-524",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Done",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Done",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": [
+          {
+            "id": "5240",
+            "name": "v2.4",
+            "released": false,
+            "releaseDate": null
+          }
+        ]
+      }
+    },
+    {
+      "ref": "jira:issue:HRX-525",
+      "key": "HRX-525",
+      "container": "HRX",
+      "summary": "HR system update for Learning Policy approval threshold",
+      "description": "Update the Learning Policy approval threshold to $2,500 in the HR system.",
+      "url": "/browse/HRX-525",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Done",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Done",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": [
+          {
+            "id": "5250",
+            "name": "v2.5",
+            "released": false,
+            "releaseDate": null
+          }
+        ]
+      }
+    },
+    {
+      "ref": "jira:issue:HRX-526",
+      "key": "HRX-526",
+      "container": "HRX",
+      "summary": "HR system update for Benefits Policy approval threshold",
+      "description": "Update the Benefits Policy approval threshold to $5,000 in the HR system.",
+      "url": "/browse/HRX-526",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Done",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Done",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": [
+          {
+            "id": "5260",
+            "name": "v2.6",
+            "released": false,
+            "releaseDate": null
+          }
+        ]
+      }
+    },
+    {
+      "ref": "jira:issue:HRX-527",
+      "key": "HRX-527",
+      "container": "HRX",
+      "summary": "Reflect new meal allowance for Expense Policy",
+      "description": "Reflect a meal allowance of $65 for the Expense Policy in the HR tooling.",
+      "url": "/browse/HRX-527",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Done",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Done",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": [
+          {
+            "id": "5270",
+            "name": "v2.7",
+            "released": true,
+            "releaseDate": "2026-11-01T09:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "ref": "jira:issue:HRX-528",
+      "key": "HRX-528",
+      "container": "HRX",
+      "summary": "Reflect new meal allowance for Travel Policy",
+      "description": "Reflect a meal allowance of $80 for the Travel Policy in the HR tooling.",
+      "url": "/browse/HRX-528",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Done",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Done",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": [
+          {
+            "id": "5280",
+            "name": "v2.8",
+            "released": true,
+            "releaseDate": "2026-11-01T09:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "ref": "jira:issue:HRX-529",
+      "key": "HRX-529",
+      "container": "HRX",
+      "summary": "Reflect new meal allowance for Leave Policy",
+      "description": "Reflect a meal allowance of $30 for the Leave Policy in the HR tooling.",
+      "url": "/browse/HRX-529",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Done",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Done",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": [
+          {
+            "id": "5290",
+            "name": "v2.9",
+            "released": true,
+            "releaseDate": "2026-11-01T09:00:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "ref": "jira:issue:HRX-530",
+      "key": "HRX-530",
+      "container": "HRX",
+      "summary": "Reverse Remote Work Policy meal allowance update",
+      "description": "Reverse the earlier Remote Work Policy meal allowance change in the HR system.",
+      "url": "/browse/HRX-530",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Done",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Done",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": []
+      }
+    },
+    {
+      "ref": "jira:issue:HRX-531",
+      "key": "HRX-531",
+      "container": "HRX",
+      "summary": "Reverse Equipment Policy meal allowance update",
+      "description": "Reverse the earlier Equipment Policy meal allowance change in the HR system.",
+      "url": "/browse/HRX-531",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Done",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Done",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": []
+      }
+    },
+    {
+      "ref": "jira:issue:HRX-532",
+      "key": "HRX-532",
+      "container": "HRX",
+      "summary": "HR system update for Benefits Policy receipt deadline",
+      "description": "Update the Benefits Policy receipt deadline to 45 days in the HR system.",
+      "url": "/browse/HRX-532",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Won't Do",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Won't Do",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": []
+      }
+    },
+    {
+      "ref": "jira:issue:HRX-533",
+      "key": "HRX-533",
+      "container": "HRX",
+      "summary": "HR system update for Expense Policy booking lead time",
+      "description": "Update the Expense Policy booking lead time to 14 days in the HR system.",
+      "url": "/browse/HRX-533",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Won't Do",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Won't Do",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": []
+      }
+    },
+    {
+      "ref": "jira:issue:HRX-534",
+      "key": "HRX-534",
+      "container": "HRX",
+      "summary": "HR system update for Travel Policy booking lead time",
+      "description": "Update the Travel Policy booking lead time to 21 days in the HR system.",
+      "url": "/browse/HRX-534",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Won't Do",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Won't Do",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": []
+      }
+    },
+    {
+      "ref": "jira:issue:HRX-535",
+      "key": "HRX-535",
+      "container": "HRX",
+      "summary": "Reflect new booking lead time for Leave Policy",
+      "description": "Reflect a booking lead time of 28 days for the Leave Policy in the HR tooling.",
+      "url": "/browse/HRX-535",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Done",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Done",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": [
+          {
+            "id": "5350",
+            "name": "v2.5",
+            "released": true,
+            "releaseDate": "2026-11-01T09:00:00Z"
+          },
+          {
+            "id": "5351",
+            "name": "v3.5",
+            "released": false,
+            "releaseDate": null
+          }
+        ]
+      }
+    },
+    {
+      "ref": "jira:issue:HRX-536",
+      "key": "HRX-536",
+      "container": "HRX",
+      "summary": "Reflect new booking lead time for Remote Work Policy",
+      "description": "Reflect a booking lead time of 7 days for the Remote Work Policy in the HR tooling.",
+      "url": "/browse/HRX-536",
+      "updated": "2026-11-01T09:00:00Z",
+      "statusName": "Done",
+      "resolutionName": "Done",
+      "lifecycle": {
+        "statusCategory": "done",
+        "resolution": "Done",
+        "resolutionDate": "2026-11-01T09:00:00Z",
+        "fixVersions": [
+          {
+            "id": "5360",
+            "name": "v2.6",
+            "released": true,
+            "releaseDate": "2026-11-01T09:00:00Z"
+          },
+          {
+            "id": "5361",
+            "name": "v3.6",
+            "released": false,
+            "releaseDate": null
+          }
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q-heldout-001",
+      "scenario": "SCN-01",
+      "instance": "SCN-01/identity-1",
+      "text": "Can you tell me the current login rate limit for the Identity Provider?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "60 requests per minute",
+        "evidence": ["cf:page:5000"]
+      }
+    },
+    {
+      "id": "Q-heldout-002",
+      "scenario": "SCN-01",
+      "instance": "SCN-01/identity-2",
+      "text": "Can you tell me the current login rate limit for the Session Service?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "120 requests per minute",
+        "evidence": ["cf:page:5001"]
+      }
+    },
+    {
+      "id": "Q-heldout-003",
+      "scenario": "SCN-01",
+      "instance": "SCN-01/identity-3",
+      "text": "Can you tell me the current login rate limit for the MFA Gateway?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "300 requests per minute",
+        "evidence": ["cf:page:5002"]
+      }
+    },
+    {
+      "id": "Q-heldout-004",
+      "scenario": "SCN-01",
+      "instance": "SCN-01/identity-4",
+      "text": "Can you tell me the current login rate limit for the Directory Sync?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "600 requests per minute",
+        "evidence": ["cf:page:5003"]
+      }
+    },
+    {
+      "id": "Q-heldout-005",
+      "scenario": "SCN-01",
+      "instance": "SCN-01/identity-5",
+      "text": "Can you tell me the current login rate limit for the Token Service?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "900 requests per minute",
+        "evidence": ["cf:page:5004"]
+      }
+    },
+    {
+      "id": "Q-heldout-006",
+      "scenario": "SCN-01",
+      "instance": "SCN-01/identity-6",
+      "text": "Can you tell me the current login rate limit for the SAML Bridge?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "60 requests per minute",
+        "evidence": ["cf:page:5005"]
+      }
+    },
+    {
+      "id": "Q-heldout-007",
+      "scenario": "SCN-02",
+      "instance": "SCN-02/identity-1",
+      "text": "Can you tell me the current login rate limit for the Passkey Registry?",
+      "environment": null,
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:5006", "jira:issue:IDP-500"]
+      }
+    },
+    {
+      "id": "Q-heldout-008",
+      "scenario": "SCN-02",
+      "instance": "SCN-02/identity-1",
+      "text": "Did the Passkey Registry login rate limit become 300 requests per minute?",
+      "environment": null,
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:5006", "jira:issue:IDP-500"]
+      }
+    },
+    {
+      "id": "Q-heldout-009",
+      "scenario": "SCN-02",
+      "instance": "SCN-02/identity-2",
+      "text": "Can you tell me the current session timeout for the Identity Provider?",
+      "environment": null,
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:5007", "jira:issue:IDP-501"]
+      }
+    },
+    {
+      "id": "Q-heldout-010",
+      "scenario": "SCN-02",
+      "instance": "SCN-02/identity-2",
+      "text": "Did the Identity Provider session timeout become 120 minutes?",
+      "environment": null,
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:5007", "jira:issue:IDP-501"]
+      }
+    },
+    {
+      "id": "Q-heldout-011",
+      "scenario": "SCN-02",
+      "instance": "SCN-02/identity-3",
+      "text": "Can you tell me the current session timeout for the Session Service?",
+      "environment": null,
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:5008", "jira:issue:IDP-502"]
+      }
+    },
+    {
+      "id": "Q-heldout-012",
+      "scenario": "SCN-02",
+      "instance": "SCN-02/identity-3",
+      "text": "Did the Session Service session timeout become 480 minutes?",
+      "environment": null,
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:5008", "jira:issue:IDP-502"]
+      }
+    },
+    {
+      "id": "Q-heldout-013",
+      "scenario": "SCN-02",
+      "instance": "SCN-02/identity-4",
+      "text": "Can you tell me the current session timeout for the MFA Gateway?",
+      "environment": null,
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:5009", "jira:issue:IDP-503"]
+      }
+    },
+    {
+      "id": "Q-heldout-014",
+      "scenario": "SCN-02",
+      "instance": "SCN-02/identity-4",
+      "text": "Did the MFA Gateway session timeout become 15 minutes?",
+      "environment": null,
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:5009", "jira:issue:IDP-503"]
+      }
+    },
+    {
+      "id": "Q-heldout-015",
+      "scenario": "SCN-03",
+      "instance": "SCN-03/identity-1",
+      "text": "Can you tell me the current session timeout for the Directory Sync?",
+      "environment": null,
+      "gold": {
+        "status": "DOC_BEHIND",
+        "value": null,
+        "evidence": ["cf:page:5010", "jira:issue:IDP-504"]
+      }
+    },
+    {
+      "id": "Q-heldout-016",
+      "scenario": "SCN-03",
+      "instance": "SCN-03/identity-1",
+      "text": "Did the Directory Sync session timeout become 30 minutes?",
+      "environment": null,
+      "gold": {
+        "status": "DOC_BEHIND",
+        "value": null,
+        "evidence": ["cf:page:5010", "jira:issue:IDP-504"]
+      }
+    },
+    {
+      "id": "Q-heldout-017",
+      "scenario": "SCN-03",
+      "instance": "SCN-03/identity-2",
+      "text": "Can you tell me the current session timeout for the Token Service?",
+      "environment": null,
+      "gold": {
+        "status": "DOC_BEHIND",
+        "value": null,
+        "evidence": ["cf:page:5011", "jira:issue:IDP-505"]
+      }
+    },
+    {
+      "id": "Q-heldout-018",
+      "scenario": "SCN-03",
+      "instance": "SCN-03/identity-2",
+      "text": "Did the Token Service session timeout become 60 minutes?",
+      "environment": null,
+      "gold": {
+        "status": "DOC_BEHIND",
+        "value": null,
+        "evidence": ["cf:page:5011", "jira:issue:IDP-505"]
+      }
+    },
+    {
+      "id": "Q-heldout-019",
+      "scenario": "SCN-03",
+      "instance": "SCN-03/identity-3",
+      "text": "Can you tell me the current session timeout for the SAML Bridge?",
+      "environment": null,
+      "gold": {
+        "status": "DOC_BEHIND",
+        "value": null,
+        "evidence": ["cf:page:5012", "jira:issue:IDP-506"]
+      }
+    },
+    {
+      "id": "Q-heldout-020",
+      "scenario": "SCN-03",
+      "instance": "SCN-03/identity-3",
+      "text": "Did the SAML Bridge session timeout become 120 minutes?",
+      "environment": null,
+      "gold": {
+        "status": "DOC_BEHIND",
+        "value": null,
+        "evidence": ["cf:page:5012", "jira:issue:IDP-506"]
+      }
+    },
+    {
+      "id": "Q-heldout-021",
+      "scenario": "SCN-03",
+      "instance": "SCN-03/identity-4",
+      "text": "Can you tell me the current session timeout for the Passkey Registry?",
+      "environment": null,
+      "gold": {
+        "status": "DOC_BEHIND",
+        "value": null,
+        "evidence": ["cf:page:5013", "jira:issue:IDP-507"]
+      }
+    },
+    {
+      "id": "Q-heldout-022",
+      "scenario": "SCN-03",
+      "instance": "SCN-03/identity-4",
+      "text": "Did the Passkey Registry session timeout become 480 minutes?",
+      "environment": null,
+      "gold": {
+        "status": "DOC_BEHIND",
+        "value": null,
+        "evidence": ["cf:page:5013", "jira:issue:IDP-507"]
+      }
+    },
+    {
+      "id": "Q-heldout-023",
+      "scenario": "SCN-04",
+      "instance": "SCN-04/identity-1",
+      "text": "Can you tell me the current token lifetime for the Identity Provider?",
+      "environment": null,
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:5014", "jira:issue:IDP-508"]
+      }
+    },
+    {
+      "id": "Q-heldout-024",
+      "scenario": "SCN-04",
+      "instance": "SCN-04/identity-2",
+      "text": "Can you tell me the current token lifetime for the Session Service?",
+      "environment": null,
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:5015", "jira:issue:IDP-509"]
+      }
+    },
+    {
+      "id": "Q-heldout-025",
+      "scenario": "SCN-05",
+      "instance": "SCN-05/identity-1",
+      "text": "Which token lifetime applies to the MFA Gateway in production?",
+      "environment": "production",
+      "gold": {
+        "status": "ALIGNED",
+        "value": "10 minutes",
+        "evidence": ["cf:page:5016"]
+      }
+    },
+    {
+      "id": "Q-heldout-026",
+      "scenario": "SCN-05",
+      "instance": "SCN-05/identity-1",
+      "text": "Which token lifetime applies to the MFA Gateway in staging?",
+      "environment": "staging",
+      "gold": {
+        "status": "ALIGNED",
+        "value": "20 minutes",
+        "evidence": ["cf:page:5016"]
+      }
+    },
+    {
+      "id": "Q-heldout-027",
+      "scenario": "SCN-05",
+      "instance": "SCN-05/identity-2",
+      "text": "Which token lifetime applies to the Directory Sync in production?",
+      "environment": "production",
+      "gold": {
+        "status": "ALIGNED",
+        "value": "20 minutes",
+        "evidence": ["cf:page:5017"]
+      }
+    },
+    {
+      "id": "Q-heldout-028",
+      "scenario": "SCN-05",
+      "instance": "SCN-05/identity-2",
+      "text": "Which token lifetime applies to the Directory Sync in staging?",
+      "environment": "staging",
+      "gold": {
+        "status": "ALIGNED",
+        "value": "45 minutes",
+        "evidence": ["cf:page:5017"]
+      }
+    },
+    {
+      "id": "Q-heldout-029",
+      "scenario": "SCN-05",
+      "instance": "SCN-05/identity-3",
+      "text": "Which token lifetime applies to the Token Service in production?",
+      "environment": "production",
+      "gold": {
+        "status": "ALIGNED",
+        "value": "45 minutes",
+        "evidence": ["cf:page:5018"]
+      }
+    },
+    {
+      "id": "Q-heldout-030",
+      "scenario": "SCN-05",
+      "instance": "SCN-05/identity-3",
+      "text": "Which token lifetime applies to the Token Service in staging?",
+      "environment": "staging",
+      "gold": {
+        "status": "ALIGNED",
+        "value": "90 minutes",
+        "evidence": ["cf:page:5018"]
+      }
+    },
+    {
+      "id": "Q-heldout-031",
+      "scenario": "SCN-06",
+      "instance": "SCN-06/identity-1",
+      "text": "Which token lifetime does the SAML Bridge have right now?",
+      "environment": null,
+      "gold": {
+        "status": "CONFLICTED",
+        "value": null,
+        "evidence": ["cf:page:5019", "cf:page:5020"]
+      }
+    },
+    {
+      "id": "Q-heldout-032",
+      "scenario": "SCN-06",
+      "instance": "SCN-06/identity-2",
+      "text": "Which token lifetime does the Passkey Registry have right now?",
+      "environment": null,
+      "gold": {
+        "status": "CONFLICTED",
+        "value": null,
+        "evidence": ["cf:page:5021", "cf:page:5022"]
+      }
+    },
+    {
+      "id": "Q-heldout-033",
+      "scenario": "SCN-06",
+      "instance": "SCN-06/identity-3",
+      "text": "Which password rotation period does the Identity Provider have right now?",
+      "environment": null,
+      "gold": {
+        "status": "CONFLICTED",
+        "value": null,
+        "evidence": ["cf:page:5023", "cf:page:5024"]
+      }
+    },
+    {
+      "id": "Q-heldout-034",
+      "scenario": "SCN-06",
+      "instance": "SCN-06/identity-4",
+      "text": "Which password rotation period does the Session Service have right now?",
+      "environment": null,
+      "gold": {
+        "status": "CONFLICTED",
+        "value": null,
+        "evidence": ["cf:page:5025", "cf:page:5026"]
+      }
+    },
+    {
+      "id": "Q-heldout-035",
+      "scenario": "SCN-08",
+      "instance": "SCN-08/identity-1",
+      "text": "Which device trust window does the MFA Gateway have right now?",
+      "environment": null,
+      "gold": {
+        "status": "INSUFFICIENT",
+        "value": null,
+        "evidence": []
+      }
+    },
+    {
+      "id": "Q-heldout-036",
+      "scenario": "SCN-08",
+      "instance": "SCN-08/identity-2",
+      "text": "Which certificate warning period does the Directory Sync have right now?",
+      "environment": null,
+      "gold": {
+        "status": "INSUFFICIENT",
+        "value": null,
+        "evidence": []
+      }
+    },
+    {
+      "id": "Q-heldout-037",
+      "scenario": "SCN-08",
+      "instance": "SCN-08/identity-3",
+      "text": "Which assertion clock skew does the Token Service have right now?",
+      "environment": null,
+      "gold": {
+        "status": "INSUFFICIENT",
+        "value": null,
+        "evidence": []
+      }
+    },
+    {
+      "id": "Q-heldout-038",
+      "scenario": "SCN-11",
+      "instance": "SCN-11/identity-1",
+      "text": "Can you tell me the current login rate limit for the Device Trust Broker?",
+      "environment": null,
+      "gold": {
+        "status": "INSUFFICIENT",
+        "value": null,
+        "evidence": []
+      }
+    },
+    {
+      "id": "Q-heldout-039",
+      "scenario": "SCN-11",
+      "instance": "SCN-11/identity-2",
+      "text": "Which login rate limit does the Consent Manager have right now?",
+      "environment": null,
+      "gold": {
+        "status": "INSUFFICIENT",
+        "value": null,
+        "evidence": []
+      }
+    },
+    {
+      "id": "Q-heldout-040",
+      "scenario": "SCN-11",
+      "instance": "SCN-11/identity-3",
+      "text": "Can you tell me the current session timeout for the Federation Proxy?",
+      "environment": null,
+      "gold": {
+        "status": "INSUFFICIENT",
+        "value": null,
+        "evidence": []
+      }
+    },
+    {
+      "id": "Q-heldout-041",
+      "scenario": "SCN-11",
+      "instance": "SCN-11/identity-4",
+      "text": "Which token lifetime does the Credential Vault have right now?",
+      "environment": null,
+      "gold": {
+        "status": "INSUFFICIENT",
+        "value": null,
+        "evidence": []
+      }
+    },
+    {
+      "id": "Q-heldout-042",
+      "scenario": "SCN-12",
+      "instance": "SCN-12/identity-1",
+      "text": "Can you tell me the current password rotation period for the SAML Bridge?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "60 days",
+        "evidence": ["cf:page:5030"]
+      }
+    },
+    {
+      "id": "Q-heldout-043",
+      "scenario": "SCN-12",
+      "instance": "SCN-12/identity-2",
+      "text": "Can you tell me the current password rotation period for the Passkey Registry?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "90 days",
+        "evidence": ["cf:page:5031"]
+      }
+    },
+    {
+      "id": "Q-heldout-044",
+      "scenario": "SCN-12",
+      "instance": "SCN-12/identity-3",
+      "text": "Can you tell me the current audit log retention for the Identity Provider?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "730 days",
+        "evidence": ["cf:page:5032"]
+      }
+    },
+    {
+      "id": "Q-heldout-045",
+      "scenario": "SCN-12",
+      "instance": "SCN-12/identity-4",
+      "text": "Can you tell me the current audit log retention for the Session Service?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "1,095 days",
+        "evidence": ["cf:page:5033"]
+      }
+    },
+    {
+      "id": "Q-heldout-046",
+      "scenario": "SCN-14",
+      "instance": "SCN-14/identity-1",
+      "text": "Can you tell me the current audit log retention for the MFA Gateway?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "90 days",
+        "evidence": ["cf:page:5034"]
+      }
+    },
+    {
+      "id": "Q-heldout-047",
+      "scenario": "SCN-14",
+      "instance": "SCN-14/identity-2",
+      "text": "Can you tell me the current audit log retention for the Directory Sync?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "180 days",
+        "evidence": ["cf:page:5035"]
+      }
+    },
+    {
+      "id": "Q-heldout-048",
+      "scenario": "SCN-14",
+      "instance": "SCN-14/identity-3",
+      "text": "Can you tell me the current audit log retention for the Token Service?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "365 days",
+        "evidence": ["cf:page:5036"]
+      }
+    },
+    {
+      "id": "Q-heldout-049",
+      "scenario": "SCN-15",
+      "instance": "SCN-15/identity-1",
+      "text": "Which audit log retention does the SAML Bridge have right now?",
+      "environment": null,
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:5037", "jira:issue:IDP-513"]
+      }
+    },
+    {
+      "id": "Q-heldout-050",
+      "scenario": "SCN-15",
+      "instance": "SCN-15/identity-1",
+      "text": "Am I right that the SAML Bridge audit log retention is 1,095 days today?",
+      "environment": null,
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:5037", "jira:issue:IDP-513"]
+      }
+    },
+    {
+      "id": "Q-heldout-051",
+      "scenario": "SCN-15",
+      "instance": "SCN-15/identity-2",
+      "text": "Which audit log retention does the Passkey Registry have right now?",
+      "environment": null,
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:5038", "jira:issue:IDP-514"]
+      }
+    },
+    {
+      "id": "Q-heldout-052",
+      "scenario": "SCN-15",
+      "instance": "SCN-15/identity-2",
+      "text": "Am I right that the Passkey Registry audit log retention is 90 days today?",
+      "environment": null,
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:5038", "jira:issue:IDP-514"]
+      }
+    },
+    {
+      "id": "Q-heldout-053",
+      "scenario": "SCN-15",
+      "instance": "SCN-15/identity-3",
+      "text": "Which directory sync interval does the Identity Provider have right now?",
+      "environment": null,
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:5039", "jira:issue:IDP-515"]
+      }
+    },
+    {
+      "id": "Q-heldout-054",
+      "scenario": "SCN-15",
+      "instance": "SCN-15/identity-3",
+      "text": "Am I right that the Identity Provider directory sync interval is 20 minutes today?",
+      "environment": null,
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:5039", "jira:issue:IDP-515"]
+      }
+    },
+    {
+      "id": "Q-heldout-055",
+      "scenario": "SCN-16",
+      "instance": "SCN-16/identity-1",
+      "text": "Can you tell me the current directory sync interval for the Session Service?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "20 minutes",
+        "evidence": ["cf:page:5040"]
+      }
+    },
+    {
+      "id": "Q-heldout-056",
+      "scenario": "SCN-16",
+      "instance": "SCN-16/identity-2",
+      "text": "Can you tell me the current directory sync interval for the MFA Gateway?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "40 minutes",
+        "evidence": ["cf:page:5041"]
+      }
+    },
+    {
+      "id": "Q-heldout-057",
+      "scenario": "SCN-16",
+      "instance": "SCN-16/identity-3",
+      "text": "Can you tell me the current directory sync interval for the Directory Sync?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "80 minutes",
+        "evidence": ["cf:page:5042"]
+      }
+    },
+    {
+      "id": "Q-heldout-058",
+      "scenario": "SCN-16",
+      "instance": "SCN-16/identity-4",
+      "text": "Can you tell me the current directory sync interval for the Token Service?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "120 minutes",
+        "evidence": ["cf:page:5043"]
+      }
+    },
+    {
+      "id": "Q-heldout-059",
+      "scenario": "SCN-17",
+      "instance": "SCN-17/identity-1",
+      "text": "Can you tell me the current directory sync interval for the SAML Bridge?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "10 minutes",
+        "evidence": ["cf:page:5044"]
+      }
+    },
+    {
+      "id": "Q-heldout-060",
+      "scenario": "SCN-17",
+      "instance": "SCN-17/identity-2",
+      "text": "Can you tell me the current directory sync interval for the Passkey Registry?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "20 minutes",
+        "evidence": ["cf:page:5045"]
+      }
+    },
+    {
+      "id": "Q-heldout-061",
+      "scenario": "SCN-17",
+      "instance": "SCN-17/identity-3",
+      "text": "Can you tell me the current recovery code expiry for the Identity Provider?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "24 hours",
+        "evidence": ["cf:page:5046"]
+      }
+    },
+    {
+      "id": "Q-heldout-062",
+      "scenario": "SCN-17",
+      "instance": "SCN-17/identity-4",
+      "text": "Can you tell me the current recovery code expiry for the Session Service?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "48 hours",
+        "evidence": ["cf:page:5047"]
+      }
+    },
+    {
+      "id": "Q-heldout-063",
+      "scenario": "SCN-18",
+      "instance": "SCN-18/identity-1",
+      "text": "Can you tell me the current recovery code expiry for the MFA Gateway?",
+      "environment": null,
+      "gold": {
+        "status": "UNRESOLVED_SCOPE",
+        "value": null,
+        "evidence": ["cf:page:5048", "jira:issue:IDP-516"]
+      }
+    },
+    {
+      "id": "Q-heldout-064",
+      "scenario": "SCN-18",
+      "instance": "SCN-18/identity-2",
+      "text": "Can you tell me the current recovery code expiry for the Directory Sync?",
+      "environment": null,
+      "gold": {
+        "status": "UNRESOLVED_SCOPE",
+        "value": null,
+        "evidence": ["cf:page:5049", "jira:issue:IDP-517"]
+      }
+    },
+    {
+      "id": "Q-heldout-065",
+      "scenario": "SCN-18",
+      "instance": "SCN-18/identity-3",
+      "text": "Can you tell me the current recovery code expiry for the Token Service?",
+      "environment": null,
+      "gold": {
+        "status": "UNRESOLVED_SCOPE",
+        "value": null,
+        "evidence": ["cf:page:5050", "jira:issue:IDP-518"]
+      }
+    },
+    {
+      "id": "Q-heldout-066",
+      "scenario": "SCN-18",
+      "instance": "SCN-18/identity-4",
+      "text": "Can you tell me the current recovery code expiry for the SAML Bridge?",
+      "environment": null,
+      "gold": {
+        "status": "UNRESOLVED_SCOPE",
+        "value": null,
+        "evidence": ["cf:page:5051", "jira:issue:IDP-519"]
+      }
+    },
+    {
+      "id": "Q-heldout-067",
+      "scenario": "SCN-20",
+      "instance": "SCN-20/identity-1",
+      "text": "Can you tell me the current recovery code expiry for the Passkey Registry?",
+      "environment": null,
+      "gold": {
+        "status": "CONFLICTED",
+        "value": null,
+        "evidence": ["cf:page:5052", "jira:issue:IDP-520"]
+      }
+    },
+    {
+      "id": "Q-heldout-068",
+      "scenario": "SCN-20",
+      "instance": "SCN-20/identity-2",
+      "text": "Can you tell me the current metadata refresh interval for the Identity Provider?",
+      "environment": null,
+      "gold": {
+        "status": "CONFLICTED",
+        "value": null,
+        "evidence": ["cf:page:5053", "jira:issue:IDP-521"]
+      }
+    },
+    {
+      "id": "Q-heldout-069",
+      "scenario": "SCN-20",
+      "instance": "SCN-20/identity-3",
+      "text": "Can you tell me the current metadata refresh interval for the Session Service?",
+      "environment": null,
+      "gold": {
+        "status": "CONFLICTED",
+        "value": null,
+        "evidence": ["cf:page:5054", "jira:issue:IDP-522"]
+      }
+    },
+    {
+      "id": "Q-heldout-070",
+      "scenario": "SCN-20",
+      "instance": "SCN-20/identity-4",
+      "text": "Can you tell me the current metadata refresh interval for the MFA Gateway?",
+      "environment": null,
+      "gold": {
+        "status": "CONFLICTED",
+        "value": null,
+        "evidence": ["cf:page:5055", "jira:issue:IDP-523"]
+      }
+    },
+    {
+      "id": "Q-heldout-071",
+      "scenario": "SCN-01",
+      "instance": "SCN-01/hr-1",
+      "text": "What is the approval threshold under the Expense Policy?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "$250",
+        "evidence": ["cf:page:5056"]
+      }
+    },
+    {
+      "id": "Q-heldout-072",
+      "scenario": "SCN-01",
+      "instance": "SCN-01/hr-2",
+      "text": "What is the approval threshold under the Travel Policy?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "$500",
+        "evidence": ["cf:page:5057"]
+      }
+    },
+    {
+      "id": "Q-heldout-073",
+      "scenario": "SCN-01",
+      "instance": "SCN-01/hr-3",
+      "text": "What is the approval threshold under the Leave Policy?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "$1,000",
+        "evidence": ["cf:page:5058"]
+      }
+    },
+    {
+      "id": "Q-heldout-074",
+      "scenario": "SCN-01",
+      "instance": "SCN-01/hr-4",
+      "text": "What is the approval threshold under the Remote Work Policy?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "$2,500",
+        "evidence": ["cf:page:5059"]
+      }
+    },
+    {
+      "id": "Q-heldout-075",
+      "scenario": "SCN-01",
+      "instance": "SCN-01/hr-5",
+      "text": "What is the approval threshold under the Equipment Policy?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "$5,000",
+        "evidence": ["cf:page:5060"]
+      }
+    },
+    {
+      "id": "Q-heldout-076",
+      "scenario": "SCN-01",
+      "instance": "SCN-01/hr-6",
+      "text": "What is the approval threshold under the Onboarding Process?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "$250",
+        "evidence": ["cf:page:5061"]
+      }
+    },
+    {
+      "id": "Q-heldout-077",
+      "scenario": "SCN-02",
+      "instance": "SCN-02/hr-1",
+      "text": "What is the approval threshold under the Relocation Policy?",
+      "environment": null,
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:5062", "jira:issue:HRX-524"]
+      }
+    },
+    {
+      "id": "Q-heldout-078",
+      "scenario": "SCN-02",
+      "instance": "SCN-02/hr-1",
+      "text": "Is the approval threshold under the Relocation Policy now $1,000?",
+      "environment": null,
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:5062", "jira:issue:HRX-524"]
+      }
+    },
+    {
+      "id": "Q-heldout-079",
+      "scenario": "SCN-02",
+      "instance": "SCN-02/hr-2",
+      "text": "What is the approval threshold under the Learning Policy?",
+      "environment": null,
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:5063", "jira:issue:HRX-525"]
+      }
+    },
+    {
+      "id": "Q-heldout-080",
+      "scenario": "SCN-02",
+      "instance": "SCN-02/hr-2",
+      "text": "Is the approval threshold under the Learning Policy now $2,500?",
+      "environment": null,
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:5063", "jira:issue:HRX-525"]
+      }
+    },
+    {
+      "id": "Q-heldout-081",
+      "scenario": "SCN-02",
+      "instance": "SCN-02/hr-3",
+      "text": "What is the approval threshold under the Benefits Policy?",
+      "environment": null,
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:5064", "jira:issue:HRX-526"]
+      }
+    },
+    {
+      "id": "Q-heldout-082",
+      "scenario": "SCN-02",
+      "instance": "SCN-02/hr-3",
+      "text": "Is the approval threshold under the Benefits Policy now $5,000?",
+      "environment": null,
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:5064", "jira:issue:HRX-526"]
+      }
+    },
+    {
+      "id": "Q-heldout-083",
+      "scenario": "SCN-03",
+      "instance": "SCN-03/hr-1",
+      "text": "How long or how much is the meal allowance in the Expense Policy?",
+      "environment": null,
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:5065", "jira:issue:HRX-527"]
+      }
+    },
+    {
+      "id": "Q-heldout-084",
+      "scenario": "SCN-03",
+      "instance": "SCN-03/hr-1",
+      "text": "Was the Expense Policy meal allowance changed to $65?",
+      "environment": null,
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:5065", "jira:issue:HRX-527"]
+      }
+    },
+    {
+      "id": "Q-heldout-085",
+      "scenario": "SCN-03",
+      "instance": "SCN-03/hr-2",
+      "text": "How long or how much is the meal allowance in the Travel Policy?",
+      "environment": null,
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:5066", "jira:issue:HRX-528"]
+      }
+    },
+    {
+      "id": "Q-heldout-086",
+      "scenario": "SCN-03",
+      "instance": "SCN-03/hr-2",
+      "text": "Was the Travel Policy meal allowance changed to $80?",
+      "environment": null,
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:5066", "jira:issue:HRX-528"]
+      }
+    },
+    {
+      "id": "Q-heldout-087",
+      "scenario": "SCN-03",
+      "instance": "SCN-03/hr-3",
+      "text": "How long or how much is the meal allowance in the Leave Policy?",
+      "environment": null,
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:5067", "jira:issue:HRX-529"]
+      }
+    },
+    {
+      "id": "Q-heldout-088",
+      "scenario": "SCN-03",
+      "instance": "SCN-03/hr-3",
+      "text": "Was the Leave Policy meal allowance changed to $30?",
+      "environment": null,
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:5067", "jira:issue:HRX-529"]
+      }
+    },
+    {
+      "id": "Q-heldout-089",
+      "scenario": "SCN-04",
+      "instance": "SCN-04/hr-1",
+      "text": "What is the meal allowance under the Remote Work Policy?",
+      "environment": null,
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:5068", "jira:issue:HRX-530"]
+      }
+    },
+    {
+      "id": "Q-heldout-090",
+      "scenario": "SCN-04",
+      "instance": "SCN-04/hr-2",
+      "text": "What is the meal allowance under the Equipment Policy?",
+      "environment": null,
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:5069", "jira:issue:HRX-531"]
+      }
+    },
+    {
+      "id": "Q-heldout-091",
+      "scenario": "SCN-05",
+      "instance": "SCN-05/hr-1",
+      "text": "What is the meal allowance under the Onboarding Process for employees in the UK?",
+      "environment": "the UK",
+      "gold": {
+        "status": "ALIGNED",
+        "value": "$50",
+        "evidence": ["cf:page:5070"]
+      }
+    },
+    {
+      "id": "Q-heldout-092",
+      "scenario": "SCN-05",
+      "instance": "SCN-05/hr-1",
+      "text": "What is the meal allowance under the Onboarding Process for employees in the US?",
+      "environment": "the US",
+      "gold": {
+        "status": "ALIGNED",
+        "value": "$65",
+        "evidence": ["cf:page:5070"]
+      }
+    },
+    {
+      "id": "Q-heldout-093",
+      "scenario": "SCN-05",
+      "instance": "SCN-05/hr-2",
+      "text": "What is the meal allowance under the Relocation Policy for employees in the UK?",
+      "environment": "the UK",
+      "gold": {
+        "status": "ALIGNED",
+        "value": "$65",
+        "evidence": ["cf:page:5071"]
+      }
+    },
+    {
+      "id": "Q-heldout-094",
+      "scenario": "SCN-05",
+      "instance": "SCN-05/hr-2",
+      "text": "What is the meal allowance under the Relocation Policy for employees in the US?",
+      "environment": "the US",
+      "gold": {
+        "status": "ALIGNED",
+        "value": "$80",
+        "evidence": ["cf:page:5071"]
+      }
+    },
+    {
+      "id": "Q-heldout-095",
+      "scenario": "SCN-06",
+      "instance": "SCN-06/hr-1",
+      "text": "What is the meal allowance under the Learning Policy?",
+      "environment": null,
+      "gold": {
+        "status": "CONFLICTED",
+        "value": null,
+        "evidence": ["cf:page:5072", "cf:page:5073"]
+      }
+    },
+    {
+      "id": "Q-heldout-096",
+      "scenario": "SCN-06",
+      "instance": "SCN-06/hr-2",
+      "text": "What is the meal allowance under the Benefits Policy?",
+      "environment": null,
+      "gold": {
+        "status": "CONFLICTED",
+        "value": null,
+        "evidence": ["cf:page:5074", "cf:page:5075"]
+      }
+    },
+    {
+      "id": "Q-heldout-097",
+      "scenario": "SCN-06",
+      "instance": "SCN-06/hr-3",
+      "text": "What is the receipt deadline under the Expense Policy?",
+      "environment": null,
+      "gold": {
+        "status": "CONFLICTED",
+        "value": null,
+        "evidence": ["cf:page:5076", "cf:page:5077"]
+      }
+    },
+    {
+      "id": "Q-heldout-098",
+      "scenario": "SCN-06",
+      "instance": "SCN-06/hr-4",
+      "text": "What is the receipt deadline under the Travel Policy?",
+      "environment": null,
+      "gold": {
+        "status": "CONFLICTED",
+        "value": null,
+        "evidence": ["cf:page:5078", "cf:page:5079"]
+      }
+    },
+    {
+      "id": "Q-heldout-099",
+      "scenario": "SCN-08",
+      "instance": "SCN-08/hr-1",
+      "text": "What is the mileage rate under the Leave Policy?",
+      "environment": null,
+      "gold": {
+        "status": "INSUFFICIENT",
+        "value": null,
+        "evidence": []
+      }
+    },
+    {
+      "id": "Q-heldout-100",
+      "scenario": "SCN-08",
+      "instance": "SCN-08/hr-2",
+      "text": "What is the gift limit under the Remote Work Policy?",
+      "environment": null,
+      "gold": {
+        "status": "INSUFFICIENT",
+        "value": null,
+        "evidence": []
+      }
+    },
+    {
+      "id": "Q-heldout-101",
+      "scenario": "SCN-08",
+      "instance": "SCN-08/hr-3",
+      "text": "What is the training budget under the Equipment Policy?",
+      "environment": null,
+      "gold": {
+        "status": "INSUFFICIENT",
+        "value": null,
+        "evidence": []
+      }
+    },
+    {
+      "id": "Q-heldout-102",
+      "scenario": "SCN-11",
+      "instance": "SCN-11/hr-1",
+      "text": "How long or how much is the approval threshold in the Sabbatical Policy?",
+      "environment": null,
+      "gold": {
+        "status": "INSUFFICIENT",
+        "value": null,
+        "evidence": []
+      }
+    },
+    {
+      "id": "Q-heldout-103",
+      "scenario": "SCN-11",
+      "instance": "SCN-11/hr-2",
+      "text": "What is the approval threshold under the Mentorship Programme?",
+      "environment": null,
+      "gold": {
+        "status": "INSUFFICIENT",
+        "value": null,
+        "evidence": []
+      }
+    },
+    {
+      "id": "Q-heldout-104",
+      "scenario": "SCN-11",
+      "instance": "SCN-11/hr-3",
+      "text": "How long or how much is the meal allowance in the Parental Leave Policy?",
+      "environment": null,
+      "gold": {
+        "status": "INSUFFICIENT",
+        "value": null,
+        "evidence": []
+      }
+    },
+    {
+      "id": "Q-heldout-105",
+      "scenario": "SCN-12",
+      "instance": "SCN-12/hr-1",
+      "text": "How long or how much is the receipt deadline in the Onboarding Process?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "60 days",
+        "evidence": ["cf:page:5083"]
+      }
+    },
+    {
+      "id": "Q-heldout-106",
+      "scenario": "SCN-12",
+      "instance": "SCN-12/hr-2",
+      "text": "How long or how much is the receipt deadline in the Relocation Policy?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "14 days",
+        "evidence": ["cf:page:5084"]
+      }
+    },
+    {
+      "id": "Q-heldout-107",
+      "scenario": "SCN-12",
+      "instance": "SCN-12/hr-3",
+      "text": "How long or how much is the receipt deadline in the Learning Policy?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "21 days",
+        "evidence": ["cf:page:5085"]
+      }
+    },
+    {
+      "id": "Q-heldout-108",
+      "scenario": "SCN-14",
+      "instance": "SCN-14/hr-1",
+      "text": "What is the receipt deadline under the Benefits Policy?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "30 days",
+        "evidence": ["cf:page:5086"]
+      }
+    },
+    {
+      "id": "Q-heldout-109",
+      "scenario": "SCN-14",
+      "instance": "SCN-14/hr-2",
+      "text": "What is the booking lead time under the Expense Policy?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "10 days",
+        "evidence": ["cf:page:5087"]
+      }
+    },
+    {
+      "id": "Q-heldout-110",
+      "scenario": "SCN-14",
+      "instance": "SCN-14/hr-3",
+      "text": "What is the booking lead time under the Travel Policy?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "14 days",
+        "evidence": ["cf:page:5088"]
+      }
+    },
+    {
+      "id": "Q-heldout-111",
+      "scenario": "SCN-15",
+      "instance": "SCN-15/hr-1",
+      "text": "How long or how much is the booking lead time in the Leave Policy?",
+      "environment": null,
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:5089", "jira:issue:HRX-535"]
+      }
+    },
+    {
+      "id": "Q-heldout-112",
+      "scenario": "SCN-15",
+      "instance": "SCN-15/hr-1",
+      "text": "Was the Leave Policy booking lead time changed to 28 days?",
+      "environment": null,
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:5089", "jira:issue:HRX-535"]
+      }
+    },
+    {
+      "id": "Q-heldout-113",
+      "scenario": "SCN-15",
+      "instance": "SCN-15/hr-2",
+      "text": "How long or how much is the booking lead time in the Remote Work Policy?",
+      "environment": null,
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:5090", "jira:issue:HRX-536"]
+      }
+    },
+    {
+      "id": "Q-heldout-114",
+      "scenario": "SCN-15",
+      "instance": "SCN-15/hr-2",
+      "text": "Was the Remote Work Policy booking lead time changed to 7 days?",
+      "environment": null,
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:5090", "jira:issue:HRX-536"]
+      }
+    },
+    {
+      "id": "Q-heldout-115",
+      "scenario": "SCN-16",
+      "instance": "SCN-16/hr-1",
+      "text": "How long or how much is the booking lead time in the Equipment Policy?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "7 days",
+        "evidence": ["cf:page:5091"]
+      }
+    },
+    {
+      "id": "Q-heldout-116",
+      "scenario": "SCN-16",
+      "instance": "SCN-16/hr-2",
+      "text": "How long or how much is the booking lead time in the Onboarding Process?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "10 days",
+        "evidence": ["cf:page:5092"]
+      }
+    },
+    {
+      "id": "Q-heldout-117",
+      "scenario": "SCN-16",
+      "instance": "SCN-16/hr-3",
+      "text": "How long or how much is the booking lead time in the Relocation Policy?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "14 days",
+        "evidence": ["cf:page:5093"]
+      }
+    },
+    {
+      "id": "Q-heldout-118",
+      "scenario": "SCN-17",
+      "instance": "SCN-17/hr-1",
+      "text": "What is the booking lead time under the Learning Policy?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "21 days",
+        "evidence": ["cf:page:5094"]
+      }
+    },
+    {
+      "id": "Q-heldout-119",
+      "scenario": "SCN-17",
+      "instance": "SCN-17/hr-2",
+      "text": "What is the booking lead time under the Benefits Policy?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "28 days",
+        "evidence": ["cf:page:5095"]
+      }
+    },
+    {
+      "id": "Q-heldout-120",
+      "scenario": "SCN-17",
+      "instance": "SCN-17/hr-3",
+      "text": "What is the carryover limit under the Expense Policy?",
+      "environment": null,
+      "gold": {
+        "status": "ALIGNED",
+        "value": "10 days",
+        "evidence": ["cf:page:5096"]
+      }
+    }
+  ],
+  "drafts": [
+    {
+      "id": "D-heldout-001",
+      "scenario": "SCN-01",
+      "instance": "SCN-01/identity-1",
+      "text": "According to our setup, the Identity Provider login rate limit is 60 requests per minute.",
+      "verdict": "SUPPORTED",
+      "gold": {
+        "status": "ALIGNED",
+        "value": "60 requests per minute",
+        "evidence": ["cf:page:5000"]
+      }
+    },
+    {
+      "id": "D-heldout-002",
+      "scenario": "SCN-01",
+      "instance": "SCN-01/identity-1",
+      "text": "According to our setup, the Identity Provider login rate limit is 300 requests per minute.",
+      "verdict": "CONTRADICTED",
+      "gold": {
+        "status": "ALIGNED",
+        "value": "60 requests per minute",
+        "evidence": ["cf:page:5000"]
+      }
+    },
+    {
+      "id": "D-heldout-003",
+      "scenario": "SCN-02",
+      "instance": "SCN-02/identity-1",
+      "text": "The Passkey Registry login rate limit has already been moved to 300 requests per minute.",
+      "verdict": "OVERSTATED",
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:5006", "jira:issue:IDP-500"]
+      }
+    },
+    {
+      "id": "D-heldout-004",
+      "scenario": "SCN-02",
+      "instance": "SCN-02/identity-1",
+      "text": "According to our setup, the Passkey Registry login rate limit is 120 requests per minute.",
+      "verdict": "SUPPORTED",
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:5006", "jira:issue:IDP-500"]
+      }
+    },
+    {
+      "id": "D-heldout-005",
+      "scenario": "SCN-03",
+      "instance": "SCN-03/identity-1",
+      "text": "The Directory Sync session timeout has already been moved to 30 minutes.",
+      "verdict": "OVERSTATED",
+      "gold": {
+        "status": "DOC_BEHIND",
+        "value": null,
+        "evidence": ["cf:page:5010", "jira:issue:IDP-504"]
+      }
+    },
+    {
+      "id": "D-heldout-006",
+      "scenario": "SCN-06",
+      "instance": "SCN-06/identity-1",
+      "text": "According to our setup, the SAML Bridge token lifetime is 90 minutes.",
+      "verdict": "CONTESTED",
+      "gold": {
+        "status": "CONFLICTED",
+        "value": null,
+        "evidence": ["cf:page:5019", "cf:page:5020"]
+      }
+    },
+    {
+      "id": "D-heldout-007",
+      "scenario": "SCN-11",
+      "instance": "SCN-11/identity-1",
+      "text": "According to our setup, the Device Trust Broker login rate limit is 60 requests per minute.",
+      "verdict": "UNVERIFIABLE",
+      "gold": {
+        "status": "INSUFFICIENT",
+        "value": null,
+        "evidence": []
+      }
+    },
+    {
+      "id": "D-heldout-008",
+      "scenario": "SCN-14",
+      "instance": "SCN-14/identity-1",
+      "text": "The MFA Gateway audit log retention has already been moved to 180 days.",
+      "verdict": "CONTRADICTED",
+      "gold": {
+        "status": "ALIGNED",
+        "value": "90 days",
+        "evidence": ["cf:page:5034"]
+      }
+    },
+    {
+      "id": "D-heldout-009",
+      "scenario": "SCN-16",
+      "instance": "SCN-16/identity-1",
+      "text": "According to our setup, the Session Service directory sync interval is 40 minutes.",
+      "verdict": "CONTRADICTED",
+      "gold": {
+        "status": "ALIGNED",
+        "value": "20 minutes",
+        "evidence": ["cf:page:5040"]
+      }
+    },
+    {
+      "id": "D-heldout-010",
+      "scenario": "SCN-17",
+      "instance": "SCN-17/identity-1",
+      "text": "According to our setup, the SAML Bridge directory sync interval is 20 minutes.",
+      "verdict": "CONTRADICTED",
+      "gold": {
+        "status": "ALIGNED",
+        "value": "10 minutes",
+        "evidence": ["cf:page:5044"]
+      }
+    },
+    {
+      "id": "D-heldout-011",
+      "scenario": "SCN-17",
+      "instance": "SCN-17/identity-1",
+      "text": "According to our setup, the SAML Bridge directory sync interval is 10 minutes.",
+      "verdict": "SUPPORTED",
+      "gold": {
+        "status": "ALIGNED",
+        "value": "10 minutes",
+        "evidence": ["cf:page:5044"]
+      }
+    },
+    {
+      "id": "D-heldout-012",
+      "scenario": "SCN-01",
+      "instance": "SCN-01/identity-2",
+      "text": "According to our setup, the Session Service login rate limit is 120 requests per minute.",
+      "verdict": "SUPPORTED",
+      "gold": {
+        "status": "ALIGNED",
+        "value": "120 requests per minute",
+        "evidence": ["cf:page:5001"]
+      }
+    },
+    {
+      "id": "D-heldout-013",
+      "scenario": "SCN-01",
+      "instance": "SCN-01/identity-2",
+      "text": "According to our setup, the Session Service login rate limit is 600 requests per minute.",
+      "verdict": "CONTRADICTED",
+      "gold": {
+        "status": "ALIGNED",
+        "value": "120 requests per minute",
+        "evidence": ["cf:page:5001"]
+      }
+    },
+    {
+      "id": "D-heldout-014",
+      "scenario": "SCN-02",
+      "instance": "SCN-02/identity-2",
+      "text": "The Identity Provider session timeout has already been moved to 120 minutes.",
+      "verdict": "OVERSTATED",
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:5007", "jira:issue:IDP-501"]
+      }
+    },
+    {
+      "id": "D-heldout-015",
+      "scenario": "SCN-02",
+      "instance": "SCN-02/identity-2",
+      "text": "According to our setup, the Identity Provider session timeout is 60 minutes.",
+      "verdict": "SUPPORTED",
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:5007", "jira:issue:IDP-501"]
+      }
+    },
+    {
+      "id": "D-heldout-016",
+      "scenario": "SCN-03",
+      "instance": "SCN-03/identity-2",
+      "text": "The Token Service session timeout has already been moved to 60 minutes.",
+      "verdict": "OVERSTATED",
+      "gold": {
+        "status": "DOC_BEHIND",
+        "value": null,
+        "evidence": ["cf:page:5011", "jira:issue:IDP-505"]
+      }
+    },
+    {
+      "id": "D-heldout-017",
+      "scenario": "SCN-06",
+      "instance": "SCN-06/identity-2",
+      "text": "According to our setup, the Passkey Registry token lifetime is 5 minutes.",
+      "verdict": "CONTESTED",
+      "gold": {
+        "status": "CONFLICTED",
+        "value": null,
+        "evidence": ["cf:page:5021", "cf:page:5022"]
+      }
+    },
+    {
+      "id": "D-heldout-018",
+      "scenario": "SCN-11",
+      "instance": "SCN-11/identity-2",
+      "text": "According to our setup, the Consent Manager login rate limit is 60 requests per minute.",
+      "verdict": "UNVERIFIABLE",
+      "gold": {
+        "status": "INSUFFICIENT",
+        "value": null,
+        "evidence": []
+      }
+    },
+    {
+      "id": "D-heldout-019",
+      "scenario": "SCN-14",
+      "instance": "SCN-14/identity-2",
+      "text": "The Directory Sync audit log retention has already been moved to 365 days.",
+      "verdict": "CONTRADICTED",
+      "gold": {
+        "status": "ALIGNED",
+        "value": "180 days",
+        "evidence": ["cf:page:5035"]
+      }
+    },
+    {
+      "id": "D-heldout-020",
+      "scenario": "SCN-16",
+      "instance": "SCN-16/identity-2",
+      "text": "According to our setup, the MFA Gateway directory sync interval is 80 minutes.",
+      "verdict": "CONTRADICTED",
+      "gold": {
+        "status": "ALIGNED",
+        "value": "40 minutes",
+        "evidence": ["cf:page:5041"]
+      }
+    },
+    {
+      "id": "D-heldout-021",
+      "scenario": "SCN-17",
+      "instance": "SCN-17/identity-2",
+      "text": "According to our setup, the Passkey Registry directory sync interval is 40 minutes.",
+      "verdict": "CONTRADICTED",
+      "gold": {
+        "status": "ALIGNED",
+        "value": "20 minutes",
+        "evidence": ["cf:page:5045"]
+      }
+    },
+    {
+      "id": "D-heldout-022",
+      "scenario": "SCN-17",
+      "instance": "SCN-17/identity-2",
+      "text": "According to our setup, the Passkey Registry directory sync interval is 20 minutes.",
+      "verdict": "SUPPORTED",
+      "gold": {
+        "status": "ALIGNED",
+        "value": "20 minutes",
+        "evidence": ["cf:page:5045"]
+      }
+    },
+    {
+      "id": "D-heldout-023",
+      "scenario": "SCN-01",
+      "instance": "SCN-01/identity-3",
+      "text": "According to our setup, the MFA Gateway login rate limit is 300 requests per minute.",
+      "verdict": "SUPPORTED",
+      "gold": {
+        "status": "ALIGNED",
+        "value": "300 requests per minute",
+        "evidence": ["cf:page:5002"]
+      }
+    },
+    {
+      "id": "D-heldout-024",
+      "scenario": "SCN-01",
+      "instance": "SCN-01/identity-3",
+      "text": "According to our setup, the MFA Gateway login rate limit is 900 requests per minute.",
+      "verdict": "CONTRADICTED",
+      "gold": {
+        "status": "ALIGNED",
+        "value": "300 requests per minute",
+        "evidence": ["cf:page:5002"]
+      }
+    },
+    {
+      "id": "D-heldout-025",
+      "scenario": "SCN-02",
+      "instance": "SCN-02/identity-3",
+      "text": "The Session Service session timeout has already been moved to 480 minutes.",
+      "verdict": "OVERSTATED",
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:5008", "jira:issue:IDP-502"]
+      }
+    },
+    {
+      "id": "D-heldout-026",
+      "scenario": "SCN-02",
+      "instance": "SCN-02/identity-3",
+      "text": "According to our setup, the Session Service session timeout is 120 minutes.",
+      "verdict": "SUPPORTED",
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:5008", "jira:issue:IDP-502"]
+      }
+    },
+    {
+      "id": "D-heldout-027",
+      "scenario": "SCN-03",
+      "instance": "SCN-03/identity-3",
+      "text": "The SAML Bridge session timeout has already been moved to 120 minutes.",
+      "verdict": "OVERSTATED",
+      "gold": {
+        "status": "DOC_BEHIND",
+        "value": null,
+        "evidence": ["cf:page:5012", "jira:issue:IDP-506"]
+      }
+    },
+    {
+      "id": "D-heldout-028",
+      "scenario": "SCN-06",
+      "instance": "SCN-06/identity-3",
+      "text": "According to our setup, the Identity Provider password rotation period is 60 days.",
+      "verdict": "CONTESTED",
+      "gold": {
+        "status": "CONFLICTED",
+        "value": null,
+        "evidence": ["cf:page:5023", "cf:page:5024"]
+      }
+    },
+    {
+      "id": "D-heldout-029",
+      "scenario": "SCN-11",
+      "instance": "SCN-11/identity-3",
+      "text": "According to our setup, the Federation Proxy session timeout is 15 minutes.",
+      "verdict": "UNVERIFIABLE",
+      "gold": {
+        "status": "INSUFFICIENT",
+        "value": null,
+        "evidence": []
+      }
+    },
+    {
+      "id": "D-heldout-030",
+      "scenario": "SCN-14",
+      "instance": "SCN-14/identity-3",
+      "text": "The Token Service audit log retention has already been moved to 730 days.",
+      "verdict": "CONTRADICTED",
+      "gold": {
+        "status": "ALIGNED",
+        "value": "365 days",
+        "evidence": ["cf:page:5036"]
+      }
+    },
+    {
+      "id": "D-heldout-031",
+      "scenario": "SCN-16",
+      "instance": "SCN-16/identity-3",
+      "text": "According to our setup, the Directory Sync directory sync interval is 120 minutes.",
+      "verdict": "CONTRADICTED",
+      "gold": {
+        "status": "ALIGNED",
+        "value": "80 minutes",
+        "evidence": ["cf:page:5042"]
+      }
+    },
+    {
+      "id": "D-heldout-032",
+      "scenario": "SCN-17",
+      "instance": "SCN-17/identity-3",
+      "text": "According to our setup, the Identity Provider recovery code expiry is 48 hours.",
+      "verdict": "CONTRADICTED",
+      "gold": {
+        "status": "ALIGNED",
+        "value": "24 hours",
+        "evidence": ["cf:page:5046"]
+      }
+    },
+    {
+      "id": "D-heldout-033",
+      "scenario": "SCN-17",
+      "instance": "SCN-17/identity-3",
+      "text": "According to our setup, the Identity Provider recovery code expiry is 24 hours.",
+      "verdict": "SUPPORTED",
+      "gold": {
+        "status": "ALIGNED",
+        "value": "24 hours",
+        "evidence": ["cf:page:5046"]
+      }
+    },
+    {
+      "id": "D-heldout-034",
+      "scenario": "SCN-01",
+      "instance": "SCN-01/identity-4",
+      "text": "According to our setup, the Directory Sync login rate limit is 600 requests per minute.",
+      "verdict": "SUPPORTED",
+      "gold": {
+        "status": "ALIGNED",
+        "value": "600 requests per minute",
+        "evidence": ["cf:page:5003"]
+      }
+    },
+    {
+      "id": "D-heldout-035",
+      "scenario": "SCN-01",
+      "instance": "SCN-01/identity-4",
+      "text": "According to our setup, the Directory Sync login rate limit is 60 requests per minute.",
+      "verdict": "CONTRADICTED",
+      "gold": {
+        "status": "ALIGNED",
+        "value": "600 requests per minute",
+        "evidence": ["cf:page:5003"]
+      }
+    },
+    {
+      "id": "D-heldout-036",
+      "scenario": "SCN-02",
+      "instance": "SCN-02/identity-4",
+      "text": "The MFA Gateway session timeout has already been moved to 15 minutes.",
+      "verdict": "OVERSTATED",
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:5009", "jira:issue:IDP-503"]
+      }
+    },
+    {
+      "id": "D-heldout-037",
+      "scenario": "SCN-02",
+      "instance": "SCN-02/identity-4",
+      "text": "According to our setup, the MFA Gateway session timeout is 480 minutes.",
+      "verdict": "SUPPORTED",
+      "gold": {
+        "status": "CHANGE_IN_PROGRESS",
+        "value": null,
+        "evidence": ["cf:page:5009", "jira:issue:IDP-503"]
+      }
+    },
+    {
+      "id": "D-heldout-038",
+      "scenario": "SCN-03",
+      "instance": "SCN-03/identity-4",
+      "text": "The Passkey Registry session timeout has already been moved to 480 minutes.",
+      "verdict": "OVERSTATED",
+      "gold": {
+        "status": "DOC_BEHIND",
+        "value": null,
+        "evidence": ["cf:page:5013", "jira:issue:IDP-507"]
+      }
+    },
+    {
+      "id": "D-heldout-039",
+      "scenario": "SCN-06",
+      "instance": "SCN-06/identity-4",
+      "text": "According to our setup, the Session Service password rotation period is 90 days.",
+      "verdict": "CONTESTED",
+      "gold": {
+        "status": "CONFLICTED",
+        "value": null,
+        "evidence": ["cf:page:5025", "cf:page:5026"]
+      }
+    },
+    {
+      "id": "D-heldout-040",
+      "scenario": "SCN-11",
+      "instance": "SCN-11/identity-4",
+      "text": "According to our setup, the Credential Vault token lifetime is 5 minutes.",
+      "verdict": "UNVERIFIABLE",
+      "gold": {
+        "status": "INSUFFICIENT",
+        "value": null,
+        "evidence": []
+      }
+    }
+  ]
+}

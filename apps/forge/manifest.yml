@@ -141,6 +141,35 @@ modules:
         function: uiResolver
       title: Verity
       route: verity
+  confluence:contentBylineItem:
+    - key: verity-byline
+      resource: verity-byline
+      render: native
+      resolver:
+        function: uiResolver
+      title: Verity
+      description: Evidence status of the facts on this page
+  confluence:pageBanner:
+    - key: verity-banner
+      resource: verity-banner
+      render: native
+      resolver:
+        function: uiResolver
+  confluence:globalSettings:
+    - key: verity-settings
+      resource: verity-settings
+      render: native
+      resolver:
+        function: uiResolver
+      title: Verity
+  jira:issuePanel:
+    - key: verity-issue-panel
+      resource: verity-issue
+      render: native
+      resolver:
+        function: uiResolver
+      title: Knowledge impact
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
   function:
     - key: uiResolver
       handler: index.uiHandler
@@ -168,6 +197,14 @@ modules:
 resources:
   - key: verity-ui
     path: src/frontend/index.jsx
+  - key: verity-byline
+    path: src/frontend/byline.jsx
+  - key: verity-banner
+    path: src/frontend/banner.jsx
+  - key: verity-settings
+    path: src/frontend/settings.jsx
+  - key: verity-issue
+    path: src/frontend/issue.jsx
 permissions:
   scopes:
     - read:page:confluence

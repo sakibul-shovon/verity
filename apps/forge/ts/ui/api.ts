@@ -1,0 +1,477 @@
+import type { Assessment, Evidence, Level, Status } from '@verity/core';
+import type { GatewayDeps } from '../gateway/service.js';
+import { Access, assessSubject, impact } from '../gateway/service.js';
+import {
+  canAttest,
+  createAttestation,
+  revokeAttestation,
+  type AttestResult,
+} from '../gateway/authz.js';
+import { Denied, type Principal } from '../gateway/principal.js';
+import type { GatewayStore } from '../gateway/store.js';
+import { llmOff, type Settings, type SettingsStore } from '../settings.js';
+import type { UiStore } from './store.js';
+
+/**
+ * UI use cases (PLAN §16). Every function takes the principal from the invocation context and runs
+ * the same authorize-before-context steps as the gateway: sources the user cannot read contribute
+ * nothing, not even a count. Writes (attest, dismiss, settings) are authorized here, on the server.
+ */
+
+export interface UiDeps {
+  gw: GatewayDeps;
+  ui: UiStore;
+  settings: SettingsStore;
+}
+
+const LEVELS: readonly Level[] = [
+  'documented',
+  'proposed',
+  'intended',
+  'release_recorded',
+  'deployment_recorded',
+  'attested',
+];
+
+const ATTENTION: readonly Status[] = ['DOC_BEHIND', 'CONFLICTED'];
+
+/** A GatewayDeps whose evidence excludes what this principal (or everyone) dismissed. */
+export function withDismissals(deps: UiDeps, accountId: string): GatewayDeps {
+  const base: GatewayStore = deps.gw.store;
+  const store: GatewayStore = Object.assign(Object.create(base) as GatewayStore, {
+    loadEvidence: async (key: string) => {
+      const hidden = await deps.ui.dismissedEvidence(key, accountId);
+      return (await base.loadEvidence(key)).filter((l) => !hidden.has(l.evidence.id));
+    },
+  });
+  return { ...deps.gw, store };
+}
+
+const need = (p: Principal | null): Principal => {
+  if (p === null) throw new Denied('no_principal');
+  return p;
+};
+
+export type ReadMode = 'normal' | 'read_only_budget' | 'read_only_llm_off';
+
+async function readMode(deps: UiDeps): Promise<ReadMode> {
+  const s = await deps.settings.load();
+  if (llmOff(s)) return 'read_only_llm_off';
+  return (await deps.ui.budget()).paused ? 'read_only_budget' : 'normal';
+}
+
+export interface ClaimItem {
+  subject: string;
+  status: Status;
+  headline: string | null;
+  reason: string;
+  stale: boolean;
+}
+
+export type PageClaims =
+  | { state: 'no_permission' | 'not_tracked' | 'indexing' | 'empty' }
+  | { state: 'ok'; items: ClaimItem[]; stale: boolean; mode: ReadMode };
+
+const itemOf = (subject: string, a: Assessment, stale: boolean): ClaimItem => ({
+  subject,
+  status: a.status,
+  headline: a.headline.value ? a.headline.value.display : null,
+  reason: a.headline.text || a.reasonCode,
+  stale,
+});
+
+/** Byline panel and banner: the claims documented on one page, assessed for this user. */
+export async function pageClaims(
+  deps: UiDeps,
+  principal: Principal | null,
+  ref: string,
+): Promise<PageClaims> {
+  const p = need(principal);
+  const access = new Access(deps.gw.visibility);
+  await access.ensure([ref]);
+  if (!access.can(ref)) return { state: 'no_permission' };
+  const info = await deps.ui.sourceInfo(ref);
+  if (info === null || info.status === 'deleted') return { state: 'not_tracked' };
+  if (info.indexedVersion === null) return { state: 'indexing' };
+  const gw = withDismissals(deps, p.accountId);
+  const keys = await gw.store.subjectsOfSource(ref);
+  const items: ClaimItem[] = [];
+  for (const k of keys) {
+    const a = await assessSubject(gw, access, k, 'any');
+    if (a)
+      items.push(
+        itemOf(
+          k,
+          a.assessment,
+          a.evidence.some((e) => e.stale),
+        ),
+      );
+  }
+  if (items.length === 0) return { state: 'empty' };
+  const order: Status[] = [
+    'CONFLICTED',
+    'UNRESOLVED_SCOPE',
+    'DOC_BEHIND',
+    'CHANGE_IN_PROGRESS',
+    'INSUFFICIENT',
+    'ALIGNED',
+  ];
+  items.sort((x, y) => order.indexOf(x.status) - order.indexOf(y.status));
+  return {
+    state: 'ok',
+    items,
+    stale: info.liveVersion !== null && info.liveVersion !== info.indexedVersion,
+    mode: await readMode(deps),
+  };
+}
+
+export type Banner = { show: false } | { show: true; count: number };
+
+/** Page banner: only DOC_BEHIND or CONFLICTED statements. */
+export async function pageBanner(
+  deps: UiDeps,
+  principal: Principal | null,
+  ref: string,
+): Promise<Banner> {
+  const r = await pageClaims(deps, principal, ref);
+  if (r.state !== 'ok') return { show: false };
+  const n = r.items.filter((i) => ATTENTION.includes(i.status)).length;
+  return n > 0 ? { show: true, count: n } : { show: false };
+}
+
+export interface InspectRow {
+  id: string;
+  kind: string;
+  value: string | null;
+  source: { title: string; url: string };
+  quote: string;
+  time: string | null;
+  stale: boolean;
+  scope: string;
+  applicable: boolean;
+}
+
+export type Inspection =
+  | { state: 'not_found' }
+  | {
+      state: 'ok';
+      subject: string;
+      status: Status;
+      rule: string;
+      reason: string;
+      headline: { value: string; assurance: Level | null } | null;
+      scope: string;
+      levels: { level: Level; rows: InspectRow[] }[];
+      runtime: 'not_observed';
+      notEstablished: string[];
+      assumptions: string[];
+      missing: { level: string; description: string; link?: string }[];
+      viewer: { canAttest: boolean; basis: string | null };
+    };
+
+const QUOTE_MAX = 300;
+
+const scopeText = (e: Evidence): string =>
+  e.scope.kind === 'env'
+    ? `${e.scope.env ?? ''} (${e.scope.origin})`
+    : e.scope.kind === 'global'
+      ? 'global'
+      : 'not stated';
+
+/** The Claim Inspector: one row group per lifecycle level, then missing evidence. */
+export async function inspect(
+  deps: UiDeps,
+  principal: Principal | null,
+  subjectKey: string,
+): Promise<Inspection> {
+  const p = need(principal);
+  const gw = withDismissals(deps, p.accountId);
+  const a = await assessSubject(gw, new Access(deps.gw.visibility), subjectKey, 'any');
+  if (a === null) return { state: 'not_found' }; // identical for "unknown" and "not visible to you"
+  const [entityId = '', attributeId = ''] = subjectKey.split('|');
+  const decision = await canAttest(gw, p, { entityId, attributeId });
+  const as = a.assessment;
+  return {
+    state: 'ok',
+    subject: subjectKey,
+    status: as.status,
+    rule: as.ruleId,
+    reason: as.headline.text || as.reasonCode,
+    headline: as.headline.value
+      ? { value: as.headline.value.display, assurance: as.headline.assurance }
+      : null,
+    scope:
+      a.requestedScope === 'any'
+        ? 'any environment'
+        : `${a.requestedScope.env ?? ''} (${a.requestedScope.origin})`,
+    levels: LEVELS.map((level) => ({
+      level,
+      rows: as.state.levels[level].map((x): InspectRow => ({
+        id: x.evidence.id,
+        kind: x.evidence.kind,
+        value: x.value?.display ?? null,
+        source: { title: x.evidence.source.title, url: x.evidence.source.url },
+        quote:
+          x.evidence.quote.length > QUOTE_MAX
+            ? `${x.evidence.quote.slice(0, QUOTE_MAX)}...`
+            : x.evidence.quote,
+        time: x.evidence.effectiveTime,
+        stale: x.evidence.stale,
+        scope: scopeText(x.evidence),
+        applicable: x.applicability === 'applicable',
+      })),
+    })),
+    runtime: 'not_observed',
+    notEstablished: as.notEstablished,
+    assumptions: as.assumptions,
+    missing: as.missing.map((m) => ({
+      level: m.level,
+      description: m.description,
+      ...(m.link ? { link: m.link } : {}),
+    })),
+    viewer: { canAttest: decision.ok, basis: decision.ok ? decision.basis : null },
+  };
+}
+
+export async function attest(
+  deps: UiDeps,
+  principal: Principal | null,
+  input: { subject: string; value: string; environment?: string; note?: string },
+): Promise<AttestResult> {
+  const p = need(principal);
+  const [entityId = '', attributeId = ''] = input.subject.split('|');
+  return createAttestation(withDismissals(deps, p.accountId), p, {
+    subject: { entityId, attributeId },
+    value: input.value.slice(0, 100),
+    ...(input.environment ? { environment: input.environment.slice(0, 40) } : {}),
+    ...(input.note ? { note: input.note } : {}),
+  });
+}
+
+export const DISMISS_REASONS = ['incorrect', 'outdated', 'not_relevant', 'other'] as const;
+export type DismissReason = (typeof DISMISS_REASONS)[number];
+
+export type DismissResult =
+  | { ok: true; mode: 'personal' | 'global' }
+  | { ok: false; reason: 'not_found' | 'not_authorized' | 'reason_required' };
+
+/**
+ * "Hide for me" is open to anyone who can see the evidence. "Suppress for everyone" needs the same
+ * authority as an attestation (page owner, entity owner, admin) and a reason (INV-10). Attested
+ * evidence is revoked, not dismissed.
+ */
+export async function dismiss(
+  deps: UiDeps,
+  principal: Principal | null,
+  input: { subject: string; evidenceId: string; mode: 'personal' | 'global'; reason?: string },
+): Promise<DismissResult> {
+  const p = need(principal);
+  const gw = withDismissals(deps, p.accountId);
+  const a = await assessSubject(gw, new Access(deps.gw.visibility), input.subject, 'any');
+  const target = a?.evidence.find((e) => e.id === input.evidenceId);
+  if (target === undefined) return { ok: false, reason: 'not_found' };
+
+  if (target.kind === 'ATTESTED') {
+    const r = await revokeAttestation(deps.gw.store, deps.gw.env, p, target.id);
+    return r.ok ? { ok: true, mode: input.mode } : { ok: false, reason: 'not_authorized' };
+  }
+
+  let basis: string | null = null;
+  let reason: DismissReason | null = null;
+  if (input.mode === 'global') {
+    reason = (DISMISS_REASONS as readonly string[]).includes(input.reason ?? '')
+      ? (input.reason as DismissReason)
+      : null;
+    if (reason === null) return { ok: false, reason: 'reason_required' };
+    const [entityId = '', attributeId = ''] = input.subject.split('|');
+    const decision = await canAttest(gw, p, { entityId, attributeId });
+    if (!decision.ok) return { ok: false, reason: 'not_authorized' };
+    basis = decision.basis;
+  }
+  await deps.ui.addDismissal({
+    dismissalId: `dm_${deps.gw.env.uuid()}`,
+    evidenceId: target.id,
+    subjectKey: input.subject,
+    mode: input.mode,
+    accountId: p.accountId,
+    reason,
+    authzBasis: basis,
+  });
+  return { ok: true, mode: input.mode };
+}
+
+export interface ImpactPanel {
+  found: boolean;
+  issueKey: string;
+  items: {
+    subject: string;
+    current: Status;
+    afterRelease: Status | null;
+    completed: boolean;
+    released: boolean;
+    docs: { title: string; url: string }[];
+  }[];
+}
+
+/** Jira panel: what this issue changes, and what releasing it would do to each statement. */
+export async function issuePanel(
+  deps: UiDeps,
+  principal: Principal | null,
+  issueKey: string,
+): Promise<ImpactPanel> {
+  const p = need(principal);
+  const gw = withDismissals(deps, p.accountId);
+  const r = await impact(gw, p, { issueKey, simulateRelease: true });
+  if (!r.found) return { found: false, issueKey, items: [] };
+  const ref = `jira:issue:${issueKey}`;
+  const access = new Access(deps.gw.visibility);
+  const items: ImpactPanel['items'] = [];
+  for (const s of r.subjects) {
+    const a = await assessSubject(gw, access, s.subject, 'any');
+    const own = a?.evidence.filter((e) => e.source.ref === ref) ?? [];
+    items.push({
+      subject: s.subject,
+      current: s.current,
+      afterRelease: s.afterRelease ?? null,
+      completed: own.some((e) => e.kind === 'WORK_COMPLETED'),
+      released: own.some((e) => e.kind === 'RELEASE_RECORDED'),
+      docs: s.affectedDocs,
+    });
+  }
+  return { found: true, issueKey, items };
+}
+
+export interface SetupView {
+  state: 'ok';
+  firstAdmin: boolean;
+  admins: string[];
+  settings: {
+    spaces: string[];
+    projects: string[];
+    defaultEnvironment: string;
+    llmDisabled: boolean;
+  };
+  backfill: { total: number; indexed: number; pending: number; failed: number };
+  budget: { paused: boolean; usedPercent: number };
+  needsReview: {
+    claimId: string;
+    quote: string;
+    reason: string;
+    source: { title: string; url: string };
+  }[];
+}
+
+export type SetupResult = SetupView | { state: 'not_admin' };
+
+const REVIEW_MAX = 50;
+const SOURCES_MAX = 500;
+
+/**
+ * Setup is for Verity admins only. Until G0-17 settles a platform admin check, the first user to open
+ * it becomes admin (trust on first use, PLAN §12.11); the page says so. Counts and the review list
+ * include only sources this admin can read.
+ */
+export async function loadSetup(deps: UiDeps, principal: Principal | null): Promise<SetupResult> {
+  const p = need(principal);
+  let admins = await deps.gw.store.admins();
+  let firstAdmin = false;
+  if (admins.length === 0) {
+    admins = [p.accountId];
+    await deps.ui.setAdmins(admins);
+    firstAdmin = true;
+  }
+  if (!admins.includes(p.accountId)) return { state: 'not_admin' };
+
+  const s = await deps.settings.load();
+  const sources = await deps.ui.listSources(SOURCES_MAX);
+  const quarantined = await deps.ui.quarantined(REVIEW_MAX * 4);
+  const access = new Access(deps.gw.visibility);
+  await access.ensure([...sources.map((x) => x.ref), ...quarantined.map((q) => q.sourceRef)]);
+  const mine = sources.filter((x) => access.can(x.ref));
+  const indexed = mine.filter(
+    (x) => x.indexedVersion !== null && x.liveVersion === x.indexedVersion,
+  ).length;
+  const failed = mine.filter((x) => x.status !== 'ok' && x.status !== 'deleted').length;
+  const byRef = new Map(mine.map((x) => [x.ref, x]));
+  const defaultEnvironment = Object.values(s.defaultScopes)[0] ?? '';
+  return {
+    state: 'ok',
+    firstAdmin,
+    admins,
+    settings: {
+      spaces: s.enabledSpaces,
+      projects: s.enabledProjects,
+      defaultEnvironment,
+      llmDisabled: s.llmDisabled,
+    },
+    backfill: { total: mine.length, indexed, pending: mine.length - indexed - failed, failed },
+    budget: await deps.ui.budget(),
+    needsReview: quarantined
+      .filter((q) => byRef.has(q.sourceRef))
+      .slice(0, REVIEW_MAX)
+      .map((q) => ({
+        claimId: q.claimId,
+        quote: q.quote.length > QUOTE_MAX ? `${q.quote.slice(0, QUOTE_MAX)}...` : q.quote,
+        reason: q.reason,
+        source: {
+          title: byRef.get(q.sourceRef)?.title ?? '',
+          url: byRef.get(q.sourceRef)?.url ?? '',
+        },
+      })),
+  };
+}
+
+const KEY = /^[A-Za-z0-9_~-]{1,64}$/;
+const ENV = /^[a-z0-9_-]{1,40}$/;
+const ACCOUNT = /^[A-Za-z0-9:_-]{3,128}$/;
+const MAX_LIST = 20;
+
+export interface SetupInput {
+  spaces: string[];
+  projects: string[];
+  defaultEnvironment: string;
+  llmDisabled: boolean;
+  admins?: string[];
+}
+
+export type SaveResult = { ok: true } | { ok: false; reason: 'not_admin' | 'invalid_input' };
+
+const cleanList = (xs: unknown): string[] | null => {
+  if (!Array.isArray(xs) || xs.length > MAX_LIST) return null;
+  const out = xs.map((x) => (typeof x === 'string' ? x.trim() : ''));
+  return out.every((x) => KEY.test(x)) ? [...new Set(out)] : null;
+};
+
+export async function saveSetup(
+  deps: UiDeps,
+  principal: Principal | null,
+  input: SetupInput,
+): Promise<SaveResult> {
+  const p = need(principal);
+  const admins = await deps.gw.store.admins();
+  if (!admins.includes(p.accountId)) return { ok: false, reason: 'not_admin' };
+  const spaces = cleanList(input.spaces);
+  const projects = cleanList(input.projects);
+  const env = input.defaultEnvironment.trim().toLowerCase();
+  if (spaces === null || projects === null || (env !== '' && !ENV.test(env))) {
+    return { ok: false, reason: 'invalid_input' };
+  }
+  let nextAdmins: string[] | null = null;
+  if (input.admins !== undefined) {
+    const list = input.admins.map((a) => a.trim());
+    if (list.length === 0 || list.length > MAX_LIST || !list.every((a) => ACCOUNT.test(a))) {
+      return { ok: false, reason: 'invalid_input' };
+    }
+    nextAdmins = [...new Set(list)];
+  }
+  const settings: Settings = {
+    enabledSpaces: spaces,
+    enabledProjects: projects,
+    defaultScopes:
+      env === '' ? {} : Object.fromEntries([...spaces, ...projects].map((c) => [c, env])),
+    llmDisabled: input.llmDisabled,
+  };
+  await deps.settings.save(settings);
+  if (nextAdmins !== null) await deps.ui.setAdmins(nextAdmins);
+  return { ok: true };
+}

@@ -171,13 +171,13 @@ Target dates (Bangladesh time):
 ---
 
 ## Phase 07 — User interface (UI Kit)
-**Status:** TODO · **Plan refs:** §16 · **Parallel with:** 06 · **Checkpoint:** C2 (with 06)
-- [ ] Byline panel (claims by status) + attest/dismiss with server-side authz
-- [ ] Setup page (globalSettings): containers, default scopes, entity owners, caps, kill switch, backfill, needs-review
-- [ ] Claim Inspector modal (evidence timeline, missing evidence) [P1]
-- [ ] Page banner [P1]
-- [ ] Jira "Knowledge impact" panel + Simulate release [P1, Plan A]
-- [ ] All states: loading, empty, indexing, budget paused, LLM unavailable, no permission
+**Status:** IN PROGRESS · code deployed to dev (verity-main 3.9.0, merged to main); on-screen check by a human pending · **Plan refs:** §16 · **Parallel with:** 06 · **Checkpoint:** C2 (with 06)
+- [~] Byline panel (claims by status) + attest/dismiss with server-side authz: logic verified live over real SQL (harness); on-screen render UNVERIFIED
+- [~] Setup page (globalSettings): logic offline-tested (UI-16..18); on-screen UNVERIFIED. Setup page (globalSettings): containers, default scopes, entity owners, caps, kill switch, backfill, needs-review
+- [~] Claim Inspector modal (evidence timeline, missing evidence) [P1]: data verified live; modal render UNVERIFIED
+- [~] Page banner [P1]: logic verified live; render UNVERIFIED
+- [~] Jira "Knowledge impact" panel + Simulate release [P1, Plan A]
+- [~] All states: loading, empty, indexing, budget paused, LLM unavailable, no permission
 - [ ] **C2:** journey J1 end-to-end on the dev site, including Claude via MCP
 
 **Exit criteria:** C2 verified; screenshots saved to `docs/screenshots/`.
@@ -185,13 +185,13 @@ Target dates (Bangladesh time):
 ---
 
 ## Phase 08 — Evaluation & seed data
-**Status:** TODO · **Plan refs:** §19.2 · **Parallel with:** 03, 04, 05
-- [ ] Scenario DSL (YAML) + generator → content plan
-- [ ] Dev dataset (Payments, 80 Q) with human gold labels
-- [ ] **Held-out** dataset (Identity/SSO + HR policy, 120 Q + 40 drafts) frozen; hash committed in `docs/EVAL.md` **before** tuning
-- [ ] Adversarial (12), permission (12), realistic (15) sets
-- [ ] Baselines B0, B1, B2 (strong; never weakened); ablations
-- [ ] Runner, metrics (WCA, coverage, selective acc., macro-F1, URR, strict attribution, P/R, cost, latency), bootstrap CIs, report
+**Status:** IN PROGRESS · generator, datasets, grading, metrics and baselines done; no model run yet (needs ANTHROPIC_API_KEY); gold awaits human review · **Plan refs:** §19.2 · **Parallel with:** 03, 04, 05
+- [x] Scenario DSL (YAML) + generator → content plan (15 of 20 families; omissions listed in docs/EVAL.md)
+- [~] Dev dataset (Payments, 80 Q, 20 drafts) generated; gold drafted by the agent, **human review pending**
+- [~] **Held-out** dataset (Identity/SSO + HR policy, 120 Q + 40 drafts) generated; hash committed in `docs/EVAL.md`; stays unfrozen until the human reviews the gold
+- [x] Adversarial (12: ADV-01..12, offline, worst-case model), permission (12: PERM-01..12, offline), realistic (16 pages, hand-written; unreviewed gold). Real-model replay of ADV/PERM: UNVERIFIED
+- [~] Baselines B0, B1, B2 implemented (strong B2; never weaken); ablations NOT implemented
+- [x] Runner, metrics (WCA, coverage, selective acc., macro-F1, URR, strict attribution, P/R, cost, latency), bootstrap CIs, report
 - [ ] Blind second-labeler subset (30%) + Cohen's κ
 - [ ] Dev run; then held-out run; results committed with raw outputs
 
@@ -200,10 +200,10 @@ Target dates (Bangladesh time):
 ---
 
 ## Phase 09 — Hardening, demo loader & release
-**Status:** TODO · **Plan refs:** §17, §25, §27 · **Checkpoint:** C3
+**Status:** IN PROGRESS (docs drafted; Demo Loader, production deploy, fresh-site install and the two-real-user permission run not done) · **Plan refs:** §17, §25, §27 · **Checkpoint:** C3
 - [ ] Full adversarial / permission / authz / reliability / cost suites green
 - [ ] Demo Loader app (separate, write scopes) [P1] or pre-seeded demo site
-- [ ] README, `docs/JUDGES.md`, `docs/THREAT_MODEL.md`, `docs/agent-integration.md`
+- [x] README, `docs/JUDGES.md`, `docs/THREAT_MODEL.md`, `docs/agent-integration.md`, `docs/demo-script.md`, `docs/devpost.md` drafted (unverified items are labelled; placeholders for links and results)
 - [ ] `forge lint` clean; `forge eligibility` recorded; lint-manifest green
 - [ ] Production deploy; Distribution → Sharing; install on fresh site #1 → all §27 criteria for the chosen Gate 0 path
 - [ ] Feature freeze

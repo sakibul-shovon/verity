@@ -167,3 +167,52 @@ Phase 02 can start in parallel in a separate worktree.
 **Lesson:** diagnostics that log only key names and error types (never values) found all three blockers in minutes. Keep them.
 
 **Next:** Phase 07 (UI): Setup page with settings and backfill status, byline panel, Claim Inspector, page banner, Jira impact panel. `apps/forge/src/frontend/index.jsx` and `ts/ui/resolver.ts` are the starting point.
+
+## 2026-12-19 — Phase 08 Evaluation: harness built, no model run yet
+**Done (branch `phase/08-eval`)**
+- `packages/seed`: scenario DSL (`scenarios/families.yaml`, `scenarios/domains/{payments,identity,hr}.yaml`), deterministic generator, `npm run seed`. Dev 80 Q + 20 drafts; held-out 120 Q + 40 drafts. Hashes in `docs/EVAL.md` (a test fails if they go stale).
+- `packages/eval`: grader (typed-value normalizer), metrics with bootstrap CIs, risk-coverage, draft P/R, baselines B0/B1/B2, system V (real pipeline over in-memory stores via `src/verity.ts`), runner, report, `npm run eval -- --split dev|heldout`.
+- Tests: 12 in eval, 11 in seed. The runner tests use a client that finds nothing: they check plumbing, not quality.
+**Decisions**
+- 15 of 20 families are generated; SCN-07, 09, 10, 13, 19 are excluded with reasons in `docs/EVAL.md`.
+- Policy-like domain (HR): gold maps a released Jira ticket to CHANGE_IN_PROGRESS (PLAN §12.6). All systems are told this in the shared status definitions.
+- `eval` tsconfig references `apps/forge/tsconfig.build.json` so `verity.ts` can import the pipeline. `lint-manifest` only forbids the reverse direction.
+- New dependency: `yaml@2.9.1` (already installed transitively via @forge/manifest) in `packages/seed`, for the YAML DSL.
+**Needs a human**
+1. Put `ANTHROPIC_API_KEY` in `.env` (gitignored). Optional `EVAL_MODEL_FAST` / `EVAL_MODEL_STRONG` if the API model ids differ from `claude-haiku-5-5` / `claude-sonnet-5-5`. UNVERIFIED which ids the API accepts.
+2. Review the gold in `packages/seed/scenarios/families.yaml` (154 lines). I drafted it; the plan requires the human author. Then a second person labels 30% blind for Cohen's kappa. Any gold change changes the hash: update `docs/EVAL.md` in the same commit.
+**Findings to act on later**
+- The ingestion pipeline stores no page edit time, so SCN-20 cannot work for V. Expect a reported miss unless the lead adds a page timestamp to `FetchedPage`.
+- Ablations V-admission / V-scope / V-levels need engine variants (protected files): not done.
+- Adversarial, permission and realistic sets are not built.
+**Next:** with the key, run `npm run eval -- --split dev --limit 5` (smoke), then the full dev run, tune on dev only, then freeze and run held-out once.
+
+## 2026-12-19 (late) — Phase 08: adversarial and realistic sets
+- `apps/forge/test/adversarial.test.ts`: ADV-01..12 against the real pipeline and gateway with a worst-case (obedient) scripted model. Negative control: disabling the injection heuristic in `core/admission.ts` makes ADV-01, 02, 04, 05, 06 fail; the file was restored. ADV-03, 07, 08 hold through other layers (value grounding, delimiter escaping, decision table), so they pass without the heuristic: that is defence in depth, not a gap.
+- Finding: for Jira issues the pipeline checks injection phrases only in the change quote and subject, not in the whole description (pages check the whole block). Lifecycle comes from fields, so no status escalation is possible (ADV-04), but consider a block-level check for issues too (not changed: ingestion owner).
+- `packages/seed/scenarios/realistic.yaml` + loader: 16 hand-written pages, 16 questions, 3 issues; `npm run eval -- --split realistic`. Hash in `docs/EVAL.md`. Gold unreviewed.
+- Permission set = PERM-01..12 in `apps/forge/test/gateway.test.ts` (already existed).
+- Free LLM limits block real eval runs: Groq (100 requests/day/model) cannot carry it. Options in the Phase 08 report to the user: Anthropic key, Forge LLM harness (billed to the developer), or a free Gemini key (non-Claude, must be labelled).
+
+## 2026-12-19 (night) — ingestion: page time and whole-description injection check
+- Documented evidence is now dated with the page version time (`version.createdAt`; the field was confirmed on the real API for page 360618). The decision table's R6 (page newer than the release and different) can now fire; before, every page was treated as older than every release. Offline tests: `apps/forge/test/docTime.test.ts`; negative control: forcing the time back to null fails the R6 test.
+- Jira issues: a poisoned description now quarantines all its changes (`injection_in_block`), like pages. ADV-04 was rewritten accordingly.
+- `docs/EVAL.md` has a dated amendment (no model run has happened; dataset hashes unchanged).
+- **Not deployed:** this branch does not contain the Phase 07 UI, and deploying it to `verity-main` would remove the UI modules from the dev environment. Deploy after merging `phase/07-ui`. Live behaviour of the page time is therefore UNVERIFIED until then.
+- Merge order proposal: `phase/07-ui` -> `phase/08-eval` -> `phase/09-release`, resolving PROGRESS.md and HANDOFF.md by keeping both sides.
+
+## 2026-12-19 — Phase 07 UI: code complete and deployed, on-screen verification pending (human)
+**Done (commit 0628990 and the one after it)**
+- `ts/ui/api.ts` (use cases), `ts/ui/store.ts` (SQL and memory stores), `ts/ui/resolver.ts` (wiring). Page and issue identity come from the invocation context, never from the payload. All use the gateway's `Access` + `assessSubject`, so unreadable sources contribute nothing.
+- Modules in `manifest.yml`: `confluence:contentBylineItem`, `confluence:pageBanner`, `confluence:globalSettings`, `jira:issuePanel` (+ the existing `globalPage` consent page). UI Kit, one resource per module in `src/frontend/`.
+- Dismissals: personal (anyone who can see the evidence) and global (needs the attest authority plus a reason; the basis is stored, migration v013). Global dismissals also apply in `sqlGatewayStore.loadEvidence`, so Rovo/MCP answers honor them. Attested evidence is revoked, not dismissed.
+- Tests: `apps/forge/test/ui.test.ts` (UI-01..18). Negative control: removing the authority check in `dismiss` makes UI-12 fail.
+- Live (dev harness, real SQL): page claims, inspector (all levels, runtime "not_observed"), banner, Jira panel, and a hidden-source persona gets ALIGNED 100 with no trace of PAY-1; unauthorized global dismissal refused; missing principal denied.
+**Decisions (one line each)**
+- Admin for Setup: trust on first use (G0-17 still open). The page says so; admins can be changed on the Setup page.
+- UI resolvers run `runMigrations()` once per cold start (idempotent), because upgrade triggers do not reliably run new migrations.
+- Jira panel icon is the documented Atlassian sample URL (manifest requires an icon; this is not runtime egress).
+- `build-forge.mjs dev` now copies `src/frontend` so the generated dev manifest lints.
+**Not verified (needs a signed-in human):** the actual rendering of the byline, modal, banner, Setup and Jira panel; `context.extension.content.id` / `issue.key` shapes in a real invocation. The automated browser hit a bot check on the site.
+**Dev data note:** an old test attestation (100 rpm) makes `rate_limit.rpm` CONFLICTED. Revoke it before recording J1. A fake personal dismissal exists for persona `acct-B` (harmless).
+**Next:** human check (see report), then J1 end to end and screenshots; Phase 08 can start in parallel.

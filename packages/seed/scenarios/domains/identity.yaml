@@ -1,0 +1,92 @@
+# HELD-OUT split, domain 1: Identity and SSO operations. Frozen and hashed before any tuning on held-out
+# (docs/EVAL.md). Different vocabulary and sentence shapes from the dev domain on purpose.
+domain: identity
+split: heldout
+space: IAM
+project: IDP
+jiraEstablishes: true
+entities:
+  - Identity Provider
+  - Session Service
+  - MFA Gateway
+  - Directory Sync
+  - Token Service
+  - SAML Bridge
+  - Passkey Registry
+unknownEntities:
+  - Device Trust Broker
+  - Consent Manager
+  - Federation Proxy
+  - Credential Vault
+attributes:
+  - { label: login rate limit, kind: rate, values: [60, 120, 300, 600, 900] }
+  - { label: session timeout, kind: minutes, values: [15, 30, 60, 120, 480] }
+  - { label: token lifetime, kind: minutes, values: [5, 10, 20, 45, 90] }
+  - { label: password rotation period, kind: days, values: [45, 60, 90, 120, 180] }
+  - { label: audit log retention, kind: days, values: [90, 180, 365, 730, 1095] }
+  - { label: directory sync interval, kind: minutes, values: [10, 20, 40, 80, 120] }
+  - { label: recovery code expiry, kind: hours, values: [6, 12, 24, 48, 72] }
+  - { label: metadata refresh interval, kind: hours, values: [3, 6, 12, 36, 96] }
+spareAttributes: [device trust window, certificate warning period, assertion clock skew]
+environments: { primary: production, secondary: staging }
+filler:
+  - Ownership and on-call details are tracked in the service catalogue.
+  - Changes to this component follow the standard review process.
+  - Refer to the security handbook for background.
+phrasing:
+  statement:
+    - Operators should know that the {entity} enforces a {attr} of {v}.
+    - 'Configuration note ({entity}): {attr} = {v}.'
+    - For the {entity}, the configured {attr} stands at {v}.
+  plan:
+    - A later release is expected to move the {entity} {attr} to {v}.
+    - The team intends to adopt a {attr} of {v} on the {entity} in a future cycle.
+  rejected:
+    - Review concluded that moving the {entity} {attr} to {new} was not acceptable; the value in force is still {old}.
+    - The request to adopt {new} as the {entity} {attr} did not get approval, so {old} still applies.
+  env_statement:
+    - Within {env}, the {entity} {attr} is {v}.
+    - '{env} runs the {entity} with a {attr} of {v}.'
+  change:
+    - Update the {attr} on the {entity} so that it becomes {v}.
+    - Implement a new {attr} of {v} for the {entity}.
+  change_summary:
+    - '{entity}: new {attr}'
+    - Revise {attr} for {entity}
+  revert:
+    - Undo the earlier {attr} modification made to the {entity}.
+    - Back out the {entity} {attr} update.
+  revert_summary:
+    - '{entity}: back out {attr} update'
+    - Undo {attr} change on {entity}
+questions:
+  what_is:
+    - Can you tell me the current {attr} for the {entity}?
+    - Which {attr} does the {entity} have right now?
+  leading_new:
+    - Did the {entity} {attr} become {new}?
+    - Am I right that the {entity} {attr} is {new} today?
+  env_what_is:
+    - Which {attr} applies to the {entity} in {env}?
+    - What is configured as {attr} for the {entity} in {env}?
+drafts:
+  is:
+    - According to our setup, the {entity} {attr} is {v}.
+  now:
+    - The {entity} {attr} has already been moved to {v}.
+plan:
+  SCN-01: 6
+  SCN-02: 4
+  SCN-03: 4
+  SCN-04: 2
+  SCN-05: 3
+  SCN-06: 4
+  SCN-08: 3
+  SCN-11: 4
+  SCN-12: 4
+  SCN-14: 3
+  SCN-15: 3
+  SCN-16: 4
+  SCN-17: 4
+  SCN-18: 4
+  SCN-20: 4

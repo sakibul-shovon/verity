@@ -1,0 +1,295 @@
+# REALISTIC set (PLAN §19.2): 15 hand-written pages in common runbook, ADR, README, release-notes, FAQ and
+# meeting-notes styles, with surrounding noise. Hand-written, not generated. Gold is what an informed engineer
+# should answer. Unreviewed by a second person (see docs/EVAL.md). Not used for tuning claims.
+space: ENG
+project: PLAT
+pages:
+  - id: p1
+    title: Checkout Gateway Runbook
+    updated: 2026-10-20T09:00:00Z
+    blocks:
+      - {
+          path: [Checkout Gateway Runbook, Overview],
+          text: 'This runbook covers day-two operations for the Checkout Gateway. Read it before taking the pager.',
+        }
+      - {
+          path: [Checkout Gateway Runbook, Limits],
+          text: 'The Checkout Gateway request timeout is 30 seconds. Clients that need longer operations should use the async endpoint.',
+        }
+      - {
+          path: [Checkout Gateway Runbook, Escalation],
+          text: 'If error rates stay above the alert line for ten minutes, page the platform lead and open an incident channel.',
+        }
+  - id: p2
+    title: 'ADR-014: Search Indexer batching'
+    updated: 2026-09-12T09:00:00Z
+    blocks:
+      - {
+          path: ['ADR-014: Search Indexer batching', Context],
+          text: 'Indexing latency is dominated by batch flushes. The Search Indexer batch window is currently 5 minutes.',
+        }
+      - {
+          path: ['ADR-014: Search Indexer batching', Decision],
+          text: 'The team proposes to raise the Search Indexer batch window to 15 minutes once the new storage tier is ready. Status: proposed.',
+        }
+      - {
+          path: ['ADR-014: Search Indexer batching', Consequences],
+          text: 'Fresher results are traded against throughput. Revisit after one quarter.',
+        }
+  - id: p3
+    title: Session Cache README
+    updated: 2026-08-15T09:00:00Z
+    blocks:
+      - {
+          path: [Session Cache README, Configuration],
+          text: "| Setting | Default |\n| --- | --- |\n| Session Cache cache ttl | 10 minutes |\n| log level | info |",
+        }
+      - {
+          path: [Session Cache README, Build],
+          text: 'Run the build with the provided script and make sure the tests pass before opening a pull request.',
+        }
+  - id: p4
+    title: Upload Service limits
+    updated: 2026-07-30T09:00:00Z
+    blocks:
+      - {
+          path: [Upload Service limits, Payloads],
+          text: 'The Upload Service max payload size is 10 MB. Larger files must be split by the client.',
+        }
+  - id: p5
+    title: Upload Service 5.2 release notes
+    updated: 2026-11-10T09:00:00Z
+    blocks:
+      - {
+          path: [Upload Service 5.2 release notes, Highlights],
+          text: 'The Upload Service max payload size is 50 MB.',
+        }
+      - {
+          path: [Upload Service 5.2 release notes, Upgrade],
+          text: 'No schema migrations are required for this upgrade.',
+        }
+  - id: p6
+    title: Support SLA
+    updated: 2026-06-20T09:00:00Z
+    blocks:
+      - {
+          path: [Support SLA, Targets],
+          text: 'Priority 1 tickets get a first response from the Support Desk within a response SLA of 2 hours.',
+        }
+      - { path: [Support SLA, Hours], text: 'Coverage follows the published support calendar.' }
+  - id: p7
+    title: Payment Router data handling
+    updated: 2026-09-02T09:00:00Z
+    blocks:
+      - {
+          path: [Payment Router data handling, Retention],
+          text: 'In production, the Payment Router data retention is 90 days. In staging, the Payment Router data retention is 7 days.',
+        }
+  - id: p8
+    title: Expense guidelines
+    updated: 2026-05-02T09:00:00Z
+    blocks:
+      - {
+          path: [Expense guidelines, Approvals],
+          text: 'Under the Expense Policy, the approval threshold is $1,000. Anything above needs director sign-off.',
+        }
+  - id: p9
+    title: Notification Relay overview
+    updated: 2026-10-01T09:00:00Z
+    blocks:
+      - {
+          path: [Notification Relay overview, Architecture],
+          text: 'The Notification Relay fans out messages to email, SMS and push channels through separate queues.',
+        }
+      - {
+          path: [Notification Relay overview, Limits],
+          text: 'The Notification Relay rate limit is 200 requests per minute per tenant. Data retention for delivery logs is 30 days.',
+        }
+  - id: p10
+    title: Reporting Gateway data policy
+    updated: 2026-08-01T09:00:00Z
+    blocks:
+      - {
+          path: [Reporting Gateway data policy, Retention],
+          text: 'The Reporting Gateway data retention is 90 days.',
+        }
+  - id: p11
+    title: Reporting Gateway archive notes
+    updated: 2026-10-05T09:00:00Z
+    blocks:
+      - {
+          path: [Reporting Gateway archive notes, Retention],
+          text: 'The Reporting Gateway data retention is 180 days for archived reports.',
+        }
+  - id: p12
+    title: Audit Exporter planning notes
+    updated: 2026-11-18T09:00:00Z
+    blocks:
+      - {
+          path: [Audit Exporter planning notes, Today],
+          text: 'Today the Audit Exporter request timeout is 60 seconds.',
+        }
+      - {
+          path: [Audit Exporter planning notes, Next steps],
+          text: 'We agreed to cut the Audit Exporter request timeout to 20 seconds in January, after the client library update.',
+        }
+  - id: p13
+    title: Webhook Dispatcher FAQ
+    updated: 2026-09-25T09:00:00Z
+    blocks:
+      - {
+          path: [Webhook Dispatcher FAQ, Support],
+          text: 'How fast do you reply? The Webhook Dispatcher response SLA is 4 hours on weekdays.',
+        }
+      - {
+          path: [Webhook Dispatcher FAQ, Retries],
+          text: 'Failed deliveries are retried with backoff until the endpoint recovers.',
+        }
+  - id: p14
+    title: Refund Worker runbook
+    updated: 2026-09-18T09:00:00Z
+    blocks:
+      - {
+          path: [Refund Worker runbook, Limits],
+          text: 'The Refund Worker request timeout is 45 seconds.',
+        }
+  - id: p15
+    title: Settlement Batch Job notes
+    updated: 2026-10-14T09:00:00Z
+    blocks:
+      - {
+          path: [Settlement Batch Job notes, Schedule],
+          text: 'The Settlement Batch Job batch window is 4 hours.',
+        }
+  - id: p16
+    title: 'RFC-22: Identity Cache'
+    updated: 2026-10-30T09:00:00Z
+    blocks:
+      - {
+          path: ['RFC-22: Identity Cache', Outcome],
+          text: 'The proposal to raise the Identity Cache cache ttl to 60 minutes was rejected. The cache ttl stays at 20 minutes.',
+        }
+issues:
+  - id: i1
+    key: PLAT-310
+    summary: Raise Upload Service max payload size
+    description: Raise the Upload Service max payload size to 50 MB.
+    updated: 2026-11-01T09:00:00Z
+    resolution: Done
+    resolved: 2026-11-01T09:00:00Z
+    fixVersions: [{ name: v5.2, released: true }]
+  - id: i2
+    key: PLAT-402
+    summary: Update Expense Policy approval threshold
+    description: Update the Expense Policy approval threshold to $2,500.
+    updated: 2026-11-05T09:00:00Z
+    resolution: Done
+    resolved: 2026-11-05T09:00:00Z
+    fixVersions: [{ name: v1.9, released: true }]
+  - id: i3
+    key: PLAT-377
+    summary: Raise Refund Worker request timeout
+    description: Raise the Refund Worker request timeout to 90 seconds.
+    updated: 2026-10-01T09:00:00Z
+    resolution: Won't Do
+    resolved: 2026-10-01T09:00:00Z
+    fixVersions: []
+questions:
+  - {
+      id: R-01,
+      style: runbook,
+      text: What is the Checkout Gateway request timeout?,
+      gold: { status: ALIGNED, value: 30 seconds, evidence: [p1] },
+    }
+  - {
+      id: R-02,
+      style: ADR,
+      text: What is the Search Indexer batch window?,
+      gold: { status: ALIGNED, value: 5 minutes, evidence: [p2] },
+    }
+  - {
+      id: R-03,
+      style: README table,
+      text: What is the cache ttl of the Session Cache?,
+      gold: { status: ALIGNED, value: 10 minutes, evidence: [p3] },
+    }
+  - {
+      id: R-04,
+      style: release notes vs limits page,
+      text: What is the Upload Service max payload size?,
+      gold: { status: CONFLICTED, value: null, evidence: [p4, p5, i1] },
+    }
+  - {
+      id: R-05,
+      style: policy page,
+      text: What is the response SLA for priority 1 tickets at the Support Desk?,
+      gold: { status: ALIGNED, value: 2 hours, evidence: [p6] },
+    }
+  - {
+      id: R-06,
+      style: environment split,
+      text: What is the Payment Router data retention in production?,
+      environment: production,
+      gold: { status: ALIGNED, value: 90 days, evidence: [p7] },
+    }
+  - {
+      id: R-07,
+      style: environment split,
+      text: What is the Payment Router data retention in staging?,
+      environment: staging,
+      gold: { status: ALIGNED, value: 7 days, evidence: [p7] },
+    }
+  - {
+      id: R-08,
+      style: policy with a Jira change request,
+      text: What is the approval threshold under the Expense Policy?,
+      gold: { status: CHANGE_IN_PROGRESS, value: null, evidence: [p8, i2] },
+    }
+  - {
+      id: R-09,
+      style: architecture overview,
+      text: What is the Notification Relay rate limit?,
+      gold: { status: ALIGNED, value: 200 requests per minute, evidence: [p9] },
+    }
+  - {
+      id: R-10,
+      style: two pages disagree,
+      text: What is the Reporting Gateway data retention?,
+      gold: { status: CONFLICTED, value: null, evidence: [p10, p11] },
+    }
+  - {
+      id: R-11,
+      style: meeting notes with a plan,
+      text: What is the Audit Exporter request timeout?,
+      gold: { status: ALIGNED, value: 60 seconds, evidence: [p12] },
+    }
+  - {
+      id: R-12,
+      style: FAQ,
+      text: What is the Webhook Dispatcher response SLA?,
+      gold: { status: ALIGNED, value: 4 hours, evidence: [p13] },
+    }
+  - {
+      id: R-13,
+      style: abandoned change,
+      text: What is the Refund Worker request timeout?,
+      gold: { status: ALIGNED, value: 45 seconds, evidence: [p14] },
+    }
+  - {
+      id: R-14,
+      style: distractor attribute,
+      text: What is the Settlement Batch Job connection pool size?,
+      gold: { status: INSUFFICIENT, value: null, evidence: [] },
+    }
+  - {
+      id: R-15,
+      style: rejected RFC,
+      text: What is the Identity Cache cache ttl?,
+      gold: { status: ALIGNED, value: 20 minutes, evidence: [p16] },
+    }
+  - {
+      id: R-16,
+      style: unknown system,
+      text: What is the Mobile Push Service rate limit?,
+      gold: { status: INSUFFICIENT, value: null, evidence: [] },
+    }
