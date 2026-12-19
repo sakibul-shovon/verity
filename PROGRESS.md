@@ -200,10 +200,10 @@ Target dates (Bangladesh time):
 ---
 
 ## Phase 09 — Hardening, demo loader & release
-**Status:** TODO · **Plan refs:** §17, §25, §27 · **Checkpoint:** C3
+**Status:** IN PROGRESS (docs drafted; Demo Loader, production deploy, fresh-site install and the two-real-user permission run not done) · **Plan refs:** §17, §25, §27 · **Checkpoint:** C3
 - [ ] Full adversarial / permission / authz / reliability / cost suites green
 - [ ] Demo Loader app (separate, write scopes) [P1] or pre-seeded demo site
-- [ ] README, `docs/JUDGES.md`, `docs/THREAT_MODEL.md`, `docs/agent-integration.md`
+- [x] README, `docs/JUDGES.md`, `docs/THREAT_MODEL.md`, `docs/agent-integration.md`, `docs/demo-script.md`, `docs/devpost.md` drafted (unverified items are labelled; placeholders for links and results)
 - [ ] `forge lint` clean; `forge eligibility` recorded; lint-manifest green
 - [ ] Production deploy; Distribution → Sharing; install on fresh site #1 → all §27 criteria for the chosen Gate 0 path
 - [ ] Feature freeze

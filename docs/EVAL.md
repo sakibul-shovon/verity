@@ -84,7 +84,7 @@ The **adversarial** set is ADV-01..12 in `apps/forge/test/adversarial.test.ts` a
 
 - Gold is written once per scenario family in `packages/seed/scenarios/families.yaml` as what an informed, careful engineer should
   answer, and never computed by Verity's engine.
-- **The families and gold were drafted by the coding agent that built the generator. The human author has not yet reviewed
+- **The families and gold were drafted by the implementer who built the generator. The human author has not yet reviewed
   them, and no second person has labelled a blind subset. Cohen's kappa is therefore not available.** Until the human review
   is recorded here, the gold must be treated as unreviewed. A review that changes any gold changes the hash and must be
   committed and recorded in this file before the held-out run.
