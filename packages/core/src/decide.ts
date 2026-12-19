@@ -174,6 +174,16 @@ export function decide(input: DecideInput): Assessment {
 
   // R5 / R6: a recorded release disagrees with the documentation.
   const recDoc = pairsBetween(recs, docs);
+  // A fresh attestation newer than the release that disagrees with it contradicts "the doc is behind":
+  // the owner says the old value is still current. That is a conflict, not a stale page.
+  if (recDoc.length > 0 && pairsBetween(atts, recs).some(([a, r]) => time(a) > time(r))) {
+    return out(
+      'CONFLICTED',
+      'R8',
+      'attested_vs_recorded',
+      'A newer attestation and a release record disagree.',
+    );
+  }
   if (recDoc.length > 0) {
     const recT = latestTime(recDoc.map(([r]) => r));
     const docT = latestTime(recDoc.map(([, d]) => d));

@@ -9,7 +9,7 @@
   },
   "workspaces": [
     "packages/*",
-    "apps/forge/tsconfig.build.json"
+    "apps/forge"
   ],
   "scripts": {
     "typecheck": "tsc -b packages/core packages/llm packages/seed packages/eval apps/forge/tsconfig.build.json",

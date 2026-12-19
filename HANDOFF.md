@@ -126,3 +126,44 @@ Phase 02 can start in parallel in a separate worktree.
 3. `forge lint` picks up the nearest `tsconfig.json`; keep a tiny one in each Forge app directory and the real build config under another name.
 
 **Next:** Phase 06 (gateway, Rovo agent, MCP) and Phase 07 (UI) can start. Phase 01 (G0-10, 11, 12, 14) still needs the Rovo/MCP admin clicks and the second-user test.
+
+## 2026-12-18 — Phase 06 Gateway, Rovo agent & MCP: CODE COMPLETE, live verification pending
+**Verified live (real SQL, real Forge LLM, real Jira/Confluence; personas simulated by the dev harness)**
+- A (sees everything): DOC_BEHIND, per-level values, no headline. B (PAY-1 hidden): ALIGNED 100, **no "500", no "PAY-1"** in the response. No principal: denied.
+- `check_answer`: "The Payments API rate limit is 500 requests per minute." → **OVERSTATED** ("only evidenced at: intended, release_recorded. Not established: deployment_recorded. Runtime state is not observed."). The documented value and the timeout are SUPPORTED. For B the same claim is CONTRADICTED with no hint of PAY-1.
+- `verify_receipt`: CHANGED with a reason after a new attestation; another user and an unknown id both → NOT_FOUND.
+- Attestation: a random user is refused; the real page owner (account id from the v2 `ownerId`) succeeds with basis `page_owner`.
+- The platform visibility request shapes (`GET /wiki/api/v2/pages?id=` and JQL `key in (...)` via `/rest/api/3/search/jql`) work; invalid refs are excluded.
+- The install trigger ran and executed all 12 migrations on `verity-main`.
+- `verity-main` (Rovo agent `verity-agent`, 5 actions, `rovo:mcp`, `app.rovo`) is deployed and installed; **eligible for Runs on Atlassian**. 233 tests green; INV-14 re-verified with 200,000 runs.
+
+**Still to do before Phase 06 is DONE (human steps, in this order)**
+1. admin.atlassian.com → shovonhackathon → **Apps → Sites → Connected apps → `verity-main` → turn on its tools** (MCP exposure is off by default).
+2. Reload the editor window (`.mcp.json` now points to `https://mcp.atlassian.com/forge/89884e1d-e6e1-469e-b7db-0de23b0fe93a`), type `/mcp`, authenticate `verity`, approve the site.
+3. Then an agent can call the tools; check that `verity-ask` returns an AnswerBundle with a receipt, and that `context.accountId` / the `/myself` fallback identify the user (logs: `forge logs -e development` in `apps/forge`).
+4. Second user (shovon.coder@gmail.com): invoke `verity-ask` and confirm they get the restricted answer once PAY-1's permission is restricted for them (restrict the issue or project first).
+- `verity-main` has no settings yet, so it indexes nothing: set enabled containers via the Setup page (Phase 07) or reuse `verity-dev` data for demos. `verity-dev` and `verity-main` both react to events on this site (double LLM cost, tiny); uninstall one before the demo.
+
+**Dev harness additions:** `t=ask|check|verify|impact|claim|attest` (params `as=<accountId>`, `hide=<refs>`), `t=extract&text=` (what the real model extracts and how admission rules on it), `t=vis&refs=`.
+
+**Lessons**
+1. Live checks found a wrong-system answer (PERM-03), a status contradicted by the owner (R5 vs a newer attestation) and model variance on "was ... has been released". Offline fixtures did not.
+2. Prettier rewrites code, so scripted `replace` on formatted source often silently does nothing. Check that an edit applied (the scripts here print "patched / NO CHANGE") before running tests.
+
+## 2026-12-19 — Phase 06 Gateway, Rovo agent & MCP COMPLETE
+**Verified on the dev site through the real MCP client (Claude Code, OAuth as the real user):**
+- `verity-ask`: DOC_BEHIND (R5), `headline: null`, levels documented 100 / intended 500 / release_recorded 500, not established: deployment and runtime, receipt `vr_0108e438…`.
+- `verity-check-answer`: "…500 requests per minute and it is live in production" → **OVERSTATED** ("only evidenced at: intended, release_recorded. Not established: deployment_recorded. Runtime state is not observed."); the timeout statement → SUPPORTED.
+- `verity-verify-receipt` → STILL_VALID. `verity-impact` (simulateRelease) → found, affected docs listed.
+- Real `asUser` visibility works after the user opens the Verity page once and approves the app.
+
+**What it took (the three blockers found during the real invocation)**
+1. `context.principal` carries the user in Rovo/MCP actions.
+2. `asUser` needs the app's one-time consent, which only a UI module can request → minimal `confluence:globalPage` added.
+3. `verity-main` had no data → env-var settings + a demo-scale backfill in the sweep.
+
+**Deferred (dated, PLAN §28):** permission run with a second real account (Phase 09).
+**Not tested:** Rovo chat (agent `verity-agent` is deployed; the admin "Agents" list did not show dev-app agents).
+**Lesson:** diagnostics that log only key names and error types (never values) found all three blockers in minutes. Keep them.
+
+**Next:** Phase 07 (UI): Setup page with settings and backfill status, byline panel, Claim Inspector, page banner, Jira impact panel. `apps/forge/src/frontend/index.jsx` and `ts/ui/resolver.ts` are the starting point.

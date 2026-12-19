@@ -80,3 +80,26 @@ export class SubjectResolver {
     return id;
   }
 }
+
+/**
+ * Read-only alias lookup for query time. Unlike SubjectResolver it never creates aliases, so a
+ * question or a draft answer cannot pollute the registry.
+ */
+export class AliasIndex {
+  private constructor(private readonly table: ReadonlyMap<string, AliasEntry>) {}
+
+  static async load(repo: Repo): Promise<AliasIndex> {
+    const table = seedAliasTable();
+    for (const a of await repo.loadAliases())
+      table.set(a.aliasNorm, { kind: a.kind, canonicalId: a.canonicalId });
+    return new AliasIndex(table);
+  }
+
+  entity(text: string, attributeText = ''): string | null {
+    return matchTerm(stripAttributeWords(text, attributeText), 'entity', this.table)?.id ?? null;
+  }
+
+  attribute(text: string): string | null {
+    return matchTerm(text, 'attribute', this.table)?.id ?? null;
+  }
+}
