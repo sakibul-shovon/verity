@@ -171,7 +171,7 @@ Target dates (Bangladesh time):
 ---
 
 ## Phase 07 — User interface (UI Kit)
-**Status:** IN PROGRESS · code deployed to dev (verity-main 3.8.0); on-screen check by a human pending · **Plan refs:** §16 · **Parallel with:** 06 · **Checkpoint:** C2 (with 06)
+**Status:** IN PROGRESS · code deployed to dev (verity-main 3.9.0, merged to main); on-screen check by a human pending · **Plan refs:** §16 · **Parallel with:** 06 · **Checkpoint:** C2 (with 06)
 - [~] Byline panel (claims by status) + attest/dismiss with server-side authz: logic verified live over real SQL (harness); on-screen render UNVERIFIED
 - [~] Setup page (globalSettings): logic offline-tested (UI-16..18); on-screen UNVERIFIED. Setup page (globalSettings): containers, default scopes, entity owners, caps, kill switch, backfill, needs-review
 - [~] Claim Inspector modal (evidence timeline, missing evidence) [P1]: data verified live; modal render UNVERIFIED
