@@ -193,3 +193,10 @@ Phase 02 can start in parallel in a separate worktree.
 - `packages/seed/scenarios/realistic.yaml` + loader: 16 hand-written pages, 16 questions, 3 issues; `npm run eval -- --split realistic`. Hash in `docs/EVAL.md`. Gold unreviewed.
 - Permission set = PERM-01..12 in `apps/forge/test/gateway.test.ts` (already existed).
 - Free LLM limits block real eval runs: Groq (100 requests/day/model) cannot carry it. Options in the Phase 08 report to the user: Anthropic key, Forge LLM harness (billed to the developer), or a free Gemini key (non-Claude, must be labelled).
+
+## 2026-12-19 (night) — ingestion: page time and whole-description injection check
+- Documented evidence is now dated with the page version time (`version.createdAt`; the field was confirmed on the real API for page 360618). The decision table's R6 (page newer than the release and different) can now fire; before, every page was treated as older than every release. Offline tests: `apps/forge/test/docTime.test.ts`; negative control: forcing the time back to null fails the R6 test.
+- Jira issues: a poisoned description now quarantines all its changes (`injection_in_block`), like pages. ADV-04 was rewritten accordingly.
+- `docs/EVAL.md` has a dated amendment (no model run has happened; dataset hashes unchanged).
+- **Not deployed:** this branch does not contain the Phase 07 UI, and deploying it to `verity-main` would remove the UI modules from the dev environment. Deploy after merging `phase/07-ui`. Live behaviour of the page time is therefore UNVERIFIED until then.
+- Merge order proposal: `phase/07-ui` -> `phase/08-eval` -> `phase/09-release`, resolving PROGRESS.md and HANDOFF.md by keeping both sides.
