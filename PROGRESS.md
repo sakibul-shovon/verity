@@ -171,13 +171,13 @@ Target dates (Bangladesh time):
 ---
 
 ## Phase 07 — User interface (UI Kit)
-**Status:** TODO · **Plan refs:** §16 · **Parallel with:** 06 · **Checkpoint:** C2 (with 06)
-- [ ] Byline panel (claims by status) + attest/dismiss with server-side authz
-- [ ] Setup page (globalSettings): containers, default scopes, entity owners, caps, kill switch, backfill, needs-review
-- [ ] Claim Inspector modal (evidence timeline, missing evidence) [P1]
-- [ ] Page banner [P1]
-- [ ] Jira "Knowledge impact" panel + Simulate release [P1, Plan A]
-- [ ] All states: loading, empty, indexing, budget paused, LLM unavailable, no permission
+**Status:** IN PROGRESS · code deployed to dev (verity-main 3.8.0); on-screen check by a human pending · **Plan refs:** §16 · **Parallel with:** 06 · **Checkpoint:** C2 (with 06)
+- [~] Byline panel (claims by status) + attest/dismiss with server-side authz: logic verified live over real SQL (harness); on-screen render UNVERIFIED
+- [~] Setup page (globalSettings): logic offline-tested (UI-16..18); on-screen UNVERIFIED. Setup page (globalSettings): containers, default scopes, entity owners, caps, kill switch, backfill, needs-review
+- [~] Claim Inspector modal (evidence timeline, missing evidence) [P1]: data verified live; modal render UNVERIFIED
+- [~] Page banner [P1]: logic verified live; render UNVERIFIED
+- [~] Jira "Knowledge impact" panel + Simulate release [P1, Plan A]
+- [~] All states: loading, empty, indexing, budget paused, LLM unavailable, no permission
 - [ ] **C2:** journey J1 end-to-end on the dev site, including Claude via MCP
 
 **Exit criteria:** C2 verified; screenshots saved to `docs/screenshots/`.
