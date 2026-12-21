@@ -71,7 +71,10 @@ const App = () => {
     });
     setSaving(false);
     if (r.ok) {
-      setMessage({ appearance: 'confirmation', text: 'Saved. New content is indexed within minutes.' });
+      setMessage({
+        appearance: 'confirmation',
+        text: 'Saved. New content is indexed within minutes.',
+      });
       load();
     } else {
       setMessage({ appearance: 'error', text: REFUSED[r.reason] ?? 'Could not save.' });
@@ -97,8 +100,14 @@ const App = () => {
         <Textfield id="spaces" defaultValue={form.spaces} onChange={set('spaces')} />
         <Label labelFor="projects">Jira project keys (comma separated)</Label>
         <Textfield id="projects" defaultValue={form.projects} onChange={set('projects')} />
-        <Label labelFor="env">Default environment when a document does not say (for example prod)</Label>
-        <Textfield id="env" defaultValue={form.defaultEnvironment} onChange={set('defaultEnvironment')} />
+        <Label labelFor="env">
+          Default environment when a document does not say (for example prod)
+        </Label>
+        <Textfield
+          id="env"
+          defaultValue={form.defaultEnvironment}
+          onChange={set('defaultEnvironment')}
+        />
         <Label labelFor="admins">Verity admins (Atlassian account ids, comma separated)</Label>
         <Textfield id="admins" defaultValue={form.admins} onChange={set('admins')} />
         <Inline space="space.100" alignBlock="center">
@@ -107,7 +116,9 @@ const App = () => {
             isChecked={form.llmDisabled}
             onChange={() => setForm({ ...form, llmDisabled: !form.llmDisabled })}
           />
-          <Label labelFor="kill">Switch off AI processing (kill switch; Verity stays read-only)</Label>
+          <Label labelFor="kill">
+            Switch off AI processing (kill switch; Verity stays read-only)
+          </Label>
         </Inline>
         <Inline>
           <Button appearance="primary" isDisabled={saving} onClick={save}>
@@ -123,7 +134,9 @@ const App = () => {
 
       <Heading as="h3">Indexing progress</Heading>
       {b.total === 0 ? (
-        <Text>Nothing indexed yet. Save the settings above; indexing starts within five minutes.</Text>
+        <Text>
+          Nothing indexed yet. Save the settings above; indexing starts within five minutes.
+        </Text>
       ) : (
         <Text>
           {`${b.indexed} of ${b.total} sources indexed, ${b.pending} pending, ${b.failed} need attention. Counts include only sources you can read.`}

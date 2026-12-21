@@ -302,3 +302,35 @@ describe('Setup page', () => {
     expect(JSON.stringify(r)).not.toContain('SECRET-QUOTE');
   });
 });
+
+describe('Verity page: ask and check a draft', () => {
+  it('UI-19 ask answers as the user, with a readable label and a receipt', async () => {
+    const { deps } = await uiFor();
+    const r = await api.askUi(deps, A, 'What is the Payments API rate limit?');
+    expect(r.subjects[0]?.label).toBe('Payment API: rate limit (rpm)');
+    expect(r.subjects[0]?.status).toBe('CHANGE_IN_PROGRESS');
+    expect(r.receiptId).not.toBe('');
+  });
+
+  it('UI-20 ask never reveals a hidden source, not even its value', async () => {
+    const { deps } = await uiFor(publicOnly());
+    const r = await api.askUi(deps, B, 'What is the Payments API rate limit?');
+    expect(JSON.stringify(r)).not.toContain('500');
+    expect(JSON.stringify(r)).not.toContain('PAY-142');
+  });
+
+  it('UI-21 ask and check need a principal (INV-11)', async () => {
+    const { deps } = await uiFor();
+    await expect(api.askUi(deps, null, 'x')).rejects.toThrow();
+    await expect(api.checkUi(deps, null, 'x')).rejects.toThrow();
+  });
+
+  it('UI-22 the inspector carries the label and a template suggestion for a pending change', async () => {
+    const { deps } = await uiFor();
+    const r = await api.inspect(deps, A, RATE);
+    expect(r.state === 'ok' && r.label).toBe('Payment API: rate limit (rpm)');
+    expect(r.state === 'ok' && r.suggestion?.text).toContain('is in progress');
+    const hidden = await api.inspect((await uiFor(publicOnly())).deps, B, RATE);
+    expect(hidden.state === 'ok' && hidden.suggestion).toBeNull();
+  });
+});

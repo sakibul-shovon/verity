@@ -1,6 +1,6 @@
 import type { Assessment, Evidence, Level, Status } from '@verity/core';
 import type { GatewayDeps } from '../gateway/service.js';
-import { Access, assessSubject, impact } from '../gateway/service.js';
+import { Access, ask, assessSubject, checkAnswer, impact } from '../gateway/service.js';
 import {
   canAttest,
   createAttestation,
@@ -11,6 +11,8 @@ import { Denied, type Principal } from '../gateway/principal.js';
 import type { GatewayStore } from '../gateway/store.js';
 import { llmOff, type Settings, type SettingsStore } from '../settings.js';
 import type { UiStore } from './store.js';
+import { subjectLabel } from './labels.js';
+import { suggestUpdate, type Suggestion } from './suggest.js';
 
 /**
  * UI use cases (PLAN §16). Every function takes the principal from the invocation context and runs
@@ -167,6 +169,8 @@ export type Inspection =
       assumptions: string[];
       missing: { level: string; description: string; link?: string }[];
       viewer: { canAttest: boolean; basis: string | null };
+      label: string;
+      suggestion: Suggestion | null;
     };
 
 const QUOTE_MAX = 300;
@@ -230,6 +234,96 @@ export async function inspect(
       ...(m.link ? { link: m.link } : {}),
     })),
     viewer: { canAttest: decision.ok, basis: decision.ok ? decision.basis : null },
+    label: subjectLabel(subjectKey),
+    suggestion: suggestUpdate(as),
+  };
+}
+
+const LEVEL_ORDER: readonly Level[] = [
+  'documented',
+  'proposed',
+  'intended',
+  'release_recorded',
+  'deployment_recorded',
+  'attested',
+];
+
+export interface AskView {
+  overall: Status;
+  subjects: {
+    subject: string;
+    label: string;
+    status: Status;
+    headline: string | null;
+    levels: { level: Level; values: string[] }[];
+    notEstablished: string[];
+  }[];
+  receiptId: string;
+  notes: string[];
+}
+
+const MAX_TEXT = 2000;
+
+/** The Verity page "Ask" box: the same gateway call agents use, as the signed-in user. */
+export async function askUi(
+  deps: UiDeps,
+  principal: Principal | null,
+  question: string,
+): Promise<AskView> {
+  const p = need(principal);
+  const r = await ask(withDismissals(deps, p.accountId), p, {
+    question: question.slice(0, MAX_TEXT),
+  });
+  return {
+    overall: r.overall,
+    subjects: r.subjects.map((v) => ({
+      subject: v.subject,
+      label: subjectLabel(v.subject),
+      status: v.status,
+      headline: v.headline?.value ?? null,
+      levels: LEVEL_ORDER.map((level) => ({
+        level,
+        values: [...new Set(v.levels[level].map((e) => e.value ?? '').filter((x) => x !== ''))],
+      })).filter((l) => l.values.length > 0),
+      notEstablished: v.notEstablished,
+    })),
+    receiptId: r.receipt.issuanceId,
+    notes: r.notes,
+  };
+}
+
+export interface CheckView {
+  sentences: {
+    text: string;
+    verdict: string;
+    explanation: string;
+    subject: string | null;
+    label: string | null;
+  }[];
+  receiptId: string;
+  notes: string[];
+}
+
+/** The Verity page "Check a draft" box: verdict per sentence of an AI draft answer. */
+export async function checkUi(
+  deps: UiDeps,
+  principal: Principal | null,
+  draft: string,
+): Promise<CheckView> {
+  const p = need(principal);
+  const r = await checkAnswer(withDismissals(deps, p.accountId), p, {
+    draft: draft.slice(0, MAX_TEXT),
+  });
+  return {
+    sentences: r.sentences.map((x) => ({
+      text: x.text,
+      verdict: x.verdict,
+      explanation: x.explanation,
+      subject: x.subject ?? null,
+      label: x.subject ? subjectLabel(x.subject) : null,
+    })),
+    receiptId: r.receipt.issuanceId,
+    notes: r.notes,
   };
 }
 

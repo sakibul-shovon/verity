@@ -1,4 +1,5 @@
 import { makeResolver } from '@forge/resolver';
+import { BudgetDenied, LlmError } from '@verity/llm';
 import { gatewayDeps } from '../gateway/actions.js';
 import { runMigrations } from '../handlers.js';
 import { forgeVisibility, whoAmI } from '../gateway/forgeVisibility.js';
@@ -38,7 +39,9 @@ const issueKeyOf = (context: unknown): string | null => {
 const s = (v: unknown, max = 400): string => (typeof v === 'string' ? v.slice(0, max) : '');
 const list = (v: unknown): string[] => (Array.isArray(v) ? v.map((x) => s(x, 80)) : []);
 
-type Failure = { error: 'denied' | 'access_check_failed' | 'internal' };
+type Failure = {
+  error: 'denied' | 'access_check_failed' | 'budget' | 'llm_unavailable' | 'internal';
+};
 
 let migrated: Promise<void> | null = null;
 
@@ -65,6 +68,8 @@ async function guarded<T>(
     );
     if (e instanceof Denied) return { error: 'denied' };
     if (e instanceof VisibilityUnavailable) return { error: 'access_check_failed' };
+    if (e instanceof BudgetDenied) return { error: 'budget' };
+    if (e instanceof LlmError) return { error: 'llm_unavailable' };
     return { error: 'internal' };
   }
 }
@@ -137,6 +142,12 @@ export const uiHandler = makeResolver({
         ? Promise.resolve({ found: false, issueKey: '', items: [] } as api.ImpactPanel)
         : api.issuePanel(d, p, key);
     }),
+
+  ask: (req) =>
+    guarded(req as Req, 'ask', (d, p) => api.askUi(d, p, s(req.payload['question'], 2000))),
+
+  check: (req) =>
+    guarded(req as Req, 'check', (d, p) => api.checkUi(d, p, s(req.payload['draft'], 2000))),
 
   loadSetup: (req) => guarded(req as Req, 'loadSetup', (d, p) => api.loadSetup(d, p)),
 

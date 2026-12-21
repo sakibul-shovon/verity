@@ -1,6 +1,14 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import ForgeReconciler, { Button, Inline, SectionMessage, Stack, Text } from '@forge/react';
-import { Failure, Inspector, Loading, ModeNotice, StatusLozenge, call, subjectLabel } from './shared';
+import {
+  Failure,
+  Inspector,
+  Loading,
+  ModeNotice,
+  StatusLozenge,
+  call,
+  subjectLabel,
+} from './shared';
 
 const NOTICE = {
   no_permission: ['information', "You can't see the sources for this."],

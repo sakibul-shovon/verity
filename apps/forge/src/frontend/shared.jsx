@@ -21,8 +21,7 @@ import {
 } from '@forge/react';
 import { invoke } from '@forge/bridge';
 
-export const call = (name, payload) =>
-  invoke(name, payload).catch(() => ({ error: 'internal' }));
+export const call = (name, payload) => invoke(name, payload).catch(() => ({ error: 'internal' }));
 
 export const STATUS = {
   ALIGNED: { appearance: 'success', text: 'Aligned' },
@@ -47,15 +46,55 @@ export const StatusLozenge = ({ status }) => {
   return <Lozenge appearance={s.appearance}>{s.text}</Lozenge>;
 };
 
-/** "sys:payment-api|rate_limit.rpm" -> "payment api: rate limit rpm" */
+// Same logic as ts/ui/labels.ts; keep the two in step.
+const ACRONYMS = new Set([
+  'api',
+  'sso',
+  'sla',
+  'slo',
+  'ui',
+  'db',
+  'id',
+  'url',
+  'ip',
+  'tls',
+  'mfa',
+  'hr',
+]);
+const UNITS = new Set([
+  'rpm',
+  'rps',
+  'ms',
+  's',
+  'sec',
+  'min',
+  'mb',
+  'gb',
+  'tb',
+  'days',
+  'hours',
+  'pct',
+  'percent',
+]);
+const words = (x) =>
+  x
+    .replace(/^[a-z]+:/, '')
+    .split(/[-_.\s]+/)
+    .filter((w) => w !== '');
+
+/** "sys:payment-api|rate_limit.rpm" -> "Payment API: rate limit (rpm)" */
 export const subjectLabel = (key) => {
   const [entity = '', attribute = ''] = key.split('|');
-  const clean = (x) =>
-    x
-      .replace(/^[a-z]+:/, '')
-      .replace(/[-_.]/g, ' ')
-      .trim();
-  return `${clean(entity)}: ${clean(attribute)}`;
+  const e = words(entity)
+    .map((w) => (ACRONYMS.has(w.toLowerCase()) ? w.toUpperCase() : w[0].toUpperCase() + w.slice(1)))
+    .join(' ');
+  const ws = words(attribute).map((w) => (ACRONYMS.has(w.toLowerCase()) ? w.toUpperCase() : w));
+  const last = ws[ws.length - 1];
+  const a =
+    ws.length > 1 && UNITS.has(last.toLowerCase())
+      ? `${ws.slice(0, -1).join(' ')} (${last})`
+      : ws.join(' ');
+  return `${e}: ${a}`;
 };
 
 const FAILURE = {
@@ -64,6 +103,11 @@ const FAILURE = {
     'Verity could not check what you may read',
     'Nothing is shown rather than risk showing something you may not see. Try again shortly.',
   ],
+  budget: [
+    'The AI budget for this period is used up',
+    'Indexed answers still work; new questions may be limited until the budget resets.',
+  ],
+  llm_unavailable: ['The language model is unavailable', 'Try again shortly.'],
   internal: ['Something went wrong', 'Try again shortly.'],
 };
 
@@ -109,7 +153,8 @@ const REASONS = [
 ];
 
 const REFUSED = {
-  not_authorized: 'You are not authorized for this. Only the page owner, an entity owner or an admin may.',
+  not_authorized:
+    'You are not authorized for this. Only the page owner, an entity owner or an admin may.',
   no_visible_evidence: 'There is no evidence you may see for this.',
   value_unparsed: 'That value could not be understood. Use a form like "500 rpm".',
   value_type_mismatch: 'That value is not comparable with what is documented.',
@@ -136,11 +181,7 @@ const EvidenceRow = ({ row, canSuppress, reason, onDismiss, busy }) => (
     </Text>
     {row.quote ? <Text>{`"${row.quote}"`}</Text> : null}
     <Inline space="space.100">
-      <Button
-        appearance="subtle"
-        isDisabled={busy}
-        onClick={() => onDismiss(row.id, 'personal')}
-      >
+      <Button appearance="subtle" isDisabled={busy} onClick={() => onDismiss(row.id, 'personal')}>
         {row.kind === 'ATTESTED' ? 'Revoke' : 'Hide for me'}
       </Button>
       {canSuppress && row.kind !== 'ATTESTED' ? (
@@ -241,6 +282,23 @@ export const Inspector = ({ subject, onClose, onChanged }) => {
           </Box>
         ))}
         <Text>Runtime: Not observed by Verity</Text>
+        {data.suggestion ? (
+          <SectionMessage appearance="discovery" title="Suggested update for the page owner">
+            <Stack space="space.100">
+              <Text>{data.suggestion.text}</Text>
+              <Text>{data.suggestion.caveat}</Text>
+              <Text>
+                Built from the evidence above by a fixed template, not written by AI. Verity never
+                edits pages.
+              </Text>
+              {data.suggestion.pageUrl ? (
+                <Link href={data.suggestion.pageUrl} openNewTab>
+                  Open the page to edit it
+                </Link>
+              ) : null}
+            </Stack>
+          </SectionMessage>
+        ) : null}
         <Heading as="h4">Missing evidence</Heading>
         {data.missing.length === 0 ? (
           <Text>Nothing further is needed.</Text>
@@ -282,7 +340,7 @@ export const Inspector = ({ subject, onClose, onChanged }) => {
     <ModalTransition>
       <Modal onClose={onClose}>
         <ModalHeader>
-          <ModalTitle>{subjectLabel(subject)}</ModalTitle>
+          <ModalTitle>{data?.label ?? subjectLabel(subject)}</ModalTitle>
         </ModalHeader>
         <ModalBody>{body}</ModalBody>
         <ModalFooter>
