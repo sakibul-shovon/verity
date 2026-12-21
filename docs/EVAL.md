@@ -107,23 +107,28 @@ The **adversarial** set is ADV-01..12 in `apps/forge/test/adversarial.test.ts` a
 
 ## Results
 
-A first dev run exists (see "Dev run 2026-12-22" below; its B1 and B2 columns are invalid). No held-out run has been made. Dev runs are for development; the held-out run is made once, after tuning stops, and its raw outputs are
+A first dev run exists (see "Dev run 2026-12-22" below; all four systems valid). No held-out run has been made. Dev runs are for development; the held-out run is made once, after tuning stops, and its raw outputs are
 committed under `packages/eval/results/<date>-heldout/` together with the report.
 
-## Dev run 2026-12-22 (Gemini 2.5 Flash, free tier) [MEASURED, with a broken baseline]
-Run on the **dev** split only (80 questions, 20 drafts; dataset hash above), provider Google Gemini through its OpenAI-compatible API, model `gemini-2.5-flash` for both the "fast" and "strong" slots. **This is not a Claude model**; production Verity uses the Forge-hosted Claude models, so these numbers describe the pipeline and decision table with a different extractor. Raw outputs and the generated report: `packages/eval/results/2026-12-21-dev/`. Gold labels were drafted by the agent and are **not yet human-reviewed**; the held-out split was **not run**.
+## Dev run 2026-12-22 (Gemini 2.5 Flash, free tier) [MEASURED]
+Run on the **dev** split only (80 questions, 20 drafts; dataset hash above), provider Google Gemini through its OpenAI-compatible API, model `gemini-2.5-flash` for both the "fast" and "strong" slots. **This is not a Claude model**; production Verity uses the Forge-hosted Claude models, so these numbers describe the pipeline and decision table with a different extractor. Raw outputs and the generated report: `packages/eval/results/2026-12-21-dev/`. Gold labels were drafted by the agent and are **not yet human-reviewed**; the held-out split was **not run**. No tuning has been done on these results.
 
-| System | valid answers | correct | wrong-confident (WCA) | coverage | selective acc. | status macro-F1 | strict attribution |
+| System | failed | correct | wrong-confident (WCA, lower is better) | coverage | selective acc. | status macro-F1 | strict attribution |
 |---|---|---|---|---|---|---|---|
-| V (Verity) | 80/80 | 0.787 | 0.050 | 0.645 | 0.818 | 0.831 | 0.873 |
-| B0 (plain prompt) | 79/80 | 0.637 | 0.075 | 0.774 | 0.769 | 0.524 | 0.775 |
-| B1 | 39/80 | not comparable | | | | | |
-| B2 (strong baseline) | **0/80** | **not comparable** | | | | | |
+| V (Verity) | 0 | 0.787 [0.700, 0.875] | **0.050** [0.013, 0.100] | 0.645 | 0.818 | **0.831** | **0.873** |
+| B0 (plain prompt) | 1 | 0.637 | 0.075 [0.025, 0.138] | 0.774 | 0.769 | 0.524 | 0.775 |
+| B1 | 0 | 0.613 | 0.163 [0.087, 0.250] | 0.839 | 0.629 | 0.407 | 0.789 |
+| B2 (strong baseline) | 4 | 0.750 [0.650, 0.838] | 0.188 [0.113, 0.275] | 1.000 | 0.643 | 0.652 | 0.648 |
 
-- **B1 and B2 are invalid.** The Gemini free-tier daily quota ran out during the run (HTTP 429; the later probe confirmed it). B1 lost 41 answers and B2 lost all 80, so the table says nothing about B1 or B2, and **hypothesis H1 (V versus the strongest baseline) is untested.** They can be re-run when the quota resets; no result for them may be quoted until then.
-- Against B0 (valid): V is more often right (0.787 vs 0.637; intervals in the report overlap partly) and has a higher status macro-F1 (0.831 vs 0.524). It answers less often (coverage 0.645 vs 0.774), which is the designed trade of abstaining instead of guessing.
-- Targets from the pre-registration: H3 (macro-F1 >= 0.75) met at 0.831. **H2 not met** (coverage 0.645 < 0.70). **H4 not met** (strict attribution 0.873 < 0.90). H7 (draft check) precision 0.909 and recall 0.909 meet their targets (n=20, exact verdict 0.850).
-- Weak spots, in the per-scenario table of the report: SCN-12 (0.20 correct, 0.40 wrong-confident), SCN-16 (0.00), SCN-17 (0.40). The confusion matrix shows ALIGNED answered INSUFFICIENT 7 times (over-abstaining). Not tuned yet; the plan allows tuning on dev only.
+The first attempt at B1 and B2 failed because the free-tier daily quota ran out (most answers failed). They were re-run on a fresh key with V and B0 reused from the first run (`--reuse V,B0`); all four systems used the same dataset, prompts and model. Sampling makes a re-run differ slightly.
+
+- **Wrong-confident answers (the harm the project targets):** V 5.0%, B0 7.5%, B1 16.3%, B2 18.8%. V's rate is lowest, but the intervals overlap with B0's.
+- **Correct answers:** V 0.787 is the highest, but B2 is close (0.750) and the intervals overlap widely. B2 never abstains (coverage 1.0), which is why its wrong-confident rate is high. **We do not claim V is more accurate than B2 on this evidence;** the supported statement is that V is at least as accurate while giving far fewer confidently wrong answers.
+- **H1** (WCA ratio V / best baseline <= 0.50): measured 0.667 [0.167, 2.000], **not met**; the interval is wide at n=80. Against B2 specifically the ratio is 0.27, but H1 is defined against the baseline with the lowest WCA (B0).
+- **H2** coverage >= 0.70: **not met** (0.645). **H3** macro-F1 >= 0.75: met (0.831). **H4** strict attribution >= 0.90: **not met** (0.873). **H7** draft check: precision 0.909, recall 0.909 (n=20): met.
+- Stale documentation (DOC_BEHIND): V 10 of 10, B2 9 of 10, B0 0 of 10. B2 is also right on ALIGNED 31 of 31 where V is right 20 of 31 (V abstains). B2 errs on CONFLICTED (3 of 8 right, 5 answered ALIGNED), which is the wrong-confident failure V avoids.
+- Weak spots (per-scenario table in the report): SCN-12 (0.20 correct), SCN-16 (0.00), SCN-17 (0.40). The confusion matrix shows ALIGNED answered INSUFFICIENT 7 times (over-abstaining). Not tuned.
+- Limits: small n, one non-Claude model, agent-drafted gold, dev split only.
 
 ## Amendment 2026-12-22: model run not feasible on the free Groq tier
 The only credential available was a free Groq key (100 requests per model per day, 10 per minute, 8,000 tokens per minute). Two dev questions for system V alone consumed about 62 requests, and the run did not finish in 7 minutes. A full dev run needs thousands of requests, so no dev or held-out run was made. **No [MEASURED] model results exist.** The held-out set stays unfrozen and untouched. A run needs a key with real quota (for example an Anthropic API key); the command is `npm run eval -- --split dev` then `--split heldout`, once.

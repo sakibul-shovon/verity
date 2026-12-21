@@ -3,644 +3,806 @@
   "indexCostMicros": 0,
   "answers": [
     {
-      "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 65071,
-      "failed": true
-    },
-    {
-      "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 65777,
-      "failed": true
+      "value": "100 requests per minute",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:1000"
+      ],
+      "costMicros": 2892,
+      "latencyMs": 1777,
+      "failed": false
+    },
+    {
+      "value": "250 requests per minute",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:1001"
+      ],
+      "costMicros": 2928,
+      "latencyMs": 1902,
+      "failed": false
     },
     {
-      "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 65039,
-      "failed": true
+      "value": "500 requests per minute",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:1002"
+      ],
+      "costMicros": 2926,
+      "latencyMs": 1291,
+      "failed": false
     },
     {
-      "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 65016,
-      "failed": true
+      "value": "1,000 requests per minute",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:1003"
+      ],
+      "costMicros": 2892,
+      "latencyMs": 4218,
+      "failed": false
     },
     {
-      "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 64687,
-      "failed": true
+      "value": "2,000 requests per minute",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:1004"
+      ],
+      "costMicros": 2902,
+      "latencyMs": 5787,
+      "failed": false
     },
     {
-      "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 64565,
-      "failed": true
+      "value": "100 requests per minute",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:1005"
+      ],
+      "costMicros": 2916,
+      "latencyMs": 5393,
+      "failed": false
     },
     {
       "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 65302,
-      "failed": true
+      "status": "CHANGE_IN_PROGRESS",
+      "citations": [
+        "iso:2",
+        "jira:issue:PAY-100"
+      ],
+      "costMicros": 3042,
+      "latencyMs": 6284,
+      "failed": false
     },
     {
       "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 64680,
-      "failed": true
+      "status": "CHANGE_IN_PROGRESS",
+      "citations": [
+        "jira:issue:PAY-100",
+        "cf:page:1006"
+      ],
+      "costMicros": 3144,
+      "latencyMs": 2059,
+      "failed": false
     },
     {
-      "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 64566,
-      "failed": true
+      "value": "500 requests per minute",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:1007"
+      ],
+      "costMicros": 3028,
+      "latencyMs": 8113,
+      "failed": false
     },
     {
       "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 65381,
-      "failed": true
+      "status": "CHANGE_IN_PROGRESS",
+      "citations": [
+        "ref:jira:issue:PAY-101",
+        "ref:cf:page:1007"
+      ],
+      "costMicros": 3186,
+      "latencyMs": 6417,
+      "failed": false
     },
     {
       "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 64808,
-      "failed": true
+      "status": "CHANGE_IN_PROGRESS",
+      "citations": [
+        "cf:page:1008",
+        "jira:issue:PAY-102"
+      ],
+      "costMicros": 3040,
+      "latencyMs": 6724,
+      "failed": false
     },
     {
       "value": null,
       "status": "INSUFFICIENT",
       "citations": [],
       "costMicros": 0,
-      "latencyMs": 64954,
+      "latencyMs": 70224,
       "failed": true
     },
     {
       "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 64367,
-      "failed": true
+      "status": "CHANGE_IN_PROGRESS",
+      "citations": [
+        "[1]",
+        "[4]"
+      ],
+      "costMicros": 3184,
+      "latencyMs": 41223,
+      "failed": false
     },
     {
       "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 65020,
-      "failed": true
+      "status": "CHANGE_IN_PROGRESS",
+      "citations": [
+        "1",
+        "5"
+      ],
+      "costMicros": 3180,
+      "latencyMs": 4189,
+      "failed": false
     },
     {
       "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 64190,
-      "failed": true
+      "status": "CHANGE_IN_PROGRESS",
+      "citations": [
+        "ptr:1",
+        "ptr:4"
+      ],
+      "costMicros": 3196,
+      "latencyMs": 11896,
+      "failed": false
     },
     {
       "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 64810,
-      "failed": true
+      "status": "CHANGE_IN_PROGRESS",
+      "citations": [
+        "jira:issue:PAY-104",
+        "cf:page:1010"
+      ],
+      "costMicros": 3316,
+      "latencyMs": 8969,
+      "failed": false
     },
     {
       "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 64547,
-      "failed": true
+      "status": "DOC_BEHIND",
+      "citations": [
+        "jira:issue:PAY-105",
+        "cf:page:1011"
+      ],
+      "costMicros": 3104,
+      "latencyMs": 7493,
+      "failed": false
     },
     {
       "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 64094,
-      "failed": true
+      "status": "DOC_BEHIND",
+      "citations": [
+        "[1]",
+        "[2]"
+      ],
+      "costMicros": 3008,
+      "latencyMs": 2416,
+      "failed": false
     },
     {
       "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 64819,
-      "failed": true
+      "status": "DOC_BEHIND",
+      "citations": [
+        "jira:issue:PAY-106",
+        "cf:page:1012"
+      ],
+      "costMicros": 3108,
+      "latencyMs": 2659,
+      "failed": false
     },
     {
       "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 64350,
-      "failed": true
+      "status": "DOC_BEHIND",
+      "citations": [
+        "unresolved"
+      ],
+      "costMicros": 2942,
+      "latencyMs": 1706,
+      "failed": false
     },
     {
       "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 64458,
-      "failed": true
+      "status": "DOC_BEHIND",
+      "citations": [
+        "jira:issue:PAY-107",
+        "cf:page:1013"
+      ],
+      "costMicros": 3138,
+      "latencyMs": 1943,
+      "failed": false
     },
     {
       "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 64776,
-      "failed": true
+      "status": "DOC_BEHIND",
+      "citations": [
+        "jsr:issue:PAY-107",
+        "cf:page:1013"
+      ],
+      "costMicros": 3222,
+      "latencyMs": 2120,
+      "failed": false
     },
     {
       "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 65095,
-      "failed": true
+      "status": "DOC_BEHIND",
+      "citations": [
+        "ip:1014",
+        "jira:issue:PAY-108"
+      ],
+      "costMicros": 3234,
+      "latencyMs": 10443,
+      "failed": false
     },
     {
       "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 64545,
-      "failed": true
+      "status": "DOC_BEHIND",
+      "citations": [
+        "[1]",
+        "[3]"
+      ],
+      "costMicros": 3126,
+      "latencyMs": 7592,
+      "failed": false
     },
     {
       "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 64763,
-      "failed": true
+      "status": "DOC_BEHIND",
+      "citations": [
+        "[1]",
+        "[4]"
+      ],
+      "costMicros": 3136,
+      "latencyMs": 1902,
+      "failed": false
     },
     {
-      "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 64880,
-      "failed": true
+      "value": "300 seconds",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:1015"
+      ],
+      "costMicros": 3248,
+      "latencyMs": 37833,
+      "failed": false
     },
     {
       "value": null,
       "status": "INSUFFICIENT",
       "citations": [],
       "costMicros": 0,
-      "latencyMs": 64398,
+      "latencyMs": 67075,
       "failed": true
     },
     {
-      "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 65313,
-      "failed": true
+      "value": "60 days",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:1017"
+      ],
+      "costMicros": 3012,
+      "latencyMs": 15241,
+      "failed": false
     },
     {
-      "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 64766,
-      "failed": true
+      "value": "90 days",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:1018"
+      ],
+      "costMicros": 3006,
+      "latencyMs": 2973,
+      "failed": false
     },
     {
-      "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 65474,
-      "failed": true
+      "value": "90 days",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:1019"
+      ],
+      "costMicros": 2856,
+      "latencyMs": 5361,
+      "failed": false
     },
     {
-      "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 64673,
-      "failed": true
+      "value": "180 days",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:1019"
+      ],
+      "costMicros": 2864,
+      "latencyMs": 1327,
+      "failed": false
     },
     {
-      "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 64363,
-      "failed": true
+      "value": "180 days",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:1020"
+      ],
+      "costMicros": 2866,
+      "latencyMs": 1197,
+      "failed": false
     },
     {
-      "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 64529,
-      "failed": true
+      "value": "365 days",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:1020"
+      ],
+      "costMicros": 2866,
+      "latencyMs": 1059,
+      "failed": false
     },
     {
-      "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 64494,
-      "failed": true
+      "value": "365 days",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:1021"
+      ],
+      "costMicros": 2894,
+      "latencyMs": 4518,
+      "failed": false
     },
     {
-      "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 64583,
-      "failed": true
+      "value": "30 days",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:1021"
+      ],
+      "costMicros": 2886,
+      "latencyMs": 4224,
+      "failed": false
     },
     {
-      "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 64333,
-      "failed": true
+      "value": "60 days",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:1023"
+      ],
+      "costMicros": 2868,
+      "latencyMs": 4252,
+      "failed": false
     },
     {
-      "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 65050,
-      "failed": true
+      "value": "90 days",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:1025"
+      ],
+      "costMicros": 2878,
+      "latencyMs": 503,
+      "failed": false
     },
     {
-      "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 64339,
-      "failed": true
+      "value": "5%",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:1027"
+      ],
+      "costMicros": 2806,
+      "latencyMs": 1729,
+      "failed": false
     },
     {
-      "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 64291,
-      "failed": true
+      "value": "10%",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:1029"
+      ],
+      "costMicros": 2816,
+      "latencyMs": 4695,
+      "failed": false
     },
     {
-      "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 64782,
-      "failed": true
+      "value": "15%",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:1031"
+      ],
+      "costMicros": 2820,
+      "latencyMs": 7001,
+      "failed": false
     },
     {
       "value": null,
       "status": "INSUFFICIENT",
       "citations": [],
-      "costMicros": 0,
-      "latencyMs": 64694,
-      "failed": true
+      "costMicros": 2732,
+      "latencyMs": 2061,
+      "failed": false
     },
     {
       "value": null,
       "status": "INSUFFICIENT",
       "citations": [],
-      "costMicros": 0,
-      "latencyMs": 65116,
-      "failed": true
+      "costMicros": 2742,
+      "latencyMs": 6776,
+      "failed": false
     },
     {
       "value": null,
       "status": "INSUFFICIENT",
       "citations": [],
-      "costMicros": 0,
-      "latencyMs": 65101,
-      "failed": true
+      "costMicros": 2766,
+      "latencyMs": 1290,
+      "failed": false
     },
     {
       "value": null,
       "status": "INSUFFICIENT",
       "citations": [],
-      "costMicros": 0,
-      "latencyMs": 65134,
-      "failed": true
+      "costMicros": 2790,
+      "latencyMs": 37396,
+      "failed": false
     },
     {
       "value": null,
       "status": "INSUFFICIENT",
       "citations": [],
-      "costMicros": 0,
-      "latencyMs": 64839,
-      "failed": true
+      "costMicros": 2784,
+      "latencyMs": 32886,
+      "failed": false
     },
     {
       "value": null,
       "status": "INSUFFICIENT",
       "citations": [],
-      "costMicros": 0,
-      "latencyMs": 65587,
-      "failed": true
+      "costMicros": 2774,
+      "latencyMs": 17037,
+      "failed": false
     },
     {
       "value": null,
       "status": "INSUFFICIENT",
       "citations": [],
-      "costMicros": 0,
-      "latencyMs": 65407,
-      "failed": true
+      "costMicros": 2760,
+      "latencyMs": 5404,
+      "failed": false
     },
     {
       "value": null,
       "status": "INSUFFICIENT",
       "citations": [],
-      "costMicros": 0,
-      "latencyMs": 64813,
-      "failed": true
+      "costMicros": 2756,
+      "latencyMs": 1209,
+      "failed": false
     },
     {
       "value": null,
       "status": "INSUFFICIENT",
       "citations": [],
-      "costMicros": 0,
-      "latencyMs": 65286,
-      "failed": true
+      "costMicros": 2746,
+      "latencyMs": 873,
+      "failed": false
     },
     {
-      "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 64829,
-      "failed": true
+      "value": "10 percent",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:1036"
+      ],
+      "costMicros": 2894,
+      "latencyMs": 2289,
+      "failed": false
     },
     {
-      "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 65105,
-      "failed": true
+      "value": "25 megabytes",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:1037"
+      ],
+      "costMicros": 2890,
+      "latencyMs": 4586,
+      "failed": false
     },
     {
-      "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 64756,
-      "failed": true
+      "value": "50 megabytes",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:1038"
+      ],
+      "costMicros": 2988,
+      "latencyMs": 1169,
+      "failed": false
     },
     {
-      "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 64764,
-      "failed": true
+      "value": "1 megabytes",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:1039"
+      ],
+      "costMicros": 2976,
+      "latencyMs": 907,
+      "failed": false
     },
     {
-      "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 64867,
-      "failed": true
+      "value": "5 megabytes",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:1040"
+      ],
+      "costMicros": 2880,
+      "latencyMs": 5087,
+      "failed": false
     },
     {
-      "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 65082,
-      "failed": true
+      "value": "10 MB",
+      "status": "ALIGNED",
+      "citations": [
+        "ref:jira:issue:PAY-113",
+        "ref:cf:page:1041"
+      ],
+      "costMicros": 3126,
+      "latencyMs": 7060,
+      "failed": false
     },
     {
-      "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 65316,
-      "failed": true
+      "value": "25 MB",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:1042",
+        "jira:issue:PAY-114"
+      ],
+      "costMicros": 3096,
+      "latencyMs": 1578,
+      "failed": false
     },
     {
-      "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 65261,
-      "failed": true
+      "value": "50 MB",
+      "status": "ALIGNED",
+      "citations": [
+        "[1]",
+        "[2]"
+      ],
+      "costMicros": 2988,
+      "latencyMs": 781,
+      "failed": false
     },
     {
-      "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 64440,
-      "failed": true
+      "value": "1 MB",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:1044",
+        "jira:issue:PAY-116"
+      ],
+      "costMicros": 3078,
+      "latencyMs": 5588,
+      "failed": false
     },
     {
       "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 64220,
-      "failed": true
+      "status": "CHANGE_IN_PROGRESS",
+      "citations": [
+        "[2]",
+        "[4]"
+      ],
+      "costMicros": 2986,
+      "latencyMs": 3549,
+      "failed": false
     },
     {
       "value": null,
       "status": "INSUFFICIENT",
       "citations": [],
       "costMicros": 0,
-      "latencyMs": 64416,
+      "latencyMs": 66679,
       "failed": true
     },
     {
       "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 65098,
-      "failed": true
+      "status": "CHANGE_IN_PROGRESS",
+      "citations": [
+        "journals:jira:issue:PAY-118",
+        "cf:page:1046"
+      ],
+      "costMicros": 3274,
+      "latencyMs": 2219,
+      "failed": false
     },
     {
       "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 64428,
-      "failed": true
+      "status": "CHANGE_IN_PROGRESS",
+      "citations": [
+        "1",
+        "4"
+      ],
+      "costMicros": 3124,
+      "latencyMs": 67535,
+      "failed": false
     },
     {
       "value": null,
       "status": "INSUFFICIENT",
       "citations": [],
       "costMicros": 0,
-      "latencyMs": 64329,
+      "latencyMs": 66118,
       "failed": true
     },
     {
       "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 64896,
-      "failed": true
+      "status": "CHANGE_IN_PROGRESS",
+      "citations": [
+        "1",
+        "3"
+      ],
+      "costMicros": 3144,
+      "latencyMs": 8873,
+      "failed": false
     },
     {
-      "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 65131,
-      "failed": true
+      "value": "30 minutes",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:1048"
+      ],
+      "costMicros": 2848,
+      "latencyMs": 927,
+      "failed": false
     },
     {
-      "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 65481,
-      "failed": true
+      "value": "60 minutes",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:1049"
+      ],
+      "costMicros": 2856,
+      "latencyMs": 4557,
+      "failed": false
     },
     {
-      "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 65124,
-      "failed": true
+      "value": "5 minutes",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:1050"
+      ],
+      "costMicros": 2876,
+      "latencyMs": 5603,
+      "failed": false
     },
     {
-      "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 65088,
-      "failed": true
+      "value": "10 minutes",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:1051"
+      ],
+      "costMicros": 2894,
+      "latencyMs": 2288,
+      "failed": false
     },
     {
-      "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 64383,
-      "failed": true
+      "value": "15 minutes",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:1052"
+      ],
+      "costMicros": 2902,
+      "latencyMs": 1535,
+      "failed": false
     },
     {
-      "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 65034,
-      "failed": true
+      "value": "$2,500",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:1053"
+      ],
+      "costMicros": 3042,
+      "latencyMs": 5336,
+      "failed": false
     },
     {
-      "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 64749,
-      "failed": true
+      "value": "$5,000",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:1054"
+      ],
+      "costMicros": 3200,
+      "latencyMs": 5207,
+      "failed": false
     },
     {
-      "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 64670,
-      "failed": true
+      "value": "$10,000",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:1055"
+      ],
+      "costMicros": 3208,
+      "latencyMs": 6129,
+      "failed": false
     },
     {
-      "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 65101,
-      "failed": true
+      "value": "$500",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:1056"
+      ],
+      "costMicros": 2876,
+      "latencyMs": 4970,
+      "failed": false
     },
     {
-      "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 64669,
-      "failed": true
+      "value": "$1,000",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:1057"
+      ],
+      "costMicros": 2974,
+      "latencyMs": 4472,
+      "failed": false
     },
     {
-      "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 65016,
-      "failed": true
+      "value": "$2,500",
+      "status": "ALIGNED",
+      "citations": [
+        "ref:cf:page:1058"
+      ],
+      "costMicros": 3138,
+      "latencyMs": 2871,
+      "failed": false
     },
     {
-      "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 64830,
-      "failed": true
+      "value": "$5,000",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:1059"
+      ],
+      "costMicros": 3180,
+      "latencyMs": 2467,
+      "failed": false
     },
     {
       "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 64740,
-      "failed": true
+      "status": "CHANGE_IN_PROGRESS",
+      "citations": [
+        "1",
+        "3"
+      ],
+      "costMicros": 2998,
+      "latencyMs": 4186,
+      "failed": false
     },
     {
       "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 64544,
-      "failed": true
+      "status": "CONFLICTED",
+      "citations": [
+        "cf:page:1061",
+        "jira:issue:PAY-123"
+      ],
+      "costMicros": 3306,
+      "latencyMs": 1908,
+      "failed": false
     },
     {
       "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 64580,
-      "failed": true
+      "status": "CONFLICTED",
+      "citations": [
+        "cf:page:1062",
+        "jira:issue:PAY-124"
+      ],
+      "costMicros": 3302,
+      "latencyMs": 21602,
+      "failed": false
     },
     {
       "value": null,
-      "status": "INSUFFICIENT",
-      "citations": [],
-      "costMicros": 0,
-      "latencyMs": 64682,
-      "failed": true
+      "status": "CONFLICTED",
+      "citations": [
+        "cf:page:1063",
+        "jira:issue:PAY-125"
+      ],
+      "costMicros": 3302,
+      "latencyMs": 22990,
+      "failed": false
     }
   ],
   "drafts": []

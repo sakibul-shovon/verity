@@ -114,7 +114,16 @@ const outDir = `${root}/packages/eval/results/${date}-${split}${limit === undefi
 mkdirSync(outDir, { recursive: true });
 
 const runs: SystemRun[] = [];
+const reuse = opt('reuse', '')
+  .split(',')
+  .filter((x) => x !== '');
 for (const name of wanted) {
+  if (reuse.includes(name)) {
+    const prior = JSON.parse(readFileSync(`${outDir}/raw-${name}.json`, 'utf8')) as SystemRun;
+    console.log(`reusing raw-${name}.json from an earlier run`);
+    runs.push(prior);
+    continue;
+  }
   const make = factories[name];
   if (make === undefined) throw new Error(`unknown system ${name}`);
   console.log(`running ${name} on ${split} (${String(limit ?? ds.questions.length)} questions)`);
