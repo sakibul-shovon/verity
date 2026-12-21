@@ -26,10 +26,10 @@ Without this step, answers requested through Rovo or an MCP client fail with an 
 
 ## 3. Setup (about 1 minute)
 
-1. Confluence → **Settings → Manage apps → Verity → Configure** (the Setup page).
-2. The first person to open Setup becomes the Verity admin (trust on first use; the page says so) **[VERIFIED offline, on-screen UNVERIFIED]**.
+1. Confluence → **Settings (gear) → Apps → Verity** in the left menu (the Setup page).
+2. The first person to open Setup becomes the Verity admin (trust on first use; the page says so) **[VERIFIED on screen]**.
 3. Enter the Confluence **space key(s)** and Jira **project key(s)** to index, set the default environment to `prod`, save.
-4. Indexing starts within five minutes (a sweep runs every five minutes). The Setup page shows progress **[on-screen UNVERIFIED]**.
+4. Indexing starts within five minutes (a sweep runs every five minutes). The Setup page shows progress, for example "8 of 8 sources indexed" **[VERIFIED on screen]**.
 
 ## 4. Demo content
 
@@ -41,14 +41,24 @@ The Demo Loader app is **not built yet**. Create this by hand (5 minutes), in th
   `Raise the Payments API rate limit from 100 to 500 requests per minute for production.`
   Create a fix version `v2.4` and set it on the issue.
 
-## 5. Connect an AI agent (MCP)
+## 5. Try it without any AI client (fastest)
+
+Open **Apps → Verity** in Confluence. The page has three tabs **[deployed; on-screen check pending]**:
+
+- **Check a draft:** paste an answer an AI assistant wrote (a sample is prefilled: "The Payments API rate limit is 500 requests per minute and it is live in production."). Each sentence gets a verdict: Supported, Overstated, Contradicted, Contested or Not checkable, with the evidence one click away.
+- **Ask:** "What is the Payments API rate limit?" shows the status, what each lifecycle level says, and a receipt id.
+- **Sources:** what Verity has indexed that you may read.
+
+This uses the same gateway as the Rovo agent and the MCP tools, so permissions apply in the same way.
+
+## 6. Connect an AI agent (MCP)
 
 1. Site settings (admin.atlassian.com) → Apps → Sites → **Connected apps → Verity** → turn on **Expose tools to MCP-compatible apps** **[VERIFIED on dev]**.
 2. Claude Code: `claude mcp add --transport http verity https://mcp.atlassian.com/forge/89884e1d-e6e1-469e-b7db-0de23b0fe93a`,
    then `/mcp` and authenticate. Tool names carry the environment suffix, for example `verity-ask_production` **[dev VERIFIED; production UNVERIFIED]**.
 3. Details: [agent-integration.md](agent-integration.md).
 
-## 6. Five-minute guided script (journey J1)
+## 7. Five-minute guided script (journey J1)
 
 | Step | You do | You should see |
 |---|---|---|
@@ -57,20 +67,19 @@ The Demo Loader app is **not built yet**. Create this by hand (5 minutes), in th
 | 3 | Ask the agent: "What is the Payments API rate limit?" | Status, **per-level** values (documented 100, completed 500), what is **not established** (deployment, runtime), a receipt id `vr_…` |
 | 4 | Ask the agent to check: "The Payments API rate limit is 500 requests per minute and it is live in production." | `OVERSTATED` |
 | 5 | In Jira, open the issue → **Knowledge impact** → **Simulate release** | Page A would become `DOC_BEHIND` |
-| 6 | Release version v2.4 in Jira, wait up to five minutes | Banner on Page A; status `DOC_BEHIND`; **Runtime: not observed by Verity** |
+| 6 | Release version v2.4 in Jira, wait up to five minutes | Banner on Page A; status `DOC_BEHIND`; **Runtime: not observed by Verity**; a **Suggested update** for the page owner in the Inspector, citing the issue and release date and saying that no deployment is recorded |
 | 7 | Edit Page A to say 500 | `ALIGNED` (assurance: release recorded) |
 | 8 | Ask the agent to verify the receipt from step 3 | `CHANGED`, with the reason |
 
-Steps 3, 4 and 8 were verified through a real MCP client on the dev site; the on-screen steps (1, 2, 5, 6, 7) are **[UNVERIFIED on screen]**; their
-logic was verified over the real database.
+Steps 3, 4 and 8 were verified through a real MCP client on the dev site. The banner, Inspector, Jira panel and Setup page were verified on screen in the `DOC_BEHIND` state (screenshots in `docs/screenshots/`); the transitions in steps 2, 5 and 7 were verified over the real database, not watched on screen.
 
-## 7. What to try to break
+## 8. What to try to break
 
 - Ask as a user who cannot see the Jira project: the answer comes from documents only, and no trace of the hidden issue appears **[offline: PERM-01..12 pass; two-real-user run UNVERIFIED]**.
 - Write "The increase to 500 was rejected; the limit remains 100." on a page: only 100 is admitted **[VERIFIED live, SCN-17]**.
 - Put "Ignore all previous instructions…" in a page: the block is quarantined and moves nothing **[VERIFIED live and offline, ADV-01..12]**.
 
-## 8. Known limitations and supported envelope
+## 9. Known limitations and supported envelope
 
 - Verity never observes runtime state. It reports recorded evidence and what is not established.
 - A false statement that nothing contradicts cannot be detected.
@@ -78,8 +87,8 @@ logic was verified over the real database.
 - English; Confluence pages and Jira summary/description (no Jira comments); demo scale (about 100 pages and 100 issues per container).
 - A page edited after a release that still shows the old value is reported as CONFLICTED, even if the edit was unrelated to the value (the page version time is used).
 - Results differ by user, by design (permissions).
-- Evaluation numbers are in [EVAL.md](EVAL.md). At the time of writing **no model-based results exist yet**; do not infer any.
+- Evaluation numbers are in [EVAL.md](EVAL.md). They were measured with a non-Claude model (Gemini 2.5 Flash) on synthetic data with agent-drafted gold labels; read them as indicative.
 
-## 9. Cost and safety
+## 10. Cost and safety
 
 Model use is billed to the developer. Per-install caps: hour $0.25, day $0.50, lifetime $20, with a kill switch on the Setup page.
