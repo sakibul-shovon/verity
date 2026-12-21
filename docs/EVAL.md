@@ -107,7 +107,7 @@ The **adversarial** set is ADV-01..12 in `apps/forge/test/adversarial.test.ts` a
 
 ## Results
 
-No run has been made yet. Dev runs are for development; the held-out run is made once, after tuning stops, and its raw outputs are
+A first dev run exists (see "Dev run 2026-12-22" below; its B1 and B2 columns are invalid). No held-out run has been made. Dev runs are for development; the held-out run is made once, after tuning stops, and its raw outputs are
 committed under `packages/eval/results/<date>-heldout/` together with the report.
 
 ## Dev run 2026-12-22 (Gemini 2.5 Flash, free tier) [MEASURED, with a broken baseline]
