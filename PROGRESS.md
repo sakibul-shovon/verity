@@ -204,8 +204,8 @@ Target dates (Bangladesh time):
 - [ ] Full adversarial / permission / authz / reliability / cost suites green
 - [ ] Demo Loader app (separate, write scopes) [P1] or pre-seeded demo site
 - [x] README, `docs/JUDGES.md`, `docs/THREAT_MODEL.md`, `docs/agent-integration.md`, `docs/demo-script.md`, `docs/devpost.md` drafted (unverified items are labelled; placeholders for links and results)
-- [ ] `forge lint` clean; `forge eligibility` recorded; lint-manifest green
-- [ ] Production deploy; Distribution → Sharing; install on fresh site #1 → all §27 criteria for the chosen Gate 0 path
+- [x] `forge lint` clean; `forge eligibility` eligible (development 3.9.0, production 2.0.0); lint-manifest green
+- [~] Production deployed (verity-main 2.0.0, eligible, 2026-12-22). Not yet done: Distribution → Sharing (console, human); not installed on any site; install on fresh site #1 → all §27 criteria for the chosen Gate 0 path
 - [ ] Feature freeze
 
 **Exit criteria:** C3: acceptance criteria pass on a fresh site.

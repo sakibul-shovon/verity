@@ -224,3 +224,6 @@ Phase 02 can start in parallel in a separate worktree.
 
 ## 2026-12-22 — Phase 07 verified on screen
 Screenshots in `docs/screenshots/` (taken by the user's browser session): page banner + byline, Claim Inspector (all six levels, "Runtime: Not observed by Verity", missing evidence, Hide/Suppress), Jira "Knowledge impact" panel (Doc behind, Done yes, Released yes, linked docs), Setup (admin, 8 of 8 sources indexed, budget 22%). The duplicate banner came from the old `verity-dev` harness app; it was uninstalled. Observed: documented evidence shows "time unknown" because those pages were indexed before the page-time change and `not_newer` skips them; editing the demo page would change the demo outcome, so it was left alone. Not seen on screen: empty, no-permission and budget-paused states; Rovo chat.
+
+## 2026-12-22 — production deploy
+`forge deploy -e production` succeeded: verity-main production version 2.0.0, eligible for Runs on Atlassian. It is **not installed on any site** (installing it on shovonhackathon beside the development install would double-index). Next human steps: Developer console → Distribution → enable sharing and copy the install link; a fresh site is needed for the install test (UNVERIFIED until done). Held-out eval started the same day; results are recorded in docs/EVAL.md only when the run finishes.
