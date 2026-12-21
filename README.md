@@ -67,3 +67,8 @@ git config commit.template .gitmessage
 ```
 
 Then follow `AGENTS.md §1`.
+
+## License and app notices
+
+Source code: [Apache License 2.0](LICENSE), as specified in PLAN section 27. Dependencies retain their own licenses.
+The prototype [privacy notice](docs/PRIVACY.md) and [terms](docs/TERMS.md) describe its data processing, limits and support contact.
