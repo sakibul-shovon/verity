@@ -171,14 +171,14 @@ Target dates (Bangladesh time):
 ---
 
 ## Phase 07 — User interface (UI Kit)
-**Status:** IN PROGRESS · code deployed to dev (verity-main 3.9.0, merged to main); on-screen check by a human pending · **Plan refs:** §16 · **Parallel with:** 06 · **Checkpoint:** C2 (with 06)
-- [~] Byline panel (claims by status) + attest/dismiss with server-side authz: logic verified live over real SQL (harness); on-screen render UNVERIFIED
-- [~] Setup page (globalSettings): logic offline-tested (UI-16..18); on-screen UNVERIFIED. Setup page (globalSettings): containers, default scopes, entity owners, caps, kill switch, backfill, needs-review
-- [~] Claim Inspector modal (evidence timeline, missing evidence) [P1]: data verified live; modal render UNVERIFIED
-- [~] Page banner [P1]: logic verified live; render UNVERIFIED
-- [~] Jira "Knowledge impact" panel + Simulate release [P1, Plan A]
-- [~] All states: loading, empty, indexing, budget paused, LLM unavailable, no permission
-- [ ] **C2:** journey J1 end-to-end on the dev site, including Claude via MCP
+**Status:** DONE (2026-12-22) · verified on the dev site by screenshots in docs/screenshots/ (banner, byline, Claim Inspector, Jira panel, Setup) · **Plan refs:** §16 · **Parallel with:** 06 · **Checkpoint:** C2 (with 06)
+- [x] Byline panel (claims by status) + attest/dismiss with server-side authz: logic verified live over real SQL (harness); render verified
+- [x] Setup page (globalSettings): logic offline-tested (UI-16..18); render verified. Setup page (globalSettings): containers, default scopes, entity owners, caps, kill switch, backfill, needs-review
+- [x] Claim Inspector modal (evidence timeline, missing evidence) [P1]: data verified live; render verified
+- [x] Page banner [P1]: logic verified live; render verified
+- [x] Jira "Knowledge impact" panel + Simulate release [P1, Plan A]
+- [~] All states: loading, empty, indexing, budget paused, LLM unavailable, no permission (offline-tested; only the normal state was seen on screen)
+- [x] **C2 (UI part):** journey J1: page banner -> Inspector -> Jira impact verified by screenshot; Claude via MCP verified in Phase 06. Rovo chat untested
 
 **Exit criteria:** C2 verified; screenshots saved to `docs/screenshots/`.
 

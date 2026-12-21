@@ -221,3 +221,6 @@ Phase 02 can start in parallel in a separate worktree.
 - Reviewed phase 07 UI code (resolvers resolve the principal, check visibility first, authorize writes on the server; no protected file changed). Merged 07, 08, 09 into `main` (5b192eb), `npm run check` green (295 tests).
 - Deployed `verity-main` 3.9.0 to development; `forge lint` clean; eligible for Runs on Atlassian. On-screen render of the UI is still UNVERIFIED (needs a human with a browser).
 - Eval: free Groq quota cannot carry a run (see the amendment in `docs/EVAL.md`). No measured results exist; the submission must not claim any.
+
+## 2026-12-22 — Phase 07 verified on screen
+Screenshots in `docs/screenshots/` (taken by the user's browser session): page banner + byline, Claim Inspector (all six levels, "Runtime: Not observed by Verity", missing evidence, Hide/Suppress), Jira "Knowledge impact" panel (Doc behind, Done yes, Released yes, linked docs), Setup (admin, 8 of 8 sources indexed, budget 22%). The duplicate banner came from the old `verity-dev` harness app; it was uninstalled. Observed: documented evidence shows "time unknown" because those pages were indexed before the page-time change and `not_newer` skips them; editing the demo page would change the demo outcome, so it was left alone. Not seen on screen: empty, no-permission and budget-paused states; Rovo chat.
