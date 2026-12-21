@@ -178,7 +178,7 @@ Target dates (Bangladesh time):
 - [x] Page banner [P1]: logic verified live; render verified
 - [x] Jira "Knowledge impact" panel + Simulate release [P1, Plan A]
 - [~] All states: loading, empty, indexing, budget paused, LLM unavailable, no permission (offline-tested; only the normal state was seen on screen)
-- [x] **C2 (UI part):** journey J1: page banner -> Inspector -> Jira impact verified by screenshot; Claude via MCP verified in Phase 06. Rovo chat untested
+- [x] **C2 (UI part):** journey J1: page banner -> Inspector -> Jira impact verified by screenshot; Claude via MCP verified in Phase 06; Verity page Ask and Check a draft verified (22 Dec). Rovo chat untestable on this site (Rovo not available)
 
 **Exit criteria:** C2 verified; screenshots saved to `docs/screenshots/`.
 

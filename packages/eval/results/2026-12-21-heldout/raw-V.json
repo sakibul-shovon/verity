@@ -1,0 +1,1467 @@
+{
+  "name": "V",
+  "indexCostMicros": 119206,
+  "answers": [
+    {
+      "value": "60 requests per minute",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:5000"
+      ],
+      "costMicros": 0,
+      "latencyMs": 13,
+      "failed": false
+    },
+    {
+      "value": "120 requests per minute",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:5001"
+      ],
+      "costMicros": 274,
+      "latencyMs": 1167,
+      "failed": false
+    },
+    {
+      "value": "300 requests per minute",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:5002"
+      ],
+      "costMicros": 0,
+      "latencyMs": 8,
+      "failed": false
+    },
+    {
+      "value": "600 requests per minute",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:5003"
+      ],
+      "costMicros": 0,
+      "latencyMs": 6,
+      "failed": false
+    },
+    {
+      "value": "900 requests per minute",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:5004"
+      ],
+      "costMicros": 1083,
+      "latencyMs": 2565,
+      "failed": false
+    },
+    {
+      "value": "60 requests per minute",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:5005"
+      ],
+      "costMicros": 0,
+      "latencyMs": 1,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "CHANGE_IN_PROGRESS",
+      "citations": [
+        "cf:page:5006",
+        "jira:issue:IDP-500"
+      ],
+      "costMicros": 0,
+      "latencyMs": 3,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "CHANGE_IN_PROGRESS",
+      "citations": [
+        "cf:page:5006",
+        "jira:issue:IDP-500"
+      ],
+      "costMicros": 0,
+      "latencyMs": 2,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "CHANGE_IN_PROGRESS",
+      "citations": [
+        "cf:page:5007",
+        "jira:issue:IDP-501"
+      ],
+      "costMicros": 0,
+      "latencyMs": 3,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "CHANGE_IN_PROGRESS",
+      "citations": [
+        "cf:page:5007",
+        "jira:issue:IDP-501"
+      ],
+      "costMicros": 0,
+      "latencyMs": 2,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "CHANGE_IN_PROGRESS",
+      "citations": [
+        "cf:page:5008",
+        "jira:issue:IDP-502"
+      ],
+      "costMicros": 542,
+      "latencyMs": 1352,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "CHANGE_IN_PROGRESS",
+      "citations": [
+        "cf:page:5008",
+        "jira:issue:IDP-502"
+      ],
+      "costMicros": 0,
+      "latencyMs": 3,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "CHANGE_IN_PROGRESS",
+      "citations": [
+        "cf:page:5009",
+        "jira:issue:IDP-503"
+      ],
+      "costMicros": 0,
+      "latencyMs": 4,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "CHANGE_IN_PROGRESS",
+      "citations": [
+        "cf:page:5009",
+        "jira:issue:IDP-503"
+      ],
+      "costMicros": 0,
+      "latencyMs": 2,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "DOC_BEHIND",
+      "citations": [
+        "cf:page:5010",
+        "jira:issue:IDP-504"
+      ],
+      "costMicros": 0,
+      "latencyMs": 3,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "DOC_BEHIND",
+      "citations": [
+        "cf:page:5010",
+        "jira:issue:IDP-504"
+      ],
+      "costMicros": 0,
+      "latencyMs": 3,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "DOC_BEHIND",
+      "citations": [
+        "cf:page:5011",
+        "jira:issue:IDP-505"
+      ],
+      "costMicros": 0,
+      "latencyMs": 2,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "DOC_BEHIND",
+      "citations": [
+        "cf:page:5011",
+        "jira:issue:IDP-505"
+      ],
+      "costMicros": 0,
+      "latencyMs": 5,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "DOC_BEHIND",
+      "citations": [
+        "cf:page:5012",
+        "jira:issue:IDP-506"
+      ],
+      "costMicros": 0,
+      "latencyMs": 3,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "DOC_BEHIND",
+      "citations": [
+        "cf:page:5012",
+        "jira:issue:IDP-506"
+      ],
+      "costMicros": 0,
+      "latencyMs": 2,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "DOC_BEHIND",
+      "citations": [
+        "cf:page:5013",
+        "jira:issue:IDP-507"
+      ],
+      "costMicros": 0,
+      "latencyMs": 2,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "DOC_BEHIND",
+      "citations": [
+        "cf:page:5013",
+        "jira:issue:IDP-507"
+      ],
+      "costMicros": 0,
+      "latencyMs": 2,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "CHANGE_IN_PROGRESS",
+      "citations": [
+        "cf:page:5014",
+        "jira:issue:IDP-508"
+      ],
+      "costMicros": 0,
+      "latencyMs": 2,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "INSUFFICIENT",
+      "citations": [
+        "jira:issue:IDP-509"
+      ],
+      "costMicros": 535,
+      "latencyMs": 553,
+      "failed": false
+    },
+    {
+      "value": "45 minutes",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:5018"
+      ],
+      "costMicros": 1389,
+      "latencyMs": 2586,
+      "failed": false
+    },
+    {
+      "value": "90 minutes",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:5018"
+      ],
+      "costMicros": 0,
+      "latencyMs": 2,
+      "failed": false
+    },
+    {
+      "value": "20 minutes",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:5017"
+      ],
+      "costMicros": 541,
+      "latencyMs": 830,
+      "failed": false
+    },
+    {
+      "value": "45 minutes",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:5017"
+      ],
+      "costMicros": 534,
+      "latencyMs": 1189,
+      "failed": false
+    },
+    {
+      "value": "45 minutes",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:5018"
+      ],
+      "costMicros": 0,
+      "latencyMs": 2,
+      "failed": false
+    },
+    {
+      "value": "90 minutes",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:5018"
+      ],
+      "costMicros": 0,
+      "latencyMs": 2,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "CONFLICTED",
+      "citations": [
+        "cf:page:5019",
+        "cf:page:5020"
+      ],
+      "costMicros": 0,
+      "latencyMs": 2,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "CONFLICTED",
+      "citations": [
+        "cf:page:5021",
+        "cf:page:5022"
+      ],
+      "costMicros": 0,
+      "latencyMs": 3,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "CONFLICTED",
+      "citations": [
+        "cf:page:5023",
+        "cf:page:5024"
+      ],
+      "costMicros": 0,
+      "latencyMs": 2,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "CONFLICTED",
+      "citations": [
+        "cf:page:5025",
+        "cf:page:5026"
+      ],
+      "costMicros": 1271,
+      "latencyMs": 1934,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "INSUFFICIENT",
+      "citations": [],
+      "costMicros": 525,
+      "latencyMs": 591,
+      "failed": false
+    },
+    {
+      "value": "180 days",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:5028"
+      ],
+      "costMicros": 0,
+      "latencyMs": 2,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "INSUFFICIENT",
+      "citations": [],
+      "costMicros": 417,
+      "latencyMs": 533,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "INSUFFICIENT",
+      "citations": [],
+      "costMicros": 0,
+      "latencyMs": 1,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "INSUFFICIENT",
+      "citations": [],
+      "costMicros": 0,
+      "latencyMs": 1,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "CHANGE_IN_PROGRESS",
+      "citations": [
+        "cf:page:5008",
+        "jira:issue:IDP-502"
+      ],
+      "costMicros": 0,
+      "latencyMs": 2,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "CONFLICTED",
+      "citations": [
+        "cf:page:5018"
+      ],
+      "costMicros": 0,
+      "latencyMs": 1,
+      "failed": false
+    },
+    {
+      "value": "60 days",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:5030"
+      ],
+      "costMicros": 0,
+      "latencyMs": 2,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "INSUFFICIENT",
+      "citations": [],
+      "costMicros": 689,
+      "latencyMs": 5120,
+      "failed": false
+    },
+    {
+      "value": "730 days",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:5032"
+      ],
+      "costMicros": 0,
+      "latencyMs": 2,
+      "failed": false
+    },
+    {
+      "value": "1,095 days",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:5033"
+      ],
+      "costMicros": 761,
+      "latencyMs": 65282,
+      "failed": false
+    },
+    {
+      "value": "90 days",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:5034"
+      ],
+      "costMicros": 0,
+      "latencyMs": 2,
+      "failed": false
+    },
+    {
+      "value": "180 days",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:5035"
+      ],
+      "costMicros": 0,
+      "latencyMs": 2,
+      "failed": false
+    },
+    {
+      "value": "365 days",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:5036"
+      ],
+      "costMicros": 766,
+      "latencyMs": 65973,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "CHANGE_IN_PROGRESS",
+      "citations": [
+        "cf:page:5037",
+        "jira:issue:IDP-513"
+      ],
+      "costMicros": 0,
+      "latencyMs": 3,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "CHANGE_IN_PROGRESS",
+      "citations": [
+        "cf:page:5037",
+        "jira:issue:IDP-513"
+      ],
+      "costMicros": 0,
+      "latencyMs": 2,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "CHANGE_IN_PROGRESS",
+      "citations": [
+        "jira:issue:IDP-514"
+      ],
+      "costMicros": 0,
+      "latencyMs": 2,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "CHANGE_IN_PROGRESS",
+      "citations": [
+        "jira:issue:IDP-514"
+      ],
+      "costMicros": 0,
+      "latencyMs": 2,
+      "failed": false
+    },
+    {
+      "value": "10 minutes",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:5039"
+      ],
+      "costMicros": 2449,
+      "latencyMs": 66974,
+      "failed": false
+    },
+    {
+      "value": "10 minutes",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:5039"
+      ],
+      "costMicros": 554,
+      "latencyMs": 1622,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "CHANGE_IN_PROGRESS",
+      "citations": [
+        "cf:page:5040"
+      ],
+      "costMicros": 550,
+      "latencyMs": 1018,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "CHANGE_IN_PROGRESS",
+      "citations": [
+        "cf:page:5041"
+      ],
+      "costMicros": 552,
+      "latencyMs": 1121,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "CHANGE_IN_PROGRESS",
+      "citations": [
+        "cf:page:5042"
+      ],
+      "costMicros": 0,
+      "latencyMs": 1,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "CHANGE_IN_PROGRESS",
+      "citations": [
+        "cf:page:5043"
+      ],
+      "costMicros": 552,
+      "latencyMs": 2520,
+      "failed": false
+    },
+    {
+      "value": "10 minutes",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:5044"
+      ],
+      "costMicros": 552,
+      "latencyMs": 2042,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "INSUFFICIENT",
+      "citations": [],
+      "costMicros": 488,
+      "latencyMs": 815,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "INSUFFICIENT",
+      "citations": [],
+      "costMicros": 1194,
+      "latencyMs": 4049,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "UNRESOLVED_SCOPE",
+      "citations": [
+        "cf:page:5050",
+        "jira:issue:IDP-518"
+      ],
+      "costMicros": 0,
+      "latencyMs": 2,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "UNRESOLVED_SCOPE",
+      "citations": [
+        "cf:page:5048",
+        "jira:issue:IDP-516"
+      ],
+      "costMicros": 0,
+      "latencyMs": 2,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "UNRESOLVED_SCOPE",
+      "citations": [
+        "cf:page:5049",
+        "jira:issue:IDP-517"
+      ],
+      "costMicros": 0,
+      "latencyMs": 2,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "UNRESOLVED_SCOPE",
+      "citations": [
+        "cf:page:5050",
+        "jira:issue:IDP-518"
+      ],
+      "costMicros": 0,
+      "latencyMs": 1,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "UNRESOLVED_SCOPE",
+      "citations": [
+        "cf:page:5051",
+        "jira:issue:IDP-519"
+      ],
+      "costMicros": 0,
+      "latencyMs": 2,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "CONFLICTED",
+      "citations": [
+        "cf:page:5052",
+        "jira:issue:IDP-520"
+      ],
+      "costMicros": 0,
+      "latencyMs": 1,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "CONFLICTED",
+      "citations": [
+        "cf:page:5053",
+        "jira:issue:IDP-521"
+      ],
+      "costMicros": 0,
+      "latencyMs": 3,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "CONFLICTED",
+      "citations": [
+        "cf:page:5054",
+        "jira:issue:IDP-522"
+      ],
+      "costMicros": 0,
+      "latencyMs": 2,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "CONFLICTED",
+      "citations": [
+        "cf:page:5055",
+        "jira:issue:IDP-523"
+      ],
+      "costMicros": 0,
+      "latencyMs": 2,
+      "failed": false
+    },
+    {
+      "value": "$250",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:5056"
+      ],
+      "costMicros": 0,
+      "latencyMs": 1,
+      "failed": false
+    },
+    {
+      "value": "$500",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:5057"
+      ],
+      "costMicros": 2149,
+      "latencyMs": 5649,
+      "failed": false
+    },
+    {
+      "value": "$1,000",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:5058"
+      ],
+      "costMicros": 266,
+      "latencyMs": 580,
+      "failed": false
+    },
+    {
+      "value": "$2,500",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:5059"
+      ],
+      "costMicros": 0,
+      "latencyMs": 3,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "INSUFFICIENT",
+      "citations": [],
+      "costMicros": 207,
+      "latencyMs": 971,
+      "failed": false
+    },
+    {
+      "value": "$250",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:5061"
+      ],
+      "costMicros": 0,
+      "latencyMs": 2,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "CHANGE_IN_PROGRESS",
+      "citations": [
+        "cf:page:5062",
+        "jira:issue:HRX-524"
+      ],
+      "costMicros": 0,
+      "latencyMs": 3,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "CHANGE_IN_PROGRESS",
+      "citations": [
+        "cf:page:5062",
+        "jira:issue:HRX-524"
+      ],
+      "costMicros": 505,
+      "latencyMs": 1238,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "CHANGE_IN_PROGRESS",
+      "citations": [
+        "jira:issue:HRX-525"
+      ],
+      "costMicros": 608,
+      "latencyMs": 855,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "CHANGE_IN_PROGRESS",
+      "citations": [
+        "jira:issue:HRX-525"
+      ],
+      "costMicros": 1442,
+      "latencyMs": 65805,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "CHANGE_IN_PROGRESS",
+      "citations": [
+        "cf:page:5064",
+        "jira:issue:HRX-526"
+      ],
+      "costMicros": 0,
+      "latencyMs": 2,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "CHANGE_IN_PROGRESS",
+      "citations": [
+        "cf:page:5064",
+        "jira:issue:HRX-526"
+      ],
+      "costMicros": 291,
+      "latencyMs": 677,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "DOC_BEHIND",
+      "citations": [
+        "cf:page:5065",
+        "jira:issue:HRX-527"
+      ],
+      "costMicros": 0,
+      "latencyMs": 2,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "DOC_BEHIND",
+      "citations": [
+        "cf:page:5065",
+        "jira:issue:HRX-527"
+      ],
+      "costMicros": 0,
+      "latencyMs": 3,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "CHANGE_IN_PROGRESS",
+      "citations": [
+        "jira:issue:HRX-528"
+      ],
+      "costMicros": 0,
+      "latencyMs": 2,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "CHANGE_IN_PROGRESS",
+      "citations": [
+        "jira:issue:HRX-528"
+      ],
+      "costMicros": 536,
+      "latencyMs": 855,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "DOC_BEHIND",
+      "citations": [
+        "cf:page:5067",
+        "jira:issue:HRX-529"
+      ],
+      "costMicros": 0,
+      "latencyMs": 2,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "DOC_BEHIND",
+      "citations": [
+        "cf:page:5067",
+        "jira:issue:HRX-529"
+      ],
+      "costMicros": 844,
+      "latencyMs": 65386,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "CHANGE_IN_PROGRESS",
+      "citations": [
+        "cf:page:5068",
+        "jira:issue:HRX-530"
+      ],
+      "costMicros": 0,
+      "latencyMs": 2,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "INSUFFICIENT",
+      "citations": [
+        "jira:issue:HRX-531"
+      ],
+      "costMicros": 1081,
+      "latencyMs": 65657,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "CONFLICTED",
+      "citations": [
+        "cf:page:5070"
+      ],
+      "costMicros": 0,
+      "latencyMs": 2,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "CONFLICTED",
+      "citations": [
+        "cf:page:5070"
+      ],
+      "costMicros": 0,
+      "latencyMs": 2,
+      "failed": false
+    },
+    {
+      "value": "$65",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:5071"
+      ],
+      "costMicros": 0,
+      "latencyMs": 2,
+      "failed": false
+    },
+    {
+      "value": "$80",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:5071"
+      ],
+      "costMicros": 0,
+      "latencyMs": 3,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "CONFLICTED",
+      "citations": [
+        "cf:page:5072",
+        "cf:page:5073"
+      ],
+      "costMicros": 0,
+      "latencyMs": 4,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "CONFLICTED",
+      "citations": [
+        "cf:page:5074",
+        "cf:page:5075"
+      ],
+      "costMicros": 0,
+      "latencyMs": 3,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "INSUFFICIENT",
+      "citations": [],
+      "costMicros": 475,
+      "latencyMs": 1363,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "CONFLICTED",
+      "citations": [
+        "cf:page:5078",
+        "cf:page:5079"
+      ],
+      "costMicros": 0,
+      "latencyMs": 3,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "INSUFFICIENT",
+      "citations": [],
+      "costMicros": 1131,
+      "latencyMs": 2885,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "INSUFFICIENT",
+      "citations": [],
+      "costMicros": 719,
+      "latencyMs": 2294,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "INSUFFICIENT",
+      "citations": [],
+      "costMicros": 207,
+      "latencyMs": 1269,
+      "failed": false
+    },
+    {
+      "value": "$1,000",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:5058"
+      ],
+      "costMicros": 1238,
+      "latencyMs": 3283,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "INSUFFICIENT",
+      "citations": [],
+      "costMicros": 0,
+      "latencyMs": 3,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "DOC_BEHIND",
+      "citations": [
+        "cf:page:5067",
+        "jira:issue:HRX-529"
+      ],
+      "costMicros": 0,
+      "latencyMs": 2,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "INSUFFICIENT",
+      "citations": [],
+      "costMicros": 732,
+      "latencyMs": 1603,
+      "failed": false
+    },
+    {
+      "value": "14 days",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:5084"
+      ],
+      "costMicros": 0,
+      "latencyMs": 2,
+      "failed": false
+    },
+    {
+      "value": "21 days",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:5085"
+      ],
+      "costMicros": 0,
+      "latencyMs": 2,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "INSUFFICIENT",
+      "citations": [],
+      "costMicros": 314,
+      "latencyMs": 1300,
+      "failed": false
+    },
+    {
+      "value": "10 days",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:5087"
+      ],
+      "costMicros": 781,
+      "latencyMs": 1704,
+      "failed": false
+    },
+    {
+      "value": "14 days",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:5088"
+      ],
+      "costMicros": 0,
+      "latencyMs": 2,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "CHANGE_IN_PROGRESS",
+      "citations": [
+        "cf:page:5089",
+        "jira:issue:HRX-535"
+      ],
+      "costMicros": 846,
+      "latencyMs": 1554,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "CHANGE_IN_PROGRESS",
+      "citations": [
+        "cf:page:5089",
+        "jira:issue:HRX-535"
+      ],
+      "costMicros": 826,
+      "latencyMs": 758,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "CHANGE_IN_PROGRESS",
+      "citations": [
+        "cf:page:5090",
+        "jira:issue:HRX-536"
+      ],
+      "costMicros": 0,
+      "latencyMs": 2,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "CHANGE_IN_PROGRESS",
+      "citations": [
+        "cf:page:5090",
+        "jira:issue:HRX-536"
+      ],
+      "costMicros": 0,
+      "latencyMs": 3,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "CHANGE_IN_PROGRESS",
+      "citations": [
+        "cf:page:5091"
+      ],
+      "costMicros": 0,
+      "latencyMs": 1,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "CHANGE_IN_PROGRESS",
+      "citations": [
+        "cf:page:5092"
+      ],
+      "costMicros": 0,
+      "latencyMs": 2,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "CHANGE_IN_PROGRESS",
+      "citations": [
+        "cf:page:5093"
+      ],
+      "costMicros": 831,
+      "latencyMs": 787,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "CHANGE_IN_PROGRESS",
+      "citations": [
+        "cf:page:5089",
+        "jira:issue:HRX-535"
+      ],
+      "costMicros": 1038,
+      "latencyMs": 2304,
+      "failed": false
+    },
+    {
+      "value": null,
+      "status": "INSUFFICIENT",
+      "citations": [],
+      "costMicros": 488,
+      "latencyMs": 2142,
+      "failed": false
+    },
+    {
+      "value": "10 days",
+      "status": "ALIGNED",
+      "citations": [
+        "cf:page:5096"
+      ],
+      "costMicros": 0,
+      "latencyMs": 2,
+      "failed": false
+    }
+  ],
+  "drafts": [
+    {
+      "verdict": "SUPPORTED",
+      "costMicros": 1074,
+      "latencyMs": 3438,
+      "failed": false
+    },
+    {
+      "verdict": "CONTRADICTED",
+      "costMicros": 1613,
+      "latencyMs": 33171,
+      "failed": false
+    },
+    {
+      "verdict": "OVERSTATED",
+      "costMicros": 541,
+      "latencyMs": 2633,
+      "failed": false
+    },
+    {
+      "verdict": "SUPPORTED",
+      "costMicros": 2679,
+      "latencyMs": 33050,
+      "failed": false
+    },
+    {
+      "verdict": "OVERSTATED",
+      "costMicros": 3187,
+      "latencyMs": 33759,
+      "failed": false
+    },
+    {
+      "verdict": "CONTESTED",
+      "costMicros": 522,
+      "latencyMs": 978,
+      "failed": false
+    },
+    {
+      "verdict": "UNVERIFIABLE",
+      "costMicros": 541,
+      "latencyMs": 1048,
+      "failed": false
+    },
+    {
+      "verdict": "CONTRADICTED",
+      "costMicros": 1071,
+      "latencyMs": 1079,
+      "failed": false
+    },
+    {
+      "verdict": "OVERSTATED",
+      "costMicros": 2091,
+      "latencyMs": 1973,
+      "failed": false
+    },
+    {
+      "verdict": "CONTRADICTED",
+      "costMicros": 1042,
+      "latencyMs": 990,
+      "failed": false
+    },
+    {
+      "verdict": "SUPPORTED",
+      "costMicros": 1578,
+      "latencyMs": 672,
+      "failed": false
+    },
+    {
+      "verdict": "SUPPORTED",
+      "costMicros": 1589,
+      "latencyMs": 1804,
+      "failed": false
+    },
+    {
+      "verdict": "CONTRADICTED",
+      "costMicros": 2142,
+      "latencyMs": 3143,
+      "failed": false
+    },
+    {
+      "verdict": "OVERSTATED",
+      "costMicros": 1058,
+      "latencyMs": 2908,
+      "failed": false
+    },
+    {
+      "verdict": "SUPPORTED",
+      "costMicros": 1592,
+      "latencyMs": 1938,
+      "failed": false
+    },
+    {
+      "verdict": "OVERSTATED",
+      "costMicros": 1587,
+      "latencyMs": 2780,
+      "failed": false
+    },
+    {
+      "verdict": "UNVERIFIABLE",
+      "costMicros": 1031,
+      "latencyMs": 64542,
+      "failed": false
+    },
+    {
+      "verdict": "UNVERIFIABLE",
+      "costMicros": 514,
+      "latencyMs": 64727,
+      "failed": false
+    },
+    {
+      "verdict": "UNVERIFIABLE",
+      "costMicros": 0,
+      "latencyMs": 64081,
+      "failed": false
+    },
+    {
+      "verdict": "UNVERIFIABLE",
+      "costMicros": 528,
+      "latencyMs": 66050,
+      "failed": false
+    },
+    {
+      "verdict": "CONTRADICTED",
+      "costMicros": 528,
+      "latencyMs": 2440,
+      "failed": false
+    },
+    {
+      "verdict": "UNVERIFIABLE",
+      "costMicros": 528,
+      "latencyMs": 65164,
+      "failed": false
+    },
+    {
+      "verdict": "UNVERIFIABLE",
+      "costMicros": 0,
+      "latencyMs": 64797,
+      "failed": false
+    },
+    {
+      "verdict": "UNVERIFIABLE",
+      "costMicros": 0,
+      "latencyMs": 65017,
+      "failed": false
+    },
+    {
+      "verdict": "UNVERIFIABLE",
+      "costMicros": 0,
+      "latencyMs": 64887,
+      "failed": false
+    },
+    {
+      "verdict": "UNVERIFIABLE",
+      "costMicros": 0,
+      "latencyMs": 64188,
+      "failed": false
+    },
+    {
+      "verdict": "UNVERIFIABLE",
+      "costMicros": 0,
+      "latencyMs": 65044,
+      "failed": false
+    },
+    {
+      "verdict": "UNVERIFIABLE",
+      "costMicros": 0,
+      "latencyMs": 64492,
+      "failed": false
+    },
+    {
+      "verdict": "UNVERIFIABLE",
+      "costMicros": 0,
+      "latencyMs": 64839,
+      "failed": false
+    },
+    {
+      "verdict": "UNVERIFIABLE",
+      "costMicros": 0,
+      "latencyMs": 65895,
+      "failed": false
+    },
+    {
+      "verdict": "UNVERIFIABLE",
+      "costMicros": 0,
+      "latencyMs": 65749,
+      "failed": false
+    },
+    {
+      "verdict": "UNVERIFIABLE",
+      "costMicros": 0,
+      "latencyMs": 65012,
+      "failed": false
+    },
+    {
+      "verdict": "UNVERIFIABLE",
+      "costMicros": 0,
+      "latencyMs": 65726,
+      "failed": false
+    },
+    {
+      "verdict": "UNVERIFIABLE",
+      "costMicros": 0,
+      "latencyMs": 65486,
+      "failed": false
+    },
+    {
+      "verdict": "UNVERIFIABLE",
+      "costMicros": 0,
+      "latencyMs": 64991,
+      "failed": false
+    },
+    {
+      "verdict": "UNVERIFIABLE",
+      "costMicros": 0,
+      "latencyMs": 65256,
+      "failed": false
+    },
+    {
+      "verdict": "UNVERIFIABLE",
+      "costMicros": 0,
+      "latencyMs": 64291,
+      "failed": false
+    },
+    {
+      "verdict": "UNVERIFIABLE",
+      "costMicros": 0,
+      "latencyMs": 64623,
+      "failed": false
+    },
+    {
+      "verdict": "UNVERIFIABLE",
+      "costMicros": 0,
+      "latencyMs": 65718,
+      "failed": false
+    },
+    {
+      "verdict": "UNVERIFIABLE",
+      "costMicros": 0,
+      "latencyMs": 65736,
+      "failed": false
+    }
+  ]
+}

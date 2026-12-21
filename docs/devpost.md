@@ -1,6 +1,6 @@
 # Devpost text (draft)
 
-Category: Software Teams. Bonuses: MCP and Rovo Agent (the MCP path is verified on the dev site; Rovo chat is not tested).
+Category: Software Teams. Bonus: Best app with Atlassian MCP (verified with a real MCP client on the dev site). The Rovo agent is deployed but Rovo is not available on the test site, so Rovo chat is untested and the Rovo bonus is not claimed.
 Fill every `[…]` before submitting. Do not publish a number that is not [MEASURED] in [EVAL.md](EVAL.md).
 
 ## Tagline

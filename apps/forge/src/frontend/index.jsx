@@ -26,6 +26,13 @@ const VERDICT = {
   UNVERIFIABLE: { appearance: 'default', text: 'Not checkable' },
 };
 
+// Level codes in explanations read as plain words on screen.
+const humanize = (t) =>
+  t
+    .replace(/\bdeployment_recorded\b/g, 'deployment recorded')
+    .replace(/\brelease_recorded\b/g, 'release recorded')
+    .replace(/\bintended\b/g, 'work completed');
+
 const Verdict = ({ verdict }) => {
   const v = VERDICT[verdict] ?? VERDICT.UNVERIFIABLE;
   return <Lozenge appearance={v.appearance}>{v.text}</Lozenge>;
@@ -143,7 +150,7 @@ const CheckBox = ({ onInspect }) => {
                   {x.label ? <Text>{x.label}</Text> : null}
                 </Inline>
                 <Text>{`"${x.text}"`}</Text>
-                <Text>{x.explanation}</Text>
+                <Text>{humanize(x.explanation)}</Text>
                 {x.subject ? (
                   <Box>
                     <Button appearance="subtle" onClick={() => onInspect(x.subject)}>

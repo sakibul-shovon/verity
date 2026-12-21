@@ -43,7 +43,7 @@ The Demo Loader app is **not built yet**. Create this by hand (5 minutes), in th
 
 ## 5. Try it without any AI client (fastest)
 
-Open **Apps → Verity** in Confluence. The page has three tabs **[deployed; on-screen check pending]**:
+Open **Apps → Verity** in Confluence. The page has three tabs **[VERIFIED on screen; screenshots 06 to 08 in docs/screenshots/]**:
 
 - **Check a draft:** paste an answer an AI assistant wrote (a sample is prefilled: "The Payments API rate limit is 500 requests per minute and it is live in production."). Each sentence gets a verdict: Supported, Overstated, Contradicted, Contested or Not checkable, with the evidence one click away.
 - **Ask:** "What is the Payments API rate limit?" shows the status, what each lifecycle level says, and a receipt id.

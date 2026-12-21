@@ -227,3 +227,8 @@ Screenshots in `docs/screenshots/` (taken by the user's browser session): page b
 
 ## 2026-12-22 — production deploy
 `forge deploy -e production` succeeded: verity-main production version 2.0.0, eligible for Runs on Atlassian. It is **not installed on any site** (installing it on shovonhackathon beside the development install would double-index). Next human steps: Developer console → Distribution → enable sharing and copy the install link; a fresh site is needed for the install test (UNVERIFIED until done). Held-out eval started the same day; results are recorded in docs/EVAL.md only when the run finishes.
+
+## 2026-12-22 — Verity page: Ask, Check a draft, suggested update
+- New: Verity page tabs Check a draft / Ask / Sources (resolvers `ask`, `check` reuse the gateway as the signed-in user), a template-built "Suggested update for the page owner" in the Inspector (DOC_BEHIND and CHANGE_IN_PROGRESS only; never says live; negative control: putting "is live" in the template fails SUG-01), readable subject names. Tests UI-19..22, SUG-01..03, LBL-01; 303 tests green.
+- Verified on screen (docs/screenshots/06-08): Check a draft → Overstated; Ask → Doc behind with per-level values and a receipt; Inspector → suggested update citing PAY-1 and 2026-12-18.
+- Rovo is not available on shovonhackathon (Apps list has no Rovo), so Rovo chat cannot be tested; the Rovo bonus is not claimed.
