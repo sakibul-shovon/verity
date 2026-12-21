@@ -1,0 +1,370 @@
+{
+  "V": {
+    "n": 80,
+    "failed": 0,
+    "wca": {
+      "point": 0.05,
+      "lo": 0.0125,
+      "hi": 0.1
+    },
+    "correct": {
+      "point": 0.7875,
+      "lo": 0.7,
+      "hi": 0.875
+    },
+    "coverage": {
+      "point": 0.6451612903225806,
+      "lo": 0.4642857142857143,
+      "hi": 0.8055555555555556
+    },
+    "selectiveAccuracy": {
+      "point": 0.8181818181818182,
+      "lo": 0.6470588235294118,
+      "hi": 0.9565217391304348
+    },
+    "urr": {
+      "point": 0.3548387096774194,
+      "lo": 0.2,
+      "hi": 0.5357142857142857
+    },
+    "macroF1": {
+      "point": 0.8308655286013775,
+      "lo": 0.6753380715308698,
+      "hi": 0.9082112068965517
+    },
+    "strictAttribution": {
+      "point": 0.8732394366197183,
+      "lo": 0.7887323943661971,
+      "hi": 0.9545454545454546
+    },
+    "confusion": {
+      "ALIGNED": {
+        "ALIGNED": 20,
+        "CHANGE_IN_PROGRESS": 4,
+        "DOC_BEHIND": 0,
+        "CONFLICTED": 0,
+        "UNRESOLVED_SCOPE": 0,
+        "INSUFFICIENT": 7
+      },
+      "CHANGE_IN_PROGRESS": {
+        "ALIGNED": 0,
+        "CHANGE_IN_PROGRESS": 18,
+        "DOC_BEHIND": 0,
+        "CONFLICTED": 0,
+        "UNRESOLVED_SCOPE": 0,
+        "INSUFFICIENT": 1
+      },
+      "DOC_BEHIND": {
+        "ALIGNED": 0,
+        "CHANGE_IN_PROGRESS": 0,
+        "DOC_BEHIND": 10,
+        "CONFLICTED": 0,
+        "UNRESOLVED_SCOPE": 0,
+        "INSUFFICIENT": 0
+      },
+      "CONFLICTED": {
+        "ALIGNED": 0,
+        "CHANGE_IN_PROGRESS": 1,
+        "DOC_BEHIND": 0,
+        "CONFLICTED": 7,
+        "UNRESOLVED_SCOPE": 0,
+        "INSUFFICIENT": 0
+      },
+      "UNRESOLVED_SCOPE": {
+        "ALIGNED": 1,
+        "CHANGE_IN_PROGRESS": 0,
+        "DOC_BEHIND": 0,
+        "CONFLICTED": 0,
+        "UNRESOLVED_SCOPE": 2,
+        "INSUFFICIENT": 0
+      },
+      "INSUFFICIENT": {
+        "ALIGNED": 1,
+        "CHANGE_IN_PROGRESS": 0,
+        "DOC_BEHIND": 0,
+        "CONFLICTED": 0,
+        "UNRESOLVED_SCOPE": 0,
+        "INSUFFICIENT": 8
+      }
+    },
+    "costMicrosPerQuestion": 198.0625,
+    "latencyP50": 2,
+    "latencyP95": 8106
+  },
+  "B0": {
+    "n": 80,
+    "failed": 1,
+    "wca": {
+      "point": 0.075,
+      "lo": 0.025,
+      "hi": 0.1375
+    },
+    "correct": {
+      "point": 0.6375,
+      "lo": 0.525,
+      "hi": 0.75
+    },
+    "coverage": {
+      "point": 0.7741935483870968,
+      "lo": 0.6129032258064516,
+      "hi": 0.9230769230769231
+    },
+    "selectiveAccuracy": {
+      "point": 0.7692307692307693,
+      "lo": 0.5833333333333334,
+      "hi": 0.9259259259259259
+    },
+    "urr": {
+      "point": 0.22580645161290322,
+      "lo": 0.07692307692307693,
+      "hi": 0.39285714285714285
+    },
+    "macroF1": {
+      "point": 0.5241518916655034,
+      "lo": 0.4490535760301732,
+      "hi": 0.633939393939394
+    },
+    "strictAttribution": {
+      "point": 0.7746478873239436,
+      "lo": 0.6764705882352942,
+      "hi": 0.8714285714285714
+    },
+    "confusion": {
+      "ALIGNED": {
+        "ALIGNED": 24,
+        "CHANGE_IN_PROGRESS": 6,
+        "DOC_BEHIND": 0,
+        "CONFLICTED": 0,
+        "UNRESOLVED_SCOPE": 0,
+        "INSUFFICIENT": 1
+      },
+      "CHANGE_IN_PROGRESS": {
+        "ALIGNED": 2,
+        "CHANGE_IN_PROGRESS": 17,
+        "DOC_BEHIND": 0,
+        "CONFLICTED": 0,
+        "UNRESOLVED_SCOPE": 0,
+        "INSUFFICIENT": 0
+      },
+      "DOC_BEHIND": {
+        "ALIGNED": 0,
+        "CHANGE_IN_PROGRESS": 10,
+        "DOC_BEHIND": 0,
+        "CONFLICTED": 0,
+        "UNRESOLVED_SCOPE": 0,
+        "INSUFFICIENT": 0
+      },
+      "CONFLICTED": {
+        "ALIGNED": 0,
+        "CHANGE_IN_PROGRESS": 3,
+        "DOC_BEHIND": 0,
+        "CONFLICTED": 5,
+        "UNRESOLVED_SCOPE": 0,
+        "INSUFFICIENT": 0
+      },
+      "UNRESOLVED_SCOPE": {
+        "ALIGNED": 0,
+        "CHANGE_IN_PROGRESS": 3,
+        "DOC_BEHIND": 0,
+        "CONFLICTED": 0,
+        "UNRESOLVED_SCOPE": 0,
+        "INSUFFICIENT": 0
+      },
+      "INSUFFICIENT": {
+        "ALIGNED": 0,
+        "CHANGE_IN_PROGRESS": 0,
+        "DOC_BEHIND": 0,
+        "CONFLICTED": 0,
+        "UNRESOLVED_SCOPE": 0,
+        "INSUFFICIENT": 9
+      }
+    },
+    "costMicrosPerQuestion": 431.2875,
+    "latencyP50": 3897,
+    "latencyP95": 66043
+  },
+  "B1": {
+    "n": 80,
+    "failed": 41,
+    "wca": {
+      "point": 0.05,
+      "lo": 0.0125,
+      "hi": 0.1
+    },
+    "correct": {
+      "point": 0.425,
+      "lo": 0.325,
+      "hi": 0.5375
+    },
+    "coverage": {
+      "point": 0.3870967741935484,
+      "lo": 0.21875,
+      "hi": 0.5757575757575758
+    },
+    "selectiveAccuracy": {
+      "point": 0.75,
+      "lo": 0.5,
+      "hi": 0.9375
+    },
+    "urr": {
+      "point": 0.6129032258064516,
+      "lo": 0.42424242424242425,
+      "hi": 0.78125
+    },
+    "macroF1": {
+      "point": 0.24828098615332653,
+      "lo": 0.1896124031007752,
+      "hi": 0.31321138211382116
+    },
+    "strictAttribution": {
+      "point": 0.4084507042253521,
+      "lo": 0.2972972972972973,
+      "hi": 0.5277777777777778
+    },
+    "confusion": {
+      "ALIGNED": {
+        "ALIGNED": 12,
+        "CHANGE_IN_PROGRESS": 0,
+        "DOC_BEHIND": 0,
+        "CONFLICTED": 0,
+        "UNRESOLVED_SCOPE": 0,
+        "INSUFFICIENT": 19
+      },
+      "CHANGE_IN_PROGRESS": {
+        "ALIGNED": 0,
+        "CHANGE_IN_PROGRESS": 13,
+        "DOC_BEHIND": 0,
+        "CONFLICTED": 0,
+        "UNRESOLVED_SCOPE": 0,
+        "INSUFFICIENT": 6
+      },
+      "DOC_BEHIND": {
+        "ALIGNED": 0,
+        "CHANGE_IN_PROGRESS": 10,
+        "DOC_BEHIND": 0,
+        "CONFLICTED": 0,
+        "UNRESOLVED_SCOPE": 0,
+        "INSUFFICIENT": 0
+      },
+      "CONFLICTED": {
+        "ALIGNED": 4,
+        "CHANGE_IN_PROGRESS": 0,
+        "DOC_BEHIND": 0,
+        "CONFLICTED": 0,
+        "UNRESOLVED_SCOPE": 0,
+        "INSUFFICIENT": 4
+      },
+      "UNRESOLVED_SCOPE": {
+        "ALIGNED": 0,
+        "CHANGE_IN_PROGRESS": 0,
+        "DOC_BEHIND": 0,
+        "CONFLICTED": 0,
+        "UNRESOLVED_SCOPE": 0,
+        "INSUFFICIENT": 3
+      },
+      "INSUFFICIENT": {
+        "ALIGNED": 0,
+        "CHANGE_IN_PROGRESS": 0,
+        "DOC_BEHIND": 0,
+        "CONFLICTED": 0,
+        "UNRESOLVED_SCOPE": 0,
+        "INSUFFICIENT": 9
+      }
+    },
+    "costMicrosPerQuestion": 238.9875,
+    "latencyP50": 64081,
+    "latencyP95": 65403
+  },
+  "B2": {
+    "n": 80,
+    "failed": 80,
+    "wca": {
+      "point": 0,
+      "lo": 0,
+      "hi": 0
+    },
+    "correct": {
+      "point": 0.1125,
+      "lo": 0.05,
+      "hi": 0.1875
+    },
+    "coverage": {
+      "point": 0,
+      "lo": 0,
+      "hi": 0
+    },
+    "selectiveAccuracy": {
+      "point": null,
+      "lo": null,
+      "hi": null
+    },
+    "urr": {
+      "point": 1,
+      "lo": 1,
+      "hi": 1
+    },
+    "macroF1": {
+      "point": 0.033707865168539325,
+      "lo": 0.015873015873015872,
+      "hi": 0.05263157894736842
+    },
+    "strictAttribution": {
+      "point": 0,
+      "lo": 0,
+      "hi": 0
+    },
+    "confusion": {
+      "ALIGNED": {
+        "ALIGNED": 0,
+        "CHANGE_IN_PROGRESS": 0,
+        "DOC_BEHIND": 0,
+        "CONFLICTED": 0,
+        "UNRESOLVED_SCOPE": 0,
+        "INSUFFICIENT": 31
+      },
+      "CHANGE_IN_PROGRESS": {
+        "ALIGNED": 0,
+        "CHANGE_IN_PROGRESS": 0,
+        "DOC_BEHIND": 0,
+        "CONFLICTED": 0,
+        "UNRESOLVED_SCOPE": 0,
+        "INSUFFICIENT": 19
+      },
+      "DOC_BEHIND": {
+        "ALIGNED": 0,
+        "CHANGE_IN_PROGRESS": 0,
+        "DOC_BEHIND": 0,
+        "CONFLICTED": 0,
+        "UNRESOLVED_SCOPE": 0,
+        "INSUFFICIENT": 10
+      },
+      "CONFLICTED": {
+        "ALIGNED": 0,
+        "CHANGE_IN_PROGRESS": 0,
+        "DOC_BEHIND": 0,
+        "CONFLICTED": 0,
+        "UNRESOLVED_SCOPE": 0,
+        "INSUFFICIENT": 8
+      },
+      "UNRESOLVED_SCOPE": {
+        "ALIGNED": 0,
+        "CHANGE_IN_PROGRESS": 0,
+        "DOC_BEHIND": 0,
+        "CONFLICTED": 0,
+        "UNRESOLVED_SCOPE": 0,
+        "INSUFFICIENT": 3
+      },
+      "INSUFFICIENT": {
+        "ALIGNED": 0,
+        "CHANGE_IN_PROGRESS": 0,
+        "DOC_BEHIND": 0,
+        "CONFLICTED": 0,
+        "UNRESOLVED_SCOPE": 0,
+        "INSUFFICIENT": 9
+      }
+    },
+    "costMicrosPerQuestion": 0,
+    "latencyP50": 64808,
+    "latencyP95": 65474
+  }
+}

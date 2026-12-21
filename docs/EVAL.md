@@ -110,5 +110,20 @@ The **adversarial** set is ADV-01..12 in `apps/forge/test/adversarial.test.ts` a
 No run has been made yet. Dev runs are for development; the held-out run is made once, after tuning stops, and its raw outputs are
 committed under `packages/eval/results/<date>-heldout/` together with the report.
 
+## Dev run 2026-12-22 (Gemini 2.5 Flash, free tier) [MEASURED, with a broken baseline]
+Run on the **dev** split only (80 questions, 20 drafts; dataset hash above), provider Google Gemini through its OpenAI-compatible API, model `gemini-2.5-flash` for both the "fast" and "strong" slots. **This is not a Claude model**; production Verity uses the Forge-hosted Claude models, so these numbers describe the pipeline and decision table with a different extractor. Raw outputs and the generated report: `packages/eval/results/2026-12-21-dev/`. Gold labels were drafted by the agent and are **not yet human-reviewed**; the held-out split was **not run**.
+
+| System | valid answers | correct | wrong-confident (WCA) | coverage | selective acc. | status macro-F1 | strict attribution |
+|---|---|---|---|---|---|---|---|
+| V (Verity) | 80/80 | 0.787 | 0.050 | 0.645 | 0.818 | 0.831 | 0.873 |
+| B0 (plain prompt) | 79/80 | 0.637 | 0.075 | 0.774 | 0.769 | 0.524 | 0.775 |
+| B1 | 39/80 | not comparable | | | | | |
+| B2 (strong baseline) | **0/80** | **not comparable** | | | | | |
+
+- **B1 and B2 are invalid.** The Gemini free-tier daily quota ran out during the run (HTTP 429; the later probe confirmed it). B1 lost 41 answers and B2 lost all 80, so the table says nothing about B1 or B2, and **hypothesis H1 (V versus the strongest baseline) is untested.** They can be re-run when the quota resets; no result for them may be quoted until then.
+- Against B0 (valid): V is more often right (0.787 vs 0.637; intervals in the report overlap partly) and has a higher status macro-F1 (0.831 vs 0.524). It answers less often (coverage 0.645 vs 0.774), which is the designed trade of abstaining instead of guessing.
+- Targets from the pre-registration: H3 (macro-F1 >= 0.75) met at 0.831. **H2 not met** (coverage 0.645 < 0.70). **H4 not met** (strict attribution 0.873 < 0.90). H7 (draft check) precision 0.909 and recall 0.909 meet their targets (n=20, exact verdict 0.850).
+- Weak spots, in the per-scenario table of the report: SCN-12 (0.20 correct, 0.40 wrong-confident), SCN-16 (0.00), SCN-17 (0.40). The confusion matrix shows ALIGNED answered INSUFFICIENT 7 times (over-abstaining). Not tuned yet; the plan allows tuning on dev only.
+
 ## Amendment 2026-12-22: model run not feasible on the free Groq tier
 The only credential available was a free Groq key (100 requests per model per day, 10 per minute, 8,000 tokens per minute). Two dev questions for system V alone consumed about 62 requests, and the run did not finish in 7 minutes. A full dev run needs thousands of requests, so no dev or held-out run was made. **No [MEASURED] model results exist.** The held-out set stays unfrozen and untouched. A run needs a key with real quota (for example an Anthropic API key); the command is `npm run eval -- --split dev` then `--split heldout`, once.

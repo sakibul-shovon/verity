@@ -8,8 +8,10 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('..', import.meta.url)).replace(/[\/]$/, '');
 if (existsSync(`${root}/.env`)) {
   for (const line of readFileSync(`${root}/.env`, 'utf8').split(/\r?\n/)) {
-    const m = /^([A-Z0-9_]+)=(.*)$/.exec(line.trim());
-    if (m && process.env[m[1]] === undefined) process.env[m[1]] = m[2];
+    const m = /^([A-Za-z0-9_]+)\s*=\s*(.*)$/.exec(line.trim());
+    const name = m?.[1]?.toUpperCase();
+    if (m && name && process.env[name] === undefined)
+      process.env[name] = m[2].replace(/^["']|["']$/g, '');
   }
 }
 const dir = `${root}/node_modules/.cache/verity`;

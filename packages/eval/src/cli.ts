@@ -26,32 +26,55 @@ const split = opt('split', 'dev') as 'dev' | 'heldout' | 'realistic';
 const wanted = opt('systems', 'V,B0,B1,B2').split(',');
 const limit = args.includes('--limit') ? Number(opt('limit', '0')) : undefined;
 const concurrency = Number(opt('concurrency', '4'));
-const providerName = opt('provider', process.env['ANTHROPIC_API_KEY'] ? 'anthropic' : 'groq');
-const key = process.env[providerName === 'groq' ? 'GROQ_API_KEY' : 'ANTHROPIC_API_KEY'];
+const providerName = opt(
+  'provider',
+  process.env['ANTHROPIC_API_KEY']
+    ? 'anthropic'
+    : process.env['GEMINI_API_KEY']
+      ? 'gemini'
+      : 'groq',
+);
+const KEY_VAR: Record<string, string> = {
+  groq: 'GROQ_API_KEY',
+  gemini: 'GEMINI_API_KEY',
+  anthropic: 'ANTHROPIC_API_KEY',
+};
+const key = process.env[KEY_VAR[providerName] ?? 'ANTHROPIC_API_KEY'];
 if (key === undefined || key === '') {
   console.error(`No API key for provider ${providerName}. Put it in .env (gitignored).`);
   process.exit(2);
 }
 
 const MODEL_MAP: Record<string, string> =
-  providerName === 'groq'
+  providerName === 'gemini'
     ? {
-        'claude-haiku-5-5': process.env['EVAL_MODEL_FAST'] ?? 'openai/gpt-oss-20b',
-        'claude-sonnet-5-5': process.env['EVAL_MODEL_STRONG'] ?? 'openai/gpt-oss-120b',
+        'claude-haiku-5-5': process.env['EVAL_MODEL_FAST'] ?? 'gemini-2.5-flash',
+        'claude-sonnet-5-5': process.env['EVAL_MODEL_STRONG'] ?? 'gemini-2.5-flash',
       }
-    : {
-        'claude-haiku-5-5': process.env['EVAL_MODEL_FAST'] ?? 'claude-haiku-5-5',
-        'claude-sonnet-5-5': process.env['EVAL_MODEL_STRONG'] ?? 'claude-sonnet-5-5',
-      };
+    : providerName === 'groq'
+      ? {
+          'claude-haiku-5-5': process.env['EVAL_MODEL_FAST'] ?? 'openai/gpt-oss-20b',
+          'claude-sonnet-5-5': process.env['EVAL_MODEL_STRONG'] ?? 'openai/gpt-oss-120b',
+        }
+      : {
+          'claude-haiku-5-5': process.env['EVAL_MODEL_FAST'] ?? 'claude-haiku-5-5',
+          'claude-sonnet-5-5': process.env['EVAL_MODEL_STRONG'] ?? 'claude-sonnet-5-5',
+        };
 
 /** Same prompts as production; only the model id is mapped, and transient errors are retried. */
 function provider(): LLMClient {
   const inner =
-    providerName === 'groq'
-      ? openaiCompatClient('https://api.groq.com/openai/v1', key as string, (url, init) =>
-          fetch(url, init),
+    providerName === 'gemini'
+      ? openaiCompatClient(
+          'https://generativelanguage.googleapis.com/v1beta/openai',
+          key as string,
+          (url, init) => fetch(url, init),
         )
-      : anthropicClient(key as string, (url, init) => fetch(url, init));
+      : providerName === 'groq'
+        ? openaiCompatClient('https://api.groq.com/openai/v1', key as string, (url, init) =>
+            fetch(url, init),
+          )
+        : anthropicClient(key as string, (url, init) => fetch(url, init));
   return {
     async call(req: LlmRequest): Promise<LlmResult> {
       const mapped = { ...req, model: MODEL_MAP[req.model] ?? req.model };
@@ -111,9 +134,11 @@ const input = {
   hash,
   runs,
   provider:
-    providerName === 'groq'
-      ? 'Groq (OpenAI-compatible API, local runner)'
-      : 'Anthropic API (local runner)',
+    providerName === 'gemini'
+      ? 'Google Gemini (OpenAI-compatible API, local runner; NOT a Claude model)'
+      : providerName === 'groq'
+        ? 'Groq (OpenAI-compatible API, local runner)'
+        : 'Anthropic API (local runner)',
   models: MODEL_MAP,
   date,
   ...(limit === undefined
