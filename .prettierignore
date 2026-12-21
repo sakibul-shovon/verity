@@ -7,3 +7,4 @@ package-lock.json
 apps/*/src
 apps/forge-dev
 apps/probe
+packages/eval/results/
