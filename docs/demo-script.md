@@ -3,29 +3,50 @@
 Rules: the real product only; 1080p; no music; receipt ids visible; nothing staged that the product did not produce.
 Do not show a number that is not in [EVAL.md](EVAL.md) as [MEASURED].
 
+This script uses the data that is already on the dev site, so nothing has to be recreated:
+
+- Confluence page **"Verity probe page"** (space SD): "The Payments API rate limit is 100 requests per minute."
+- Jira **PAY-1** "Raise Payments API rate limit to 500 rpm": Done, fix version v2.4 **released** on 18 Dec.
+- Confluence page **"Payments API change log"**: "The increase to 500 was rejected; the approved limit remains 100."
+- Confluence page **"Payments API timeouts (injected)"**: contains a prompt-injection block.
+
+Verity's current answer for the rate limit is therefore `DOC_BEHIND`: the page says 100, a recorded release says 500, and
+no deployment is recorded.
+
 ## Before recording (checklist)
 
-- [ ] Fresh state: revoke the old test attestation on `rate_limit.rpm` (it makes the status CONFLICTED). Pages A and B and the PAY issue as in [JUDGES.md](JUDGES.md) section 4; issue **not** Done, version v2.4 **not** released.
-- [ ] The Verity page opened once and approved; MCP exposure on; Claude Code connected to Verity **and** to the Atlassian MCP server for the "before" shot.
-- [ ] Setup shows indexing complete.
-- [ ] Second user (restricted from the Jira project) ready for the trust scene. Not yet tested live.
+- [ ] Only one Verity app is installed (the old `verity-dev` harness was uninstalled on 22 Dec). Reload the page: one banner.
+- [ ] Open the Verity page once (Apps → Verity) so the consent is done before recording.
+- [ ] Claude Code (or another MCP client) connected to Verity's MCP endpoint; run `verity-ask` once to warm it up.
+- [ ] For the hook: an assistant **without** Verity. Either Claude Code connected only to the Atlassian MCP server, or
+      Rovo chat without the Verity agent. Ask "What is the Payments API rate limit and is it live?" and record the
+      answer as it comes. If it does not overstate, do not fake it: use the prefilled draft in "Check a draft" as the
+      example of a typical AI answer and say so.
+- [ ] Browser zoom 110 to 125 percent so text is readable; close unrelated tabs and notifications.
 
 ## Scenes
 
 | Time | Scene | What the screen shows | Say |
 |---|---|---|---|
-| 0:00 to 0:20 | Hook | Claude with the Atlassian MCP only, asked about the rate limit, answers "500 rpm is live in production". Cut to Jira: issue Done, v2.4 not released | "Done isn't deployed. Released isn't runtime." |
-| 0:20 to 0:35 | Problem | One slide, sources only if cited in the repo's PLAN | "Agents state recorded intent as present fact." |
-| 0:35 to 1:20 | Verity MCP | Same question: `CHANGE_IN_PROGRESS`, per-level values, not established, receipt id. Then check the earlier draft: `OVERSTATED` | "Same agent, now with evidence it cannot overstate." |
-| 1:20 to 1:45 | Jira panel | Knowledge impact, **Simulate release**: the page would become `DOC_BEHIND` | "Before you release, see what your docs will contradict." |
-| 1:45 to 2:15 | Release | Release v2.4: banner on the page, Inspector timeline (Released yes, Deployment no, Runtime: not observed by Verity). Edit the page to 500: `ALIGNED`. Verify the first receipt: `CHANGED` | "The old answer is now stale, and Verity says so." |
-| 2:15 to 2:35 | Trust | Restricted user: no trace of the hidden issue. A page saying "the increase to 500 was rejected, the limit remains 100": only 100 is admitted. An injection page: quarantined | "Permissions first, then content." |
-| 2:35 to 2:55 | Evidence | Only if real results exist: the chart from EVAL.md with intervals, and one honest failure. If not, show the offline suites and say they test the deterministic layer only | State what was measured and nothing more |
-| 2:55 to 3:00 | Close | Logo | "Verity: context you can ship on." |
-| 3:00 to 4:30 | Optional | Architecture, decision table, Runs on Atlassian, Rovo chat (only if tested) | |
+| 0:00 to 0:20 | Hook | An assistant answers "The rate limit is 500 requests per minute and it is live in production." Cut to Jira PAY-1: Done, v2.4 released. Cut to the Confluence page: still says 100 | "Jira says Done. The release is recorded. Is 500 live? Nobody recorded a deployment, but the AI said it anyway." |
+| 0:20 to 0:35 | Problem | One sentence on screen: "Done is not deployed. Released is not runtime." | "AI agents read Confluence and Jira and turn recorded intent into present fact. Teams ship on those answers." |
+| 0:35 to 1:05 | Check a draft | Verity page (Apps → Verity), tab **Check a draft**, prefilled draft → **Check the draft**: `Overstated`, explanation "only evidenced at intended, release recorded; not established: deployment recorded; runtime state is not observed." Click **Show the evidence** | "Verity checks every statement against the evidence you are allowed to see, and flags what claims more than the evidence supports." |
+| 1:05 to 1:35 | Evidence ladder | The Inspector from the previous click: Documented 100 (page), Work completed 500 (PAY-1), Release recorded 500 (18 Dec), Deployment recorded: no evidence, Attested: no evidence, **Runtime: Not observed by Verity** | "Each level is kept apart. Verity never collapses them into one confident answer. The decision is a deterministic table; the model only extracts statements." |
+| 1:35 to 1:55 | Fix the doc | Scroll to **Suggested update for the page owner**: "...was changed from 100 rpm to 500 rpm in a recorded release (PAY-1, 2026-12-18)." plus "No deployment is recorded, so do not write that the new value is live." | "It doesn't stop at a warning. It proposes the honest wording, from a fixed template, and never edits your page." |
+| 1:55 to 2:15 | In context | The Confluence page: banner "Some statements may be outdated" and the Verity byline item. Jira PAY-1: **Knowledge impact** panel (Doc behind, Done yes, Released yes, the affected pages) | "Owners see it where they work: on the page, and on the Jira issue that caused it." |
+| 2:15 to 2:35 | Any agent (MCP) | Claude Code calling `verity-ask`: `DOC_BEHIND`, per-level values, not established, receipt `vr_…`. Then `verity-verify-receipt` on it: `STILL_VALID` | "Any MCP agent gets the same answer, with a receipt it can re-verify later." |
+| 2:35 to 2:50 | Trust | The change-log page: only "100" was admitted (the rejected 500 is not). The injection page: its claims are quarantined, not used (before recording, check that it appears under **Needs review** on the Setup page; if not, show the page and an Ask about its timeout returning no value from it) | "Permissions are checked as you before any content is used. Rejected proposals and injected instructions don't become facts." |
+| 2:50 to 3:00 | Evidence and close | One line from EVAL.md (dev split, measured with Gemini 2.5 Flash, synthetic data): "confidently wrong answers: Verity 5.0 percent, strongest baseline 18.8 percent". Then the logo | "Verity: context you can ship on." |
+| 3:00 to 4:30 | Optional | Architecture (Forge functions, SQL, queue, Forge LLM; Runs on Atlassian; no egress, no write scopes), the Setup page (admin, indexing progress, kill switch, budget), the Ask tab | |
+
+Replace the dev-split numbers with the held-out numbers if the held-out run is in EVAL.md by recording time, and say
+which split and model they come from.
 
 ## Do not say
 
 - Anything about runtime state being observed.
-- Percentages or "beats X" claims without a [MEASURED] row in EVAL.md.
+- "Beats every baseline" or "more accurate than X": V's accuracy is within the intervals of the strongest baseline.
+  The supported claim is "far fewer confidently wrong answers".
+- "Tested with two real users" (the two-user permission run was not done; PERM-01..12 run offline).
+- "Rovo agent tested" unless the Rovo chat check was done.
 - "Production tested" unless a fresh-site install passed.
