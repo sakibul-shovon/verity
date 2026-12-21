@@ -109,3 +109,6 @@ The **adversarial** set is ADV-01..12 in `apps/forge/test/adversarial.test.ts` a
 
 No run has been made yet. Dev runs are for development; the held-out run is made once, after tuning stops, and its raw outputs are
 committed under `packages/eval/results/<date>-heldout/` together with the report.
+
+## Amendment 2026-12-22: model run not feasible on the free Groq tier
+The only credential available was a free Groq key (100 requests per model per day, 10 per minute, 8,000 tokens per minute). Two dev questions for system V alone consumed about 62 requests, and the run did not finish in 7 minutes. A full dev run needs thousands of requests, so no dev or held-out run was made. **No [MEASURED] model results exist.** The held-out set stays unfrozen and untouched. A run needs a key with real quota (for example an Anthropic API key); the command is `npm run eval -- --split dev` then `--split heldout`, once.

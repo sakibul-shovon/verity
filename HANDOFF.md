@@ -216,3 +216,8 @@ Phase 02 can start in parallel in a separate worktree.
 **Not verified (needs a signed-in human):** the actual rendering of the byline, modal, banner, Setup and Jira panel; `context.extension.content.id` / `issue.key` shapes in a real invocation. The automated browser hit a bot check on the site.
 **Dev data note:** an old test attestation (100 rpm) makes `rate_limit.rpm` CONFLICTED. Revoke it before recording J1. A fake personal dismissal exists for persona `acct-B` (harmless).
 **Next:** human check (see report), then J1 end to end and screenshots; Phase 08 can start in parallel.
+
+## 2026-12-22 — takeover: merge, deploy, eval blocker
+- Reviewed phase 07 UI code (resolvers resolve the principal, check visibility first, authorize writes on the server; no protected file changed). Merged 07, 08, 09 into `main` (5b192eb), `npm run check` green (295 tests).
+- Deployed `verity-main` 3.9.0 to development; `forge lint` clean; eligible for Runs on Atlassian. On-screen render of the UI is still UNVERIFIED (needs a human with a browser).
+- Eval: free Groq quota cannot carry a run (see the amendment in `docs/EVAL.md`). No measured results exist; the submission must not claim any.
