@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import ForgeReconciler, {
   Button,
+  ProgressBar,
   Heading,
   Inline,
   Label,
@@ -138,16 +139,29 @@ const App = () => {
           Nothing indexed yet. Save the settings above; indexing starts within five minutes.
         </Text>
       ) : (
-        <Text>
-          {`${b.indexed} of ${b.total} sources indexed, ${b.pending} pending, ${b.failed} need attention. Counts include only sources you can read.`}
-        </Text>
+        <Stack space="space.100">
+          <ProgressBar
+            ariaLabel="Indexing progress"
+            value={b.total > 0 ? b.indexed / b.total : 0}
+            appearance={b.indexed === b.total ? 'success' : 'default'}
+          />
+          <Text>
+            {`${b.indexed} of ${b.total} sources indexed, ${b.pending} pending, ${b.failed} need attention. Counts include only sources you can read.`}
+          </Text>
+        </Stack>
       )}
       {data.budget.paused ? (
         <SectionMessage appearance="warning" title="AI budget used up">
           <Text>Indexing is paused and Verity is read-only until the budget resets.</Text>
         </SectionMessage>
       ) : (
-        <Text>{`AI budget used: ${data.budget.usedPercent}% of the tightest limit.`}</Text>
+        <Stack space="space.100">
+          <ProgressBar
+            ariaLabel="AI budget used"
+            value={Math.min(1, data.budget.usedPercent / 100)}
+          />
+          <Text>{`AI budget used: ${data.budget.usedPercent}% of the tightest limit (hour, day or lifetime).`}</Text>
+        </Stack>
       )}
 
       <Heading as="h3">Needs review</Heading>
