@@ -1,4 +1,4 @@
-﻿# PROGRESS — phase tracker (live status)
+# PROGRESS — phase tracker (live status)
 
 > **Every coding agent starts here.** Read order:
 > 1. `AGENTS.md` (rules)
@@ -213,8 +213,9 @@ Target dates (Bangladesh time):
 ---
 
 ## Phase 10 — Submission
-**Status:** IN PROGRESS (video and Devpost submission by the human) · **Plan refs:** §26, §27 · **Checkpoint:** C4
-- [x] Video research, existing-film visual audit, timed 3:20 treatment and production gates documented (`0eacc1a`); replacement film not rendered
+**Status:** IN PROGRESS (local film rendered; public upload and Devpost submission pending) · **Plan refs:** §26, §27 · **Checkpoint:** C4
+- [x] Video research, existing-film visual audit, timed 3:20 treatment and production gates documented (`0eacc1a`)
+- [x] Replacement film rendered locally: 3:22.9, 1080p/30fps, original motion graphics, narration and real dev-site footage (`c053076`, `f179a1d`); 64 production preflight checks and 309 repository tests passed. Public upload remains pending.
 - [ ] Demo video recorded (core ≤ 3:00, total < 5:00), uploaded publicly to YouTube
 - [x] `docs/devpost.md` text with [MEASURED] numbers and limitations
 - [ ] Fresh-site install test #2 (not done: no second site)
