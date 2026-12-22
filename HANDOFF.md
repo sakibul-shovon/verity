@@ -254,3 +254,11 @@ Evidence ladder, status cards, "what you can say", annotated draft check, specif
 - Production 2.4.0 deployed with this fix (eligible for Runs on Atlassian).
 - Known limits for real users (not fixed): "throttled above 500 rpm" (bounds) stays unverifiable; durations worded without "timeout" are not mapped; pages indexed before the fix keep their old subject until edited or re-indexed.
 - Tooling note: run vitest from PowerShell (`E:\`); Git Bash's lowercase `e:` path loads vitest twice and every suite fails with "reading 'config'".
+
+## 2026-12-22 21:35 BST — Phase 10 video research and treatment
+
+- Completed in `0eacc1a`: official 2026 rules/judging research, prior-winner submission analysis, sampled visual review of a winning demo and an official product demo, and inspection of the existing 167-second local film. Sources and evidence limits are in `docs/video-plan-2026-12-22.md` and `docs/video-audit-2026-12-22.md`.
+- Proposed a 3:20 evidence-led cut, a 408-word script section, shot timings, motion/sound direction, claim ledger, decision challenges, fallbacks and acceptance gates. The supplied example prompt was treated as reference material from another project.
+- Validation: git pull current; npm run check green (309 tests, 33 files); new documentation formatting checked. No application or release state changed. Downloaded reference media is ignored and must not be included in the submission.
+- Next: validate actual current release state, make the opening animatic and scratch edit, audition audio, record missing real interactions, then render and review. Replacement film, audience test and upload remain incomplete. Existing soundtrack was not auditioned; no audio-quality verdict was inferred from frames. Production fresh-site acceptance remains unverified.
+- Assumptions: presentation work is Phase 10 despite the stale Phase 01 tracker. Preserve existing video assets; the recorded v2.5 release may make earlier unreleased-fixture instructions stale. Do not force a demo badge by changing source data.
