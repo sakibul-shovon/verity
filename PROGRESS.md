@@ -185,15 +185,15 @@ Target dates (Bangladesh time):
 ---
 
 ## Phase 08 — Evaluation & seed data
-**Status:** IN PROGRESS · generator, datasets, grading, metrics and baselines done; no model run yet (needs ANTHROPIC_API_KEY); gold awaits human review · **Plan refs:** §19.2 · **Parallel with:** 03, 04, 05
+**Status:** DONE with deferrals (2026-12-22) · dev and held-out runs measured with Gemini 2.5 Flash; gold not human-reviewed; κ subset and ablations not done · **Plan refs:** §19.2 · **Parallel with:** 03, 04, 05
 - [x] Scenario DSL (YAML) + generator → content plan (15 of 20 families; omissions listed in docs/EVAL.md)
 - [~] Dev dataset (Payments, 80 Q, 20 drafts) generated; gold drafted by the agent, **human review pending**
 - [~] **Held-out** dataset (Identity/SSO + HR policy, 120 Q + 40 drafts) generated; hash committed in `docs/EVAL.md`; stays unfrozen until the human reviews the gold
 - [x] Adversarial (12: ADV-01..12, offline, worst-case model), permission (12: PERM-01..12, offline), realistic (16 pages, hand-written; unreviewed gold). Real-model replay of ADV/PERM: UNVERIFIED
 - [~] Baselines B0, B1, B2 implemented (strong B2; never weaken); ablations NOT implemented
 - [x] Runner, metrics (WCA, coverage, selective acc., macro-F1, URR, strict attribution, P/R, cost, latency), bootstrap CIs, report
-- [ ] Blind second-labeler subset (30%) + Cohen's κ
-- [ ] Dev run; then held-out run; results committed with raw outputs
+- [ ] Blind second-labeler subset (30%) + Cohen's κ (not done; gold is agent-drafted and labelled so)
+- [x] Dev run; then held-out run (once, no tuning); results committed with raw outputs (Gemini 2.5 Flash, 22 Dec). Several pre-registered targets not met; reported in EVAL.md
 
 **Exit criteria:** `docs/EVAL.md` holds the pre-registration hash and [MEASURED] results, including failures.
 

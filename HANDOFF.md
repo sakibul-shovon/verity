@@ -232,3 +232,8 @@ Screenshots in `docs/screenshots/` (taken by the user's browser session): page b
 - New: Verity page tabs Check a draft / Ask / Sources (resolvers `ask`, `check` reuse the gateway as the signed-in user), a template-built "Suggested update for the page owner" in the Inspector (DOC_BEHIND and CHANGE_IN_PROGRESS only; never says live; negative control: putting "is live" in the template fails SUG-01), readable subject names. Tests UI-19..22, SUG-01..03, LBL-01; 303 tests green.
 - Verified on screen (docs/screenshots/06-08): Check a draft → Overstated; Ask → Doc behind with per-level values and a receipt; Inspector → suggested update citing PAY-1 and 2026-12-18.
 - Rovo is not available on shovonhackathon (Apps list has no Rovo), so Rovo chat cannot be tested; the Rovo bonus is not claimed.
+
+## 2026-12-22 (afternoon) — held-out run, release docs
+- Held-out run (Gemini 2.5 Flash): V correct 0.717, WCA 0.050; B2 correct 0.775, WCA 0.150. V is three times less often confidently wrong than B2 and catches 11/12 conflicts (B2 4/12), but answers less often and is less accurate overall. H1, H2, H4 and H7 recall not met; H3 met at the threshold. All in docs/EVAL.md and docs/devpost.md.
+- Repo made public (owner's approval), install link (production, sharing with anyone) in JUDGES.md and devpost.md. Production 2.1.0 deployed and eligible.
+- Left for the human: demo video, Devpost submission. Not done: fresh-site install, two-real-user permission run, Rovo chat (Rovo not available on the site), κ subset.

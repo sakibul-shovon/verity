@@ -107,8 +107,26 @@ The **adversarial** set is ADV-01..12 in `apps/forge/test/adversarial.test.ts` a
 
 ## Results
 
-A first dev run exists (see "Dev run 2026-12-22" below; all four systems valid). No held-out run has been made. Dev runs are for development; the held-out run is made once, after tuning stops, and its raw outputs are
+A first dev run exists (see "Dev run 2026-12-22" below; all four systems valid). The held-out run was made once (see "Held-out run 2026-12-22"). Dev runs are for development; the held-out run is made once, after tuning stops, and its raw outputs are
 committed under `packages/eval/results/<date>-heldout/` together with the report.
+
+## Held-out run 2026-12-22 (Gemini 2.5 Flash, free tier) [MEASURED]
+Run once on the **held-out** split (Identity/SSO and HR policy: 120 questions, 40 drafts; dataset hash above), same provider, model and prompts as the dev run. No tuning was done between the dev and held-out runs. System V ran first; the baselines' first attempt failed on the exhausted free-tier quota (B0: 120 of 120 failed), so B0, B1 and B2 were re-run after the daily quota reset, reusing V's raw output (`--reuse V`). Raw outputs and report: `packages/eval/results/2026-12-21-heldout/`. Gold labels were drafted by the agent and are **not human-reviewed**; the blind second-labeler subset and Cohen's kappa were **not done**.
+
+| System | failed | correct | wrong-confident (WCA, lower is better) | coverage | selective acc. | status macro-F1 | strict attribution |
+|---|---|---|---|---|---|---|---|
+| V (Verity) | 0 | 0.717 [0.633, 0.792] | **0.050** [0.017, 0.092] | 0.633 | 0.829 | **0.751** | **0.888** |
+| B0 (plain prompt) | 4 | 0.725 [0.642, 0.808] | 0.067 [0.025, 0.117] | 0.837 | 0.837 | 0.509 | 0.757 |
+| B1 | 3 | 0.700 | 0.133 [0.075, 0.192] | 0.857 | 0.724 | 0.409 | 0.757 |
+| B2 (strong baseline) | 3 | **0.775** [0.700, 0.850] | 0.150 [0.092, 0.217] | 1.000 | 0.731 | 0.614 | 0.645 |
+
+- **Wrong-confident answers:** V 5.0%, B0 6.7%, B1 13.3%, B2 15.0%. V is lowest; its interval overlaps B0's but not B2's.
+- **Accuracy: V does not win.** V is correct on 71.7%, B0 72.5%, **B2 77.5%** (intervals overlap). V answers less often (coverage 0.633) because it abstains when evidence does not agree; on ALIGNED questions it was right 31 of 49 times (B2: 49 of 49).
+- **Where V is different:** CONFLICTED questions: V 11 of 12, B2 4 of 12 (B2 answered ALIGNED 7 times, a confident wrong answer). DOC_BEHIND: both 8 of 8. UNRESOLVED_SCOPE: V 4 of 4, B2 0 of 4.
+- **Draft check (H7):** precision 1.000 (no false alarms) but recall 0.476 (it missed about half of the bad statements). **Recall target not met.**
+- Hypotheses: **H1 not met** (WCA ratio V / B0 = 0.750 [0.200, 2.500]; target <= 0.50). **H2 not met** (coverage 0.633 < 0.70). **H3 met at the threshold** (macro-F1 0.751 >= 0.75). **H4 not met** (strict attribution 0.888 < 0.90). **H7 recall not met.**
+- Summary in one sentence: on held-out data Verity was three times less often confidently wrong than the strongest baseline and caught conflicts the baselines missed, at the cost of answering less often and lower overall accuracy.
+- Limits: n=120, one non-Claude model, agent-drafted gold, synthetic data.
 
 ## Dev run 2026-12-22 (Gemini 2.5 Flash, free tier) [MEASURED]
 Run on the **dev** split only (80 questions, 20 drafts; dataset hash above), provider Google Gemini through its OpenAI-compatible API, model `gemini-2.5-flash` for both the "fast" and "strong" slots. **This is not a Claude model**; production Verity uses the Forge-hosted Claude models, so these numbers describe the pipeline and decision table with a different extractor. Raw outputs and the generated report: `packages/eval/results/2026-12-21-dev/`. Gold labels were drafted by the agent and are **not yet human-reviewed**; the held-out split was **not run**. No tuning has been done on these results.

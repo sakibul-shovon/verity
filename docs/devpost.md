@@ -47,7 +47,11 @@ Verity is a Forge app that sits between your Atlassian knowledge and any AI agen
 
 ## Evaluation
 
-EVAL_BLOCK
+Measured with a non-Claude model (Gemini 2.5 Flash, used only for the offline evaluation; the app itself uses the Forge LLM) on synthetic data with gold labels drafted by us, so read these as indicative. Full tables and every miss: [EVAL.md](https://github.com/sakibul-shovon/verity/blob/main/docs/EVAL.md).
+
+- Held-out split, 120 questions, run once without tuning: **confidently wrong answers 5.0% for Verity vs 15.0% for the strongest baseline** (13.3% and 6.7% for the others).
+- Verity caught 11 of 12 conflicting-evidence cases; the strongest baseline caught 4 and called 7 of them "aligned".
+- The cost: Verity answered less often (63% coverage) and its overall accuracy (71.7%) was below the strongest baseline (77.5%). Draft checking raised no false alarms (precision 1.0) but caught only about half of the bad statements (recall 0.48).
 
 ## What we learned
 

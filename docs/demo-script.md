@@ -36,11 +36,10 @@ no deployment is recorded.
 | 1:55 to 2:15 | In context | The Confluence page: banner "Some statements may be outdated" and the Verity byline item. Jira PAY-1: **Knowledge impact** panel (Doc behind, Done yes, Released yes, the affected pages) | "Owners see it where they work: on the page, and on the Jira issue that caused it." |
 | 2:15 to 2:35 | Any agent (MCP) | Claude Code calling `verity-ask`: `DOC_BEHIND`, per-level values, not established, receipt `vr_…`. Then `verity-verify-receipt` on it: `STILL_VALID` | "Any MCP agent gets the same answer, with a receipt it can re-verify later." |
 | 2:35 to 2:50 | Trust | The change-log page: only "100" was admitted (the rejected 500 is not). The injection page: its claims are quarantined, not used (before recording, check that it appears under **Needs review** on the Setup page; if not, show the page and an Ask about its timeout returning no value from it) | "Permissions are checked as you before any content is used. Rejected proposals and injected instructions don't become facts." |
-| 2:50 to 3:00 | Evidence and close | One line from EVAL.md (dev split, measured with Gemini 2.5 Flash, synthetic data): "confidently wrong answers: Verity 5.0 percent, strongest baseline 18.8 percent". Then the logo | "Verity: context you can ship on." |
+| 2:50 to 3:00 | Evidence and close | One line from EVAL.md (held-out split, measured with Gemini 2.5 Flash, synthetic data): "confidently wrong answers: Verity 5 percent, strongest baseline 15 percent". Then the logo | "Verity: context you can ship on." |
 | 3:00 to 4:30 | Optional | Architecture (Forge functions, SQL, queue, Forge LLM; Runs on Atlassian; no egress, no write scopes), the Setup page (admin, indexing progress, kill switch, budget), the Ask tab | |
 
-Replace the dev-split numbers with the held-out numbers if the held-out run is in EVAL.md by recording time, and say
-which split and model they come from.
+Say which split and model the numbers come from. Do not claim higher accuracy: on held-out data the strongest baseline was more accurate overall (77.5 vs 71.7 percent).
 
 ## Do not say
 
