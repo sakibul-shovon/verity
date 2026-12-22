@@ -45,7 +45,7 @@ Verity is a Forge app that sits between your Atlassian knowledge and any AI agen
 ## Accomplishments that we're proud of
 
 - A real MCP client (Claude Code, signed in as a real user) gets `DOC_BEHIND` with per-level values and a receipt, and an overstated draft is flagged, on a real site.
-- 307 automated tests, including 12 permission cases, 12 adversarial cases against a worst-case model, and authorization tests for attestations.
+- 309 automated tests, including 12 permission cases, 12 adversarial cases against a worst-case model, and authorization tests for attestations.
 - 30 concurrent budget reservations against a cap of 5 granted exactly 5 on the real database.
 
 ## Evaluation
