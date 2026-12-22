@@ -40,13 +40,20 @@ The Demo Loader app is **not built yet**. Create this by hand (5 minutes), in th
 - **Jira issue** in the enabled project: summary `Raise Payments API rate limit to 500 rpm`, description
   `Raise the Payments API rate limit from 100 to 500 requests per minute for production.`
   Create a fix version `v2.4` and set it on the issue.
+- To see the release checklist on the Jira panel, add a second pair: **Page C** (title "Billing Service limits"):
+  `The Billing Service request timeout is 10 seconds.` and a Jira issue `Raise Billing Service request timeout to 30 seconds`,
+  description `Raise the Billing Service request timeout from 10 to 30 seconds for production.`, fix version `v2.5` (not released), status Done.
+  The issue's **Knowledge impact** panel then shows *Change in progress*; **Simulate release** shows *Doc behind* and the wording the page will need
+  **[VERIFIED on screen, screenshot 09]**. Releasing v2.5 makes Page C show the banner within five minutes.
 
 ## 5. Try it without any AI client (fastest)
 
-Open **Apps → Verity** in Confluence. The page has three tabs **[VERIFIED on screen; screenshots 03 and 04 in docs/screenshots/]**:
+Open **Apps → Verity** in Confluence. The page has five tabs **[VERIFIED on screen; screenshots 03, 04, 07 and 08 in docs/screenshots/]**:
 
+- **Overview:** every fact in the pages and issues you can read, by status (donut chart), and a "Needs an owner" list of the facts that disagree with the evidence, with links to the page and the Jira issue.
 - **Check a draft:** paste an answer an AI assistant wrote (a sample is prefilled: "The Payments API rate limit is 500 requests per minute and it is live in production."). Each sentence gets a verdict: Supported, Overstated, Contradicted, Contested or Not checkable, with the evidence one click away.
 - **Ask:** "What is the Payments API rate limit?" shows the status, what each lifecycle level says, and a receipt id.
+- **Re-check a receipt:** paste a receipt id from an earlier answer. "Still holds" or "The evidence has changed since this answer", with what changed. Only the person a receipt was issued to (or a Verity admin) can re-check it.
 - **Sources:** what Verity has indexed that you may read.
 
 This uses the same gateway as the Rovo agent and the MCP tools, so permissions apply in the same way.

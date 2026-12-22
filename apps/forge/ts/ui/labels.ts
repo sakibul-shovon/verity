@@ -17,9 +17,9 @@ const ACRONYMS = new Set([
   'mfa',
   'hr',
 ]);
-const UNITS = new Set([
-  'rpm',
-  'rps',
+// Only rate units add meaning to a name; storage units (ms, MB, days) would contradict the shown value.
+const UNITS = new Set(['rpm', 'rps']);
+const STORAGE_UNITS = new Set([
   'ms',
   's',
   'sec',
@@ -52,6 +52,9 @@ export function attributeLabel(attributeId: string): string {
   const last = ws.at(-1);
   if (ws.length > 1 && last !== undefined && UNITS.has(last.toLowerCase())) {
     return `${ws.slice(0, -1).join(' ')} (${last})`;
+  }
+  if (ws.length > 1 && last !== undefined && STORAGE_UNITS.has(last.toLowerCase())) {
+    return ws.slice(0, -1).join(' ');
   }
   return ws.join(' ');
 }

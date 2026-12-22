@@ -206,7 +206,7 @@ Target dates (Bangladesh time):
 - [x] README, `docs/JUDGES.md`, `docs/THREAT_MODEL.md`, `docs/agent-integration.md`, `docs/demo-script.md`, `docs/devpost.md` drafted (unverified items are labelled; placeholders for links and results)
 - [x] `forge lint` clean; `forge eligibility` eligible (development 3.9.0, production 2.0.0); lint-manifest green
 - [~] Production deployed (verity-main 2.1.0, eligible), Distribution → Sharing with anyone enabled, install link in JUDGES.md and devpost.md. **Not done:** install on a fresh site; install on fresh site #1 → all §27 criteria for the chosen Gate 0 path
-- [x] Feature freeze (22 Dec, after the Ask / Check a draft / suggested update work)
+- [x] Feature freeze (22 Dec, after: Ask, Check a draft, suggested wording, UI redesign with the evidence ladder, Overview, receipt re-check, release wording in Jira)
 
 **Exit criteria:** C3: acceptance criteria pass on a fresh site.
 

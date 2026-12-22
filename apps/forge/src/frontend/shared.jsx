@@ -222,21 +222,9 @@ const ACRONYMS = new Set([
   'mfa',
   'hr',
 ]);
-const UNITS = new Set([
-  'rpm',
-  'rps',
-  'ms',
-  's',
-  'sec',
-  'min',
-  'mb',
-  'gb',
-  'tb',
-  'days',
-  'hours',
-  'pct',
-  'percent',
-]);
+// Only rate units add meaning to a name; storage units (ms, MB, days) would contradict the shown value.
+const UNITS = new Set(['rpm', 'rps']);
+const STORAGE_UNITS = new Set(['ms', 's', 'sec', 'min', 'mb', 'gb', 'tb', 'days', 'hours', 'pct', 'percent']);
 const words = (x) =>
   x
     .replace(/^[a-z]+:/, '')
@@ -254,7 +242,9 @@ export const subjectLabel = (key) => {
   const a =
     ws.length > 1 && UNITS.has(last.toLowerCase())
       ? `${ws.slice(0, -1).join(' ')} (${last})`
-      : ws.join(' ');
+      : ws.length > 1 && STORAGE_UNITS.has(last.toLowerCase())
+        ? ws.slice(0, -1).join(' ')
+        : ws.join(' ');
   return `${e}: ${a}`;
 };
 

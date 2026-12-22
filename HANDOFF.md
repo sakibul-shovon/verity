@@ -240,3 +240,10 @@ Screenshots in `docs/screenshots/` (taken by the user's browser session): page b
 
 ## 2026-12-22 (afternoon) — UI redesign verified on screen
 Evidence ladder, status cards, "what you can say", annotated draft check, specific banner, Jira card with lifecycle steps, Setup progress bars. Verified on screen (docs/screenshots/01-06, replacing the earlier set). Setup "Needs review" shows the injected timeout claim (9999 seconds) held back, which the demo uses. Production redeployed with this UI.
+
+## 2026-12-22 (evening) — Overview, receipt re-check, release wording; demo data
+- New (tests UI-23..26): Overview tab (all facts in readable sources by status, donut chart, "Needs an owner"), Re-check a receipt tab (issuer or admin only; others get NOT_FOUND), Jira panel "Update these pages with the release" (template wording from the same hypothetical evidence as Simulate release; never says live). 307 tests green.
+- Bug found on screen: the Verity page went blank because `Grid` is not exported by @forge/react 12.6.2. Removed it, wrapped each tab in an error boundary, and checked every used component against the installed exports.
+- Labels drop storage units ("timeout (ms)" read wrong next to "10 seconds"); rate units stay ("rate limit (rpm)").
+- Demo data created on the dev site with the owner's Atlassian API token (REST): page "Billing Service limits" (id 1114116, "timeout is 10 seconds"), Jira PAY-2 (Done, fix version v2.5 unreleased). Verified through MCP: CHANGE_IN_PROGRESS now, DOC_BEHIND after a simulated release. **Do not release v2.5 before recording the video**; the release is a scene.
+- Screenshots 07-09 in docs/screenshots. Production redeployed.

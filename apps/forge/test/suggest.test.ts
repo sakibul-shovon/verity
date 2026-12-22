@@ -48,7 +48,7 @@ describe('subject labels', () => {
     expect(subjectLabel('sys:payment-api|rate_limit.rpm')).toBe('Payment API: rate limit (rpm)');
     expect(entityLabel('sys:okta-sso')).toBe('Okta SSO');
     expect(attributeLabel('owner')).toBe('owner');
-    expect(attributeLabel('timeout.ms')).toBe('timeout (ms)');
+    expect(attributeLabel('timeout.ms')).toBe('timeout');
   });
 });
 

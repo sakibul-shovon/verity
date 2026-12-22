@@ -20,7 +20,10 @@ Verity is a Forge app that sits between your Atlassian knowledge and any AI agen
 - **Six statuses from a deterministic decision table:** Aligned, Change in progress, Doc behind, Conflicted, Unresolved scope, Insufficient evidence. A headline value is given only when the evidence agrees.
 - **Check a draft.** Paste or send an AI answer; every sentence gets a verdict (Supported, Overstated, Contradicted, Contested, Not checkable). "The rate limit is 500 and it is live in production" becomes **Overstated**: only evidenced up to a recorded release; deployment and runtime are not established.
 - **Fix the doc.** When a page is behind, the Claim Inspector proposes honest wording for the page owner, built by a fixed template from the evidence (it cites the issue and release date and never calls the value live). Verity never edits pages.
-- **Where people work:** a page banner and byline item in Confluence, a Claim Inspector, a "Knowledge impact" panel on the Jira issue with Simulate release, a Setup page, and a Verity page with Ask and Check a draft.
+- **Before you release.** The Jira issue's "Knowledge impact" panel lists the pages that state the fact the issue changes. Simulate release shows how their status will change and the wording each page will need once the release is recorded.
+- **Overview.** One view of every fact in the pages and issues you can read, by status, with the facts that disagree with the evidence listed for their owners.
+- **Receipts you can re-check.** Paste a receipt from an earlier answer: "Still holds", or what changed since. "Was what the assistant told me yesterday still true today?" has an answer.
+- **Where people work:** a page banner and byline item in Confluence, the evidence inspector, the Jira panel, a Setup page, and a Verity page with Overview, Check a draft, Ask and Re-check a receipt.
 - **For any agent:** five MCP tools (ask, check_answer, verify_receipt, impact, get_claim) and a Rovo agent. Every answer carries a receipt that can be re-verified later and turns CHANGED, with a reason, when the evidence moves.
 - **Permissions first.** Each request checks what the asking user may read *before* any content is used. A hidden Jira issue contributes nothing, not even a count.
 
@@ -42,7 +45,7 @@ Verity is a Forge app that sits between your Atlassian knowledge and any AI agen
 ## Accomplishments that we're proud of
 
 - A real MCP client (Claude Code, signed in as a real user) gets `DOC_BEHIND` with per-level values and a receipt, and an overstated draft is flagged, on a real site.
-- 303 automated tests, including 12 permission cases, 12 adversarial cases against a worst-case model, and authorization tests for attestations.
+- 307 automated tests, including 12 permission cases, 12 adversarial cases against a worst-case model, and authorization tests for attestations.
 - 30 concurrent budget reservations against a cap of 5 granted exactly 5 on the real database.
 
 ## Evaluation

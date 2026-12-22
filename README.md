@@ -27,8 +27,10 @@ A deterministic decision table turns the levels into one of six statuses (`ALIGN
 |---|---|
 | ![Page banner and byline](docs/screenshots/01-confluence-page.png) | ![Evidence inspector](docs/screenshots/02-evidence-inspector.png) |
 | Confluence page: banner and the Verity byline | Evidence inspector: the ladder, what you can say, suggested wording |
-| ![Check a draft](docs/screenshots/03-check-draft.png) | ![Jira knowledge impact](docs/screenshots/05-jira-knowledge-impact.png) |
-| Check a draft: an overstated AI answer | Jira: the facts this issue changes |
+| ![Check a draft](docs/screenshots/03-check-draft.png) | ![Overview](docs/screenshots/07-overview.png) |
+| Check a draft: an overstated AI answer | Overview: every fact you can read, by status |
+| ![Jira release simulation](docs/screenshots/09-jira-simulate-release.png) | ![Receipt re-check](docs/screenshots/08-recheck-receipt.png) |
+| Jira: simulate a release and get the page wording it will need | Re-check an earlier answer by its receipt |
 
 ## Try it
 
