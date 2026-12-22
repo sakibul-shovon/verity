@@ -237,3 +237,6 @@ Screenshots in `docs/screenshots/` (taken by the user's browser session): page b
 - Held-out run (Gemini 2.5 Flash): V correct 0.717, WCA 0.050; B2 correct 0.775, WCA 0.150. V is three times less often confidently wrong than B2 and catches 11/12 conflicts (B2 4/12), but answers less often and is less accurate overall. H1, H2, H4 and H7 recall not met; H3 met at the threshold. All in docs/EVAL.md and docs/devpost.md.
 - Repo made public (owner's approval), install link (production, sharing with anyone) in JUDGES.md and devpost.md. Production 2.1.0 deployed and eligible.
 - Left for the human: demo video, Devpost submission. Not done: fresh-site install, two-real-user permission run, Rovo chat (Rovo not available on the site), κ subset.
+
+## 2026-12-22 (afternoon) — UI redesign verified on screen
+Evidence ladder, status cards, "what you can say", annotated draft check, specific banner, Jira card with lifecycle steps, Setup progress bars. Verified on screen (docs/screenshots/01-06, replacing the earlier set). Setup "Needs review" shows the injected timeout claim (9999 seconds) held back, which the demo uses. Production redeployed with this UI.

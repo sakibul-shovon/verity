@@ -21,6 +21,15 @@ Verity tells AI agents (Rovo, or any MCP client) what your Confluence docs say, 
 
 A deterministic decision table turns the levels into one of six statuses (`ALIGNED`, `CHANGE_IN_PROGRESS`, `DOC_BEHIND`, `CONFLICTED`, `UNRESOLVED_SCOPE`, `INSUFFICIENT`). Language models extract statements from documents; they never decide a status.
 
+## Screens
+
+| | |
+|---|---|
+| ![Page banner and byline](docs/screenshots/01-confluence-page.png) | ![Evidence inspector](docs/screenshots/02-evidence-inspector.png) |
+| Confluence page: banner and the Verity byline | Evidence inspector: the ladder, what you can say, suggested wording |
+| ![Check a draft](docs/screenshots/03-check-draft.png) | ![Jira knowledge impact](docs/screenshots/05-jira-knowledge-impact.png) |
+| Check a draft: an overstated AI answer | Jira: the facts this issue changes |
+
 ## Try it
 
 - Judges: [docs/JUDGES.md](docs/JUDGES.md) (open the Verity page once and approve the app, because Verity reads as you).
