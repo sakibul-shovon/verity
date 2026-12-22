@@ -55,12 +55,10 @@ Node **≥ 24.22.1** is required (Forge CLI minimum).
 │   └── eval/        src/{runner,metrics,report}.ts  src/baselines/  datasets/{dev,heldout,adversarial,permission,realistic}/
 │                    results/<date>/
 ├── apps/
-│   ├── forge/       manifest.yml  src/{index.ts,triggers/,consumers/,actions/,resolvers/,adapters/,
-│   │                repo/,security/,agent/prompt.md,frontend/}
-│   ├── demo-loader/ separate Forge app (write scopes, demo content only)
-│   └── probe/       Gate 0 throwaway probes
-├── docs/            JUDGES.md EVAL.md THREAT_MODEL.md agent-integration.md demo-script.md devpost.md
-│                    gate0-results.md  screenshots/  templates/PHASE_COMPLETION.md
+│   └── forge/       manifest.yml  src/{index.ts,triggers/,consumers/,actions/,resolvers/,adapters/,
+│                    repo/,security/,agent/prompt.md,frontend/}
+├── docs/            JUDGES.md EVAL.md THREAT_MODEL.md agent-integration.md devpost.md PRIVACY.md TERMS.md
+│                    images/  screenshots/  templates/PHASE_COMPLETION.md
 └── scripts/         sync-core.mjs  check.mjs  lint-manifest.mjs
 ```
 Files outside this structure require a note in `HANDOFF.md` and the lead's approval.

@@ -6,8 +6,4 @@ PLAN.md
 package-lock.json
 apps/*/src
 apps/forge-dev
-apps/probe
 packages/eval/results/
-
-docs/video-production/public/
-docs/video-production/out/

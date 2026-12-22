@@ -40,3 +40,7 @@ apps/forge-dev/
 
 # smoke runs are not results
 packages/eval/results/*-smoke/
+
+# Local video work, not part of the product
+docs/video-production/
+docs/video-research/

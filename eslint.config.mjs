@@ -8,7 +8,7 @@ export default tseslint.config(
       '**/coverage/**',
       'apps/*/src/**',
       'apps/forge-dev/**',
-      'apps/probe/**',
+      'docs/**',
     ],
   },
   ...tseslint.configs.strictTypeChecked,
