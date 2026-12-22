@@ -4,7 +4,6 @@ import ForgeReconciler, {
   Button,
   Code,
   DonutChart,
-  Grid,
   Link,
   Heading,
   Inline,
@@ -282,8 +281,9 @@ const Overview = ({ onInspect }) => {
   );
   return (
     <Stack space="space.300">
-      <Grid templateColumns="minmax(220px, 300px) 1fr" gap="space.400" alignItems="center">
+      <Inline space="space.400" alignBlock="center" shouldWrap>
         <DonutChart
+          width={280}
           data={chart}
           colorAccessor="status"
           valueAccessor="count"
@@ -311,7 +311,7 @@ const Overview = ({ onInspect }) => {
             ))}
           </Stack>
         </Stack>
-      </Grid>
+      </Inline>
       <Stack space="space.100">
         <Heading as="h3" size="small">
           {attention.length > 0 ? 'Needs an owner' : 'Facts'}
@@ -448,6 +448,20 @@ const Sources = ({ data }) => (
   </Stack>
 );
 
+/** Keeps one broken panel from blanking the whole page. */
+class Safe extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { failed: false };
+  }
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    return this.state.failed ? <Failure code="internal" /> : this.props.children;
+  }
+}
+
 const App = () => {
   const [data, setData] = useState(null);
   const [inspect, setInspect] = useState(null);
@@ -489,27 +503,27 @@ const App = () => {
         </TabList>
         <TabPanel>
           <Box paddingBlock="space.200">
-            <Overview onInspect={setInspect} />
+            <Safe><Overview onInspect={setInspect} /></Safe>
           </Box>
         </TabPanel>
         <TabPanel>
           <Box paddingBlock="space.200">
-            <CheckBox onInspect={setInspect} />
+            <Safe><CheckBox onInspect={setInspect} /></Safe>
           </Box>
         </TabPanel>
         <TabPanel>
           <Box paddingBlock="space.200">
-            <AskBox onInspect={setInspect} />
+            <Safe><AskBox onInspect={setInspect} /></Safe>
           </Box>
         </TabPanel>
         <TabPanel>
           <Box paddingBlock="space.200">
-            <ReceiptCheck />
+            <Safe><ReceiptCheck /></Safe>
           </Box>
         </TabPanel>
         <TabPanel>
           <Box paddingBlock="space.200">
-            <Sources data={data} />
+            <Safe><Sources data={data} /></Safe>
           </Box>
         </TabPanel>
       </Tabs>
