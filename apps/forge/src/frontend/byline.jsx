@@ -1,5 +1,13 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import ForgeReconciler, { Button, Inline, SectionMessage, Stack, Text } from '@forge/react';
+import ForgeReconciler, {
+  Box,
+  Button,
+  Inline,
+  SectionMessage,
+  Stack,
+  Text,
+  xcss,
+} from '@forge/react';
 import {
   Failure,
   Inspector,
@@ -19,6 +27,13 @@ const NOTICE = {
   indexing: ['information', 'Verity is still indexing this page. Check back in a minute.'],
   empty: ['information', 'No checkable facts (limits, owners, timeouts) were found on this page.'],
 };
+
+const row = xcss({
+  borderColor: 'color.border',
+  borderStyle: 'solid',
+  borderWidth: 'border.width',
+  borderRadius: 'border.radius',
+});
 
 const App = () => {
   const [data, setData] = useState(null);
@@ -51,22 +66,33 @@ const App = () => {
           <Text>This page changed after it was last indexed. Statuses may be out of date.</Text>
         </SectionMessage>
       ) : null}
-      <Text>
+      <Text weight="semibold">
         {attention > 0
-          ? `${attention} of ${data.items.length} statements need attention.`
-          : `${data.items.length} statements checked. None need attention.`}
+          ? `${String(attention)} of ${String(data.items.length)} facts on this page need attention`
+          : `${String(data.items.length)} facts checked. The evidence agrees with this page.`}
       </Text>
       {data.items.map((i) => (
-        <Stack key={i.subject} space="space.050">
-          <Inline space="space.100" alignBlock="center">
-            <StatusLozenge status={i.status} />
-            <Text>{subjectLabel(i.subject)}</Text>
-            <Button appearance="subtle" onClick={() => setOpen(i.subject)}>
-              Inspect
-            </Button>
-          </Inline>
-          <Text>{i.headline ? `${i.reason} (${i.headline})` : i.reason}</Text>
-        </Stack>
+        <Box
+          key={i.subject}
+          padding="space.150"
+          backgroundColor="elevation.surface.raised"
+          xcss={row}
+        >
+          <Stack space="space.075">
+            <Inline space="space.100" alignBlock="center" spread="space-between">
+              <Inline space="space.100" alignBlock="center">
+                <StatusLozenge status={i.status} />
+                <Text weight="medium">{subjectLabel(i.subject)}</Text>
+              </Inline>
+              <Button appearance="default" spacing="compact" onClick={() => setOpen(i.subject)}>
+                Evidence
+              </Button>
+            </Inline>
+            <Text size="small" color="color.text.subtle">
+              {i.headline ? `${i.reason} Value: ${i.headline}.` : i.reason}
+            </Text>
+          </Stack>
+        </Box>
       ))}
       {open ? <Inspector subject={open} onClose={() => setOpen(null)} onChanged={load} /> : null}
     </Stack>

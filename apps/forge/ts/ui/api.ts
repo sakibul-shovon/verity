@@ -127,7 +127,9 @@ export async function pageClaims(
   };
 }
 
-export type Banner = { show: false } | { show: true; count: number };
+export type Banner =
+  | { show: false }
+  | { show: true; count: number; items: { label: string; status: Status; reason: string }[] };
 
 /** Page banner: only DOC_BEHIND or CONFLICTED statements. */
 export async function pageBanner(
@@ -137,8 +139,16 @@ export async function pageBanner(
 ): Promise<Banner> {
   const r = await pageClaims(deps, principal, ref);
   if (r.state !== 'ok') return { show: false };
-  const n = r.items.filter((i) => ATTENTION.includes(i.status)).length;
-  return n > 0 ? { show: true, count: n } : { show: false };
+  const hits = r.items.filter((i) => ATTENTION.includes(i.status));
+  return hits.length > 0
+    ? {
+        show: true,
+        count: hits.length,
+        items: hits
+          .slice(0, 3)
+          .map((i) => ({ label: subjectLabel(i.subject), status: i.status, reason: i.reason })),
+      }
+    : { show: false };
 }
 
 export interface InspectRow {
@@ -403,6 +413,7 @@ export interface ImpactPanel {
     afterRelease: Status | null;
     completed: boolean;
     released: boolean;
+    deployed: boolean;
     docs: { title: string; url: string }[];
   }[];
 }
@@ -429,6 +440,7 @@ export async function issuePanel(
       afterRelease: s.afterRelease ?? null,
       completed: own.some((e) => e.kind === 'WORK_COMPLETED'),
       released: own.some((e) => e.kind === 'RELEASE_RECORDED'),
+      deployed: own.some((e) => e.kind === 'DEPLOYMENT_RECORDED'),
       docs: s.affectedDocs,
     });
   }

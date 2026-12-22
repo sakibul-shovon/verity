@@ -2,8 +2,10 @@ import React, { useEffect, useState } from 'react';
 import ForgeReconciler, {
   Box,
   Button,
+  Code,
   Heading,
   Inline,
+  LoadingButton,
   Lozenge,
   SectionMessage,
   Stack,
@@ -14,17 +16,50 @@ import ForgeReconciler, {
   Text,
   TextArea,
   Textfield,
+  xcss,
 } from '@forge/react';
 import { invoke } from '@forge/bridge';
-import { Failure, Inspector, LEVEL_LABEL, Loading, StatusLozenge, call } from './shared';
+import {
+  Failure,
+  Inspector,
+  Ladder,
+  Loading,
+  SafeToSay,
+  StatusCard,
+  call,
+  safeToSay,
+} from './shared';
 
 const VERDICT = {
-  SUPPORTED: { appearance: 'success', text: 'Supported' },
-  OVERSTATED: { appearance: 'moved', text: 'Overstated' },
-  CONTRADICTED: { appearance: 'removed', text: 'Contradicted' },
-  CONTESTED: { appearance: 'removed', text: 'Contested' },
-  UNVERIFIABLE: { appearance: 'default', text: 'Not checkable' },
+  SUPPORTED: {
+    appearance: 'success',
+    text: 'Supported',
+    tone: 'color.background.accent.green.subtlest',
+  },
+  OVERSTATED: {
+    appearance: 'moved',
+    text: 'Overstated',
+    tone: 'color.background.accent.orange.subtlest',
+  },
+  CONTRADICTED: {
+    appearance: 'removed',
+    text: 'Contradicted',
+    tone: 'color.background.accent.red.subtlest',
+  },
+  CONTESTED: {
+    appearance: 'removed',
+    text: 'Contested',
+    tone: 'color.background.accent.red.subtlest',
+  },
+  UNVERIFIABLE: { appearance: 'default', text: 'Not checkable', tone: 'elevation.surface.sunken' },
 };
+
+const box = xcss({
+  borderColor: 'color.border',
+  borderStyle: 'solid',
+  borderWidth: 'border.width',
+  borderRadius: 'border.radius',
+});
 
 // Level codes in explanations read as plain words on screen.
 const humanize = (t) =>
@@ -33,80 +68,17 @@ const humanize = (t) =>
     .replace(/\brelease_recorded\b/g, 'release recorded')
     .replace(/\bintended\b/g, 'work completed');
 
-const Verdict = ({ verdict }) => {
-  const v = VERDICT[verdict] ?? VERDICT.UNVERIFIABLE;
-  return <Lozenge appearance={v.appearance}>{v.text}</Lozenge>;
-};
-
 const Receipt = ({ id }) => (
-  <Text>{`Receipt: ${id} (re-verify it later with the verify_receipt tool)`}</Text>
+  <Inline space="space.100" alignBlock="center" shouldWrap>
+    <Text size="small" color="color.text.subtle">
+      Receipt
+    </Text>
+    <Code>{id}</Code>
+    <Text size="small" color="color.text.subtle">
+      Re-check it later with the verify_receipt tool; it reports what changed.
+    </Text>
+  </Inline>
 );
-
-const AskBox = ({ onInspect }) => {
-  const [question, setQuestion] = useState('');
-  const [result, setResult] = useState(null);
-  const [busy, setBusy] = useState(false);
-  const run = async () => {
-    setBusy(true);
-    setResult(await call('ask', { question }));
-    setBusy(false);
-  };
-  return (
-    <Stack space="space.200">
-      <Text>
-        Ask what the evidence says. Verity answers only from pages and issues you can read.
-      </Text>
-      <Textfield
-        placeholder="For example: What is the Payments API rate limit?"
-        onChange={(e) => setQuestion(e.target.value)}
-      />
-      <Box>
-        <Button appearance="primary" isDisabled={busy || question.trim() === ''} onClick={run}>
-          Ask Verity
-        </Button>
-      </Box>
-      {busy ? <Loading /> : null}
-      {result && !busy ? (
-        result.error ? (
-          <Failure code={result.error} />
-        ) : result.subjects.length === 0 ? (
-          <SectionMessage appearance="information" title="No evidence you can see">
-            <Text>
-              Verity found nothing about this in the sources you can read. Name the system in the
-              question (for example "Payments API").
-            </Text>
-          </SectionMessage>
-        ) : (
-          <Stack space="space.200">
-            {result.subjects.map((s) => (
-              <Stack key={s.subject} space="space.100">
-                <Inline space="space.100" alignBlock="center">
-                  <StatusLozenge status={s.status} />
-                  <Text>{s.label}</Text>
-                </Inline>
-                <Text>
-                  {s.headline
-                    ? `Answer: ${s.headline}`
-                    : 'No single value is established. What each level says:'}
-                </Text>
-                {s.levels.map((l) => (
-                  <Text key={l.level}>{`- ${LEVEL_LABEL[l.level]}: ${l.values.join(', ')}`}</Text>
-                ))}
-                <Text>Runtime: Not observed by Verity</Text>
-                <Box>
-                  <Button appearance="subtle" onClick={() => onInspect(s.subject)}>
-                    Show the evidence
-                  </Button>
-                </Box>
-              </Stack>
-            ))}
-            <Receipt id={result.receiptId} />
-          </Stack>
-        )
-      ) : null}
-    </Stack>
-  );
-};
 
 const SAMPLE_DRAFT =
   'The Payments API rate limit is 500 requests per minute and it is live in production.';
@@ -120,46 +92,145 @@ const CheckBox = ({ onInspect }) => {
     setResult(await call('check', { draft }));
     setBusy(false);
   };
+  const counts = result?.sentences
+    ? result.sentences.reduce((m, x) => ({ ...m, [x.verdict]: (m[x.verdict] ?? 0) + 1 }), {})
+    : {};
+  const flagged = (counts.OVERSTATED ?? 0) + (counts.CONTRADICTED ?? 0) + (counts.CONTESTED ?? 0);
   return (
     <Stack space="space.200">
       <Text>
-        Paste an answer an AI assistant wrote. Verity checks each statement against the evidence and
-        flags anything that claims more than the evidence supports.
+        Paste an answer an assistant wrote before anyone acts on it. Each statement is checked
+        against the evidence you can read.
       </Text>
       <TextArea defaultValue={SAMPLE_DRAFT} onChange={(e) => setDraft(e.target.value)} />
       <Box>
-        <Button appearance="primary" isDisabled={busy || draft.trim() === ''} onClick={run}>
+        <LoadingButton
+          appearance="primary"
+          isLoading={busy}
+          isDisabled={draft.trim() === ''}
+          onClick={run}
+        >
           Check the draft
-        </Button>
+        </LoadingButton>
       </Box>
-      {busy ? <Loading /> : null}
       {result && !busy ? (
         result.error ? (
           <Failure code={result.error} />
         ) : (
-          <Stack space="space.200">
+          <Stack space="space.150">
             {result.notes.includes('claim_extraction_unavailable') ? (
               <SectionMessage appearance="warning" title="The language model is unavailable">
                 <Text>No statement could be checked. Try again shortly.</Text>
               </SectionMessage>
             ) : null}
-            {result.sentences.map((x, i) => (
-              <Stack key={`${String(i)}-${x.text}`} space="space.050">
-                <Inline space="space.100" alignBlock="center">
-                  <Verdict verdict={x.verdict} />
-                  {x.label ? <Text>{x.label}</Text> : null}
-                </Inline>
-                <Text>{`"${x.text}"`}</Text>
-                <Text>{humanize(x.explanation)}</Text>
-                {x.subject ? (
+            <Text weight="semibold">
+              {flagged > 0
+                ? `${String(flagged)} of ${String(result.sentences.length)} ${result.sentences.length === 1 ? 'statement claims' : 'statements claim'} more than the evidence supports.`
+                : `No statement claims more than the evidence supports.`}
+            </Text>
+            {result.sentences.map((x, i) => {
+              const v = VERDICT[x.verdict] ?? VERDICT.UNVERIFIABLE;
+              return (
+                <Box
+                  key={`${String(i)}-${x.text}`}
+                  padding="space.200"
+                  backgroundColor={v.tone}
+                  xcss={box}
+                >
+                  <Stack space="space.100">
+                    <Inline space="space.100" alignBlock="center" shouldWrap>
+                      <Lozenge appearance={v.appearance} isBold>
+                        {v.text}
+                      </Lozenge>
+                      {x.label ? (
+                        <Text size="small" color="color.text.subtle">
+                          {x.label}
+                        </Text>
+                      ) : null}
+                    </Inline>
+                    <Text as="em">{`"${x.text}"`}</Text>
+                    <Text>{humanize(x.explanation)}</Text>
+                    {x.subject ? (
+                      <Box>
+                        <Button
+                          appearance="default"
+                          spacing="compact"
+                          onClick={() => onInspect(x.subject)}
+                        >
+                          Show the evidence
+                        </Button>
+                      </Box>
+                    ) : null}
+                  </Stack>
+                </Box>
+              );
+            })}
+            <Receipt id={result.receiptId} />
+          </Stack>
+        )
+      ) : null}
+    </Stack>
+  );
+};
+
+const AskBox = ({ onInspect }) => {
+  const [question, setQuestion] = useState('');
+  const [result, setResult] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const run = async () => {
+    setBusy(true);
+    setResult(await call('ask', { question }));
+    setBusy(false);
+  };
+  return (
+    <Stack space="space.200">
+      <Text>
+        Ask about a limit, owner, timeout or policy. Answers come only from what you can read.
+      </Text>
+      <Textfield
+        placeholder="What is the Payments API rate limit?"
+        onChange={(e) => setQuestion(e.target.value)}
+      />
+      <Box>
+        <LoadingButton
+          appearance="primary"
+          isLoading={busy}
+          isDisabled={question.trim() === ''}
+          onClick={run}
+        >
+          Ask
+        </LoadingButton>
+      </Box>
+      {result && !busy ? (
+        result.error ? (
+          <Failure code={result.error} />
+        ) : result.subjects.length === 0 ? (
+          <SectionMessage appearance="information" title="Nothing you can see answers this">
+            <Text>
+              Name the system in the question, for example "Payments API". Verity does not guess.
+            </Text>
+          </SectionMessage>
+        ) : (
+          <Stack space="space.250">
+            {result.subjects.map((s) => {
+              const rungs = Object.fromEntries(
+                s.levels.map((l) => [l.level, { value: l.values.join(' / ') }]),
+              );
+              return (
+                <Stack key={s.subject} space="space.150">
+                  <StatusCard status={s.status} label={s.label}>
+                    {s.headline ? <Text weight="bold">{s.headline}</Text> : null}
+                  </StatusCard>
+                  <SafeToSay text={safeToSay(rungs)} />
+                  <Ladder rungs={rungs} />
                   <Box>
-                    <Button appearance="subtle" onClick={() => onInspect(x.subject)}>
-                      Show the evidence
+                    <Button spacing="compact" onClick={() => onInspect(s.subject)}>
+                      Sources and quotes
                     </Button>
                   </Box>
-                ) : null}
-              </Stack>
-            ))}
+                </Stack>
+              );
+            })}
             <Receipt id={result.receiptId} />
           </Stack>
         )
@@ -169,20 +240,35 @@ const CheckBox = ({ onInspect }) => {
 };
 
 const Sources = ({ data }) => (
-  <Stack space="space.100">
+  <Stack space="space.150">
     <Text>
-      These are the sources Verity has indexed that you may read. Verity checks this as you, every
-      time.
+      Indexed pages and issues that you can read. Verity checks this as you on every request.
     </Text>
     {data.readable.length === 0 ? (
       <SectionMessage appearance="information" title="Nothing indexed yet">
         <Text>
-          An admin chooses the spaces and projects in Confluence settings, Apps, Verity. The judge
-          guide (docs/JUDGES.md) has a five-minute example to create.
+          A Verity admin chooses spaces and projects in Confluence settings, Apps, Verity. The judge
+          guide has a five-minute example to create.
         </Text>
       </SectionMessage>
     ) : (
-      data.readable.map((s) => <Text key={s.ref}>{`- ${s.title || s.ref}`}</Text>)
+      <Stack space="space.050">
+        {data.readable.map((s) => (
+          <Box
+            key={s.ref}
+            padding="space.100"
+            backgroundColor="elevation.surface.raised"
+            xcss={box}
+          >
+            <Inline space="space.100" alignBlock="center" spread="space-between">
+              <Text>{s.title || s.ref}</Text>
+              <Text size="small" color="color.text.subtlest">
+                {s.ref.startsWith('jira:') ? 'Jira' : 'Confluence'}
+              </Text>
+            </Inline>
+          </Box>
+        ))}
+      </Stack>
     )}
   </Stack>
 );
@@ -208,30 +294,34 @@ const App = () => {
   }
 
   return (
-    <Stack space="space.200">
-      <Heading as="h2">Verity</Heading>
-      <Text>
-        What your documents say, what Jira changed, what was recorded as released, and what no
-        evidence establishes. Verity never claims more than the evidence supports.
-      </Text>
+    <Stack space="space.300">
+      <Stack space="space.100">
+        <Heading as="h1" size="large">
+          Verity
+        </Heading>
+        <Text color="color.text.subtle">
+          Done is not deployed. Released is not live. Verity keeps those apart for every fact an
+          assistant quotes from Confluence or Jira.
+        </Text>
+      </Stack>
       <Tabs id="verity-tabs">
         <TabList>
           <Tab>Check a draft</Tab>
           <Tab>Ask</Tab>
-          <Tab>Sources</Tab>
+          <Tab>{`Sources (${String(data.readable.length)})`}</Tab>
         </TabList>
         <TabPanel>
-          <Box padding="space.200">
+          <Box paddingBlock="space.200">
             <CheckBox onInspect={setInspect} />
           </Box>
         </TabPanel>
         <TabPanel>
-          <Box padding="space.200">
+          <Box paddingBlock="space.200">
             <AskBox onInspect={setInspect} />
           </Box>
         </TabPanel>
         <TabPanel>
-          <Box padding="space.200">
+          <Box paddingBlock="space.200">
             <Sources data={data} />
           </Box>
         </TabPanel>

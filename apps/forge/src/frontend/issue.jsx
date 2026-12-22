@@ -1,41 +1,91 @@
 import React, { useEffect, useState } from 'react';
-import ForgeReconciler, { Button, Inline, Link, SectionMessage, Stack, Text } from '@forge/react';
+import ForgeReconciler, {
+  Box,
+  Button,
+  Icon,
+  Inline,
+  Link,
+  SectionMessage,
+  Stack,
+  Text,
+  xcss,
+} from '@forge/react';
 import { Failure, Loading, StatusLozenge, call, subjectLabel } from './shared';
+
+const card = xcss({
+  borderColor: 'color.border',
+  borderStyle: 'solid',
+  borderWidth: 'border.width',
+  borderRadius: 'border.radius',
+});
+
+const Step = ({ done, label }) => (
+  <Inline space="space.050" alignBlock="center">
+    <Icon
+      glyph={done ? 'check-circle' : 'cross-circle'}
+      label={done ? 'Yes' : 'No'}
+      size="small"
+      color={done ? 'color.icon.success' : 'color.icon.subtle'}
+    />
+    <Text size="small" color={done ? 'color.text' : 'color.text.subtlest'}>
+      {label}
+    </Text>
+  </Inline>
+);
 
 const Item = ({ item }) => {
   const [simulated, setSimulated] = useState(false);
   return (
-    <Stack space="space.100">
-      <Text>{`This issue changes: ${subjectLabel(item.subject)}`}</Text>
-      <Inline space="space.100" alignBlock="center">
-        <StatusLozenge status={item.current} />
-        <Text>{`Done ${item.completed ? 'yes' : 'no'} · Released ${item.released ? 'yes' : 'no'}`}</Text>
-      </Inline>
-      {item.docs.map((d) => (
-        <Text key={d.url}>
-          {'Documented in: '}
-          <Link href={d.url} openNewTab>
-            {d.title || 'page'}
-          </Link>
-        </Text>
-      ))}
-      {item.released ? null : (
-        <Button appearance="subtle" onClick={() => setSimulated(!simulated)}>
-          {simulated ? 'Hide simulation' : 'Simulate release'}
-        </Button>
-      )}
-      {simulated && item.afterRelease ? (
-        <Inline space="space.100" alignBlock="center">
-          <Text>If released:</Text>
+    <Box padding="space.200" backgroundColor="elevation.surface.raised" xcss={card}>
+      <Stack space="space.150">
+        <Inline space="space.100" alignBlock="center" spread="space-between" shouldWrap>
+          <Text weight="semibold">{subjectLabel(item.subject)}</Text>
           <StatusLozenge status={item.current} />
-          <Text>to</Text>
-          <StatusLozenge status={item.afterRelease} />
         </Inline>
-      ) : null}
-      {simulated ? (
-        <Text>Simulation only. Nothing is changed, and runtime state is never observed.</Text>
-      ) : null}
-    </Stack>
+        <Inline space="space.200" shouldWrap>
+          <Step done={item.completed} label="Work done" />
+          <Step done={item.released} label="Release recorded" />
+          <Step done={item.deployed === true} label="Deployment recorded" />
+        </Inline>
+        <Stack space="space.050">
+          <Text size="small" weight="semibold" color="color.text.subtle">
+            PAGES THAT STATE THIS FACT
+          </Text>
+          {item.docs.length === 0 ? (
+            <Text size="small">None found.</Text>
+          ) : (
+            item.docs.map((d) => (
+              <Link key={d.url} href={d.url} openNewTab>
+                {d.title || 'page'}
+              </Link>
+            ))
+          )}
+        </Stack>
+        {item.released ? null : (
+          <Box>
+            <Button spacing="compact" onClick={() => setSimulated(!simulated)}>
+              {simulated ? 'Hide simulation' : 'Simulate release'}
+            </Button>
+          </Box>
+        )}
+        {simulated && item.afterRelease ? (
+          <Box padding="space.150" backgroundColor="elevation.surface.sunken" xcss={card}>
+            <Stack space="space.100">
+              <Inline space="space.100" alignBlock="center">
+                <Text size="small">Now</Text>
+                <StatusLozenge status={item.current} />
+                <Icon glyph="arrow-right" label="becomes" size="small" color="color.icon.subtle" />
+                <Text size="small">After release</Text>
+                <StatusLozenge status={item.afterRelease} />
+              </Inline>
+              <Text size="small" color="color.text.subtle">
+                A simulation. Nothing is changed, and the live system is never checked.
+              </Text>
+            </Stack>
+          </Box>
+        ) : null}
+      </Stack>
+    </Box>
   );
 };
 
@@ -55,7 +105,10 @@ const App = () => {
     );
   }
   return (
-    <Stack space="space.200">
+    <Stack space="space.150">
+      <Text size="small" color="color.text.subtle">
+        Documented facts this issue changes, and where they are written down.
+      </Text>
       {data.items.map((i) => (
         <Item key={i.subject} item={i} />
       ))}
