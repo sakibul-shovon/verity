@@ -10,7 +10,7 @@ _Done is not deployed. Released is not live. Context you can ship on._
 [![Runs on Atlassian](https://img.shields.io/badge/Runs%20on%20Atlassian-eligible-22A06B.svg)](docs/JUDGES.md)
 [![Codegeist 2026](https://img.shields.io/badge/Codegeist-2026-6E5DC6.svg)](docs/devpost.md)
 
-[Install](#try-it) · [How it works](#how-it-works) · [Architecture](ARCHITECTURE.md) · [Evaluation](docs/EVAL.md) · [Security](docs/THREAT_MODEL.md) · [Judge guide](docs/JUDGES.md)
+[▶ Demo video (3 min)](https://youtu.be/s_mhrcYs_X4) · [Install](#try-it) · [How it works](#how-it-works) · [Architecture](ARCHITECTURE.md) · [Evaluation](docs/EVAL.md) · [Security](docs/THREAT_MODEL.md) · [Judge guide](docs/JUDGES.md)
 
 ![Verity's evidence inspector on a real Confluence page](docs/screenshots/02-evidence-inspector.png)
 
