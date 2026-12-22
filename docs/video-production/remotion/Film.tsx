@@ -208,7 +208,7 @@ function Opening() {
           ...rise(f, 160),
         }}
       >
-        Illustrative question Â· actual software evidence follows
+        Illustrative question / actual software evidence follows
       </div>
     </AbsoluteFill>
   );
@@ -324,7 +324,7 @@ function Clip({
           borderRadius: 6,
         }}
       >
-        REAL PRODUCT CAPTURE Â· DEVELOPMENT
+        REAL PRODUCT CAPTURE / DEVELOPMENT
       </div>
     </div>
   );
@@ -425,7 +425,7 @@ function Proof({ scene }: { scene: Scene }) {
           color: P.muted,
         }}
       >
-        Synthetic held-out set Â· Gemini 2.5 Flash Â· gold labels not human-reviewed
+        Synthetic held-out set / Gemini 2.5 Flash / gold labels not human-reviewed
       </div>
       <div
         style={{
@@ -450,7 +450,7 @@ function Proof({ scene }: { scene: Scene }) {
           }}
         >
           <div style={{ width: 500 }}>SYSTEM</div>
-          <div>CONFIDENTLY WRONG Â· LOWER IS BETTER</div>
+          <div>CONFIDENTLY WRONG / LOWER IS BETTER</div>
         </div>
         {[
           ['Verity', 5, P.green],
@@ -486,7 +486,7 @@ function Proof({ scene }: { scene: Scene }) {
           ['Answer coverage', '63.3% / 100%'],
         ].map((r) => (
           <div key={r[0]}>
-            <div style={{ fontSize: 22, color: P.muted }}>{r[0]} Â· Verity / B2</div>
+            <div style={{ fontSize: 22, color: P.muted }}>{r[0]} / Verity / B2</div>
             <div style={{ fontSize: 38, fontWeight: 700, marginTop: 12 }}>{r[1]}</div>
           </div>
         ))}
