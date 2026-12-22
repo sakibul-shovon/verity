@@ -251,6 +251,6 @@ Evidence ladder, status cards, "what you can say", annotated draft check, specif
 ## 2026-12-22 18:10 BST, Phase 10 (generalisation probe)
 - Probed the dev site read-only with new phrasings. Ask handled "How many requests per minute ... throttled?" and "billing svc timeout?"; "Who owns the Payment API?" returned INSUFFICIENT (no owner evidence), as it should.
 - Miss found: the draft "The Payments API allows 100 requests per minute." was UNVERIFIABLE (attribute not grounded), and as page text it would have become a separate custom subject. Fixed in `3ab556e`: a rate value grounds and resolves an attribute that names a rate (`impliedAttribute`), with negative controls. 309 tests green. Dev 3.18.0 deployed and re-probed: CONTESTED / OVERSTATED / SUPPORTED / OVERSTATED as expected; demo sample still OVERSTATED.
-- Production deploy of this fix awaits the user's go-ahead.
+- Production 2.4.0 deployed with this fix (eligible for Runs on Atlassian).
 - Known limits for real users (not fixed): "throttled above 500 rpm" (bounds) stays unverifiable; durations worded without "timeout" are not mapped; pages indexed before the fix keep their old subject until edited or re-indexed.
 - Tooling note: run vitest from PowerShell (`E:\`); Git Bash's lowercase `e:` path loads vitest twice and every suite fails with "reading 'config'".
