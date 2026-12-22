@@ -247,3 +247,10 @@ Evidence ladder, status cards, "what you can say", annotated draft check, specif
 - Labels drop storage units ("timeout (ms)" read wrong next to "10 seconds"); rate units stay ("rate limit (rpm)").
 - Demo data created on the dev site with the owner's Atlassian API token (REST): page "Billing Service limits" (id 1114116, "timeout is 10 seconds"), Jira PAY-2 (Done, fix version v2.5 unreleased). Verified through MCP: CHANGE_IN_PROGRESS now, DOC_BEHIND after a simulated release. **Do not release v2.5 before recording the video**; the release is a scene.
 - Screenshots 07-09 in docs/screenshots. Production redeployed.
+
+## 2026-12-22 18:10 BST, Phase 10 (generalisation probe)
+- Probed the dev site read-only with new phrasings. Ask handled "How many requests per minute ... throttled?" and "billing svc timeout?"; "Who owns the Payment API?" returned INSUFFICIENT (no owner evidence), as it should.
+- Miss found: the draft "The Payments API allows 100 requests per minute." was UNVERIFIABLE (attribute not grounded), and as page text it would have become a separate custom subject. Fixed in `3ab556e`: a rate value grounds and resolves an attribute that names a rate (`impliedAttribute`), with negative controls. 309 tests green. Dev 3.18.0 deployed and re-probed: CONTESTED / OVERSTATED / SUPPORTED / OVERSTATED as expected; demo sample still OVERSTATED.
+- Production deploy of this fix awaits the user's go-ahead.
+- Known limits for real users (not fixed): "throttled above 500 rpm" (bounds) stays unverifiable; durations worded without "timeout" are not mapped; pages indexed before the fix keep their old subject until edited or re-indexed.
+- Tooling note: run vitest from PowerShell (`E:\`); Git Bash's lowercase `e:` path loads vitest twice and every suite fails with "reading 'config'".
