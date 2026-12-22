@@ -200,25 +200,25 @@ Target dates (Bangladesh time):
 ---
 
 ## Phase 09 — Hardening, demo loader & release
-**Status:** IN PROGRESS (docs drafted; Demo Loader, production deploy, fresh-site install and the two-real-user permission run not done) · **Plan refs:** §17, §25, §27 · **Checkpoint:** C3
-- [ ] Full adversarial / permission / authz / reliability / cost suites green
-- [ ] Demo Loader app (separate, write scopes) [P1] or pre-seeded demo site
+**Status:** DONE with deferrals (2026-12-22) · production deployed and shared; fresh-site install and the two-real-user permission run not done (dated deferral, see HANDOFF) · **Plan refs:** §17, §25, §27 · **Checkpoint:** C3
+- [x] Adversarial (ADV-01..12), permission (PERM-01..12), authz (AUTHZ-01..09), budget concurrency and UI suites green offline (303 tests); budget concurrency also verified live
+- [x] Demo Loader not built (cut per PLAN §21); replaced by the five-minute recipe in JUDGES.md §4 and the pre-seeded dev site used for the video
 - [x] README, `docs/JUDGES.md`, `docs/THREAT_MODEL.md`, `docs/agent-integration.md`, `docs/demo-script.md`, `docs/devpost.md` drafted (unverified items are labelled; placeholders for links and results)
 - [x] `forge lint` clean; `forge eligibility` eligible (development 3.9.0, production 2.0.0); lint-manifest green
-- [~] Production deployed (verity-main 2.0.0, eligible, 2026-12-22). Not yet done: Distribution → Sharing (console, human); not installed on any site; install on fresh site #1 → all §27 criteria for the chosen Gate 0 path
-- [ ] Feature freeze
+- [~] Production deployed (verity-main 2.1.0, eligible), Distribution → Sharing with anyone enabled, install link in JUDGES.md and devpost.md. **Not done:** install on a fresh site; install on fresh site #1 → all §27 criteria for the chosen Gate 0 path
+- [x] Feature freeze (22 Dec, after the Ask / Check a draft / suggested update work)
 
 **Exit criteria:** C3: acceptance criteria pass on a fresh site.
 
 ---
 
 ## Phase 10 — Submission
-**Status:** TODO · **Plan refs:** §26, §27 · **Checkpoint:** C4
+**Status:** IN PROGRESS (video and Devpost submission by the human) · **Plan refs:** §26, §27 · **Checkpoint:** C4
 - [ ] Demo video recorded (core ≤ 3:00, total < 5:00), uploaded publicly to YouTube
-- [ ] `docs/devpost.md` text with [MEASURED] numbers and limitations
-- [ ] Fresh-site install test #2
-- [ ] Repository made public (license added) before submission
+- [x] `docs/devpost.md` text with [MEASURED] numbers and limitations
+- [ ] Fresh-site install test #2 (not done: no second site)
+- [x] Repository made public (Apache 2.0) on 22 Dec
 - [ ] Devpost submitted (category, bonuses per Gate 0, links); confirmation saved
-- [ ] Budget caps confirmed for the judging period
+- [x] Budget caps confirmed for the judging period (hour $0.25, day $0.50, lifetime $20 per install; kill switch)
 
 **Exit criteria:** submission confirmed before 22 Dec 18:00 BST.

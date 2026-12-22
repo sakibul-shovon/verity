@@ -109,7 +109,7 @@ const factories: Record<string, () => System> = {
   B2: () => baseline('B2', client),
 };
 
-const date = new Date().toISOString().slice(0, 10);
+const date = opt('date', new Date().toISOString().slice(0, 10));
 const outDir = `${root}/packages/eval/results/${date}-${split}${limit === undefined ? '' : '-smoke'}`;
 mkdirSync(outDir, { recursive: true });
 
