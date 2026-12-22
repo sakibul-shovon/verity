@@ -149,6 +149,13 @@ export const uiHandler = makeResolver({
   check: (req) =>
     guarded(req as Req, 'check', (d, p) => api.checkUi(d, p, s(req.payload['draft'], 2000))),
 
+  drift: (req) => guarded(req as Req, 'drift', (d, p) => api.driftOverview(d, p)),
+
+  receipt: (req) =>
+    guarded(req as Req, 'receipt', (d, p) =>
+      api.checkReceipt(d, p, s(req.payload['receiptId'], 80)),
+    ),
+
   loadSetup: (req) => guarded(req as Req, 'loadSetup', (d, p) => api.loadSetup(d, p)),
 
   saveSetup: (req) =>

@@ -3,6 +3,9 @@ import ForgeReconciler, {
   Box,
   Button,
   Code,
+  DonutChart,
+  Grid,
+  Link,
   Heading,
   Inline,
   LoadingButton,
@@ -24,8 +27,10 @@ import {
   Inspector,
   Ladder,
   Loading,
+  STATUS,
   SafeToSay,
   StatusCard,
+  StatusLozenge,
   call,
   safeToSay,
 } from './shared';
@@ -239,6 +244,176 @@ const AskBox = ({ onInspect }) => {
   );
 };
 
+// Hex values of the Atlassian palette, one per status, so the chart reads like the lozenges.
+const STATUS_ORDER = [
+  ['CONFLICTED', '#C9372C'],
+  ['DOC_BEHIND', '#E56910'],
+  ['UNRESOLVED_SCOPE', '#2898BD'],
+  ['CHANGE_IN_PROGRESS', '#1D7AFC'],
+  ['INSUFFICIENT', '#8590A2'],
+  ['ALIGNED', '#22A06B'],
+];
+
+const Overview = ({ onInspect }) => {
+  const [data, setData] = useState(null);
+  useEffect(() => {
+    call('drift', {}).then(setData);
+  }, []);
+  if (data === null) return <Loading />;
+  if (data.error) return <Failure code={data.error} />;
+  if (data.total === 0) {
+    return (
+      <SectionMessage appearance="information" title="No facts indexed yet">
+        <Text>
+          Once a Verity admin enables a space, the limits, owners and timeouts stated on its pages
+          appear here with their status.
+        </Text>
+      </SectionMessage>
+    );
+  }
+  const present = STATUS_ORDER.filter(([st]) => data.counts[st] > 0);
+  const chart = present.map(([st]) => ({
+    status: st,
+    label: STATUS[st].text,
+    count: data.counts[st],
+  }));
+  const attention = data.items.filter(
+    (i) => i.status === 'DOC_BEHIND' || i.status === 'CONFLICTED',
+  );
+  return (
+    <Stack space="space.300">
+      <Grid templateColumns="minmax(220px, 300px) 1fr" gap="space.400" alignItems="center">
+        <DonutChart
+          data={chart}
+          colorAccessor="status"
+          valueAccessor="count"
+          labelAccessor="label"
+          colorPalette={present.map(([, c]) => c)}
+          height={260}
+          showBorder={false}
+          hideMenu
+        />
+        <Stack space="space.150">
+          <Heading as="h2" size="medium">
+            {attention.length > 0
+              ? `${String(attention.length)} of ${String(data.total)} facts disagree with the evidence`
+              : `All ${String(data.total)} facts agree with the evidence`}
+          </Heading>
+          <Text color="color.text.subtle">
+            {`Across ${String(data.sourcesRead)} pages and issues you can read. Nothing you cannot read is counted.`}
+          </Text>
+          <Stack space="space.075">
+            {STATUS_ORDER.filter(([st]) => data.counts[st] > 0).map(([st]) => (
+              <Inline key={st} space="space.100" alignBlock="center">
+                <StatusLozenge status={st} />
+                <Text weight="semibold">{String(data.counts[st])}</Text>
+              </Inline>
+            ))}
+          </Stack>
+        </Stack>
+      </Grid>
+      <Stack space="space.100">
+        <Heading as="h3" size="small">
+          {attention.length > 0 ? 'Needs an owner' : 'Facts'}
+        </Heading>
+        {(attention.length > 0 ? attention : data.items).map((i) => (
+          <Box
+            key={i.subject}
+            padding="space.150"
+            backgroundColor="elevation.surface.raised"
+            xcss={box}
+          >
+            <Stack space="space.075">
+              <Inline space="space.100" alignBlock="center" spread="space-between" shouldWrap>
+                <Inline space="space.100" alignBlock="center">
+                  <StatusLozenge status={i.status} />
+                  <Text weight="medium">{i.label}</Text>
+                </Inline>
+                <Button spacing="compact" onClick={() => onInspect(i.subject)}>
+                  Evidence
+                </Button>
+              </Inline>
+              <Text size="small" color="color.text.subtle">
+                {i.reason}
+              </Text>
+              <Inline space="space.150" shouldWrap>
+                {i.pages.map((pg) => (
+                  <Link key={`p-${pg.url}`} href={pg.url} openNewTab>
+                    {pg.title || 'page'}
+                  </Link>
+                ))}
+                {i.issues.map((is) => (
+                  <Link key={`i-${is.url}`} href={is.url} openNewTab>
+                    {is.title || 'issue'}
+                  </Link>
+                ))}
+              </Inline>
+            </Stack>
+          </Box>
+        ))}
+        {data.truncated ? (
+          <Text size="small" color="color.text.subtle">
+            Showing the first 60 facts.
+          </Text>
+        ) : null}
+      </Stack>
+    </Stack>
+  );
+};
+
+const ReceiptCheck = () => {
+  const [id, setId] = useState('');
+  const [result, setResult] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const run = async () => {
+    setBusy(true);
+    setResult(await call('receipt', { receiptId: id }));
+    setBusy(false);
+  };
+  return (
+    <Stack space="space.200">
+      <Text>
+        Every answer and draft check comes with a receipt. Paste one to see whether the answer still
+        holds today, and if not, what changed since.
+      </Text>
+      <Textfield placeholder="vr_..." onChange={(e) => setId(e.target.value)} />
+      <Box>
+        <LoadingButton
+          appearance="primary"
+          isLoading={busy}
+          isDisabled={id.trim() === ''}
+          onClick={run}
+        >
+          Re-check
+        </LoadingButton>
+      </Box>
+      {result && !busy ? (
+        result.error ? (
+          <Failure code={result.error} />
+        ) : result.status === 'NOT_FOUND' ? (
+          <SectionMessage appearance="information" title="No receipt found">
+            <Text>
+              Receipts can be re-checked only by the person they were issued to (or a Verity admin).
+            </Text>
+          </SectionMessage>
+        ) : result.status === 'STILL_VALID' ? (
+          <SectionMessage appearance="success" title="Still holds">
+            <Text>The evidence behind this answer has not changed.</Text>
+          </SectionMessage>
+        ) : (
+          <SectionMessage appearance="warning" title="The evidence has changed since this answer">
+            <Stack space="space.050">
+              {result.changes.map((c) => (
+                <Text key={c}>{c}</Text>
+              ))}
+            </Stack>
+          </SectionMessage>
+        )
+      ) : null}
+    </Stack>
+  );
+};
+
 const Sources = ({ data }) => (
   <Stack space="space.150">
     <Text>
@@ -306,10 +481,17 @@ const App = () => {
       </Stack>
       <Tabs id="verity-tabs">
         <TabList>
+          <Tab>Overview</Tab>
           <Tab>Check a draft</Tab>
           <Tab>Ask</Tab>
+          <Tab>Re-check a receipt</Tab>
           <Tab>{`Sources (${String(data.readable.length)})`}</Tab>
         </TabList>
+        <TabPanel>
+          <Box paddingBlock="space.200">
+            <Overview onInspect={setInspect} />
+          </Box>
+        </TabPanel>
         <TabPanel>
           <Box paddingBlock="space.200">
             <CheckBox onInspect={setInspect} />
@@ -318,6 +500,11 @@ const App = () => {
         <TabPanel>
           <Box paddingBlock="space.200">
             <AskBox onInspect={setInspect} />
+          </Box>
+        </TabPanel>
+        <TabPanel>
+          <Box paddingBlock="space.200">
+            <ReceiptCheck />
           </Box>
         </TabPanel>
         <TabPanel>

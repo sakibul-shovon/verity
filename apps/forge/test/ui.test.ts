@@ -334,3 +334,46 @@ describe('Verity page: ask and check a draft', () => {
     expect(hidden.state === 'ok' && hidden.suggestion).toBeNull();
   });
 });
+
+describe('Verity page: drift overview and receipts', () => {
+  it('UI-23 drift counts and lists facts from readable sources only', async () => {
+    const { deps } = await uiFor();
+    const r = await api.driftOverview(deps, A);
+    expect(r.items.find((i) => i.subject === RATE)?.status).toBe('CHANGE_IN_PROGRESS');
+    expect(r.total).toBe(r.items.length);
+    expect(Object.values(r.counts).reduce((x, y) => x + y, 0)).toBe(r.total);
+    const hidden = await api.driftOverview((await uiFor(publicOnly())).deps, B);
+    expect(JSON.stringify(hidden)).not.toContain('500');
+    expect(JSON.stringify(hidden)).not.toContain('PAY-142');
+    expect(hidden.sourcesRead).toBeLessThan(r.sourcesRead);
+  });
+
+  it('UI-24 a receipt re-checks for its issuer and is NOT_FOUND for anyone else', async () => {
+    const { deps } = await uiFor();
+    const asked = await api.askUi(deps, A, 'What is the Payments API rate limit?');
+    expect(await api.checkReceipt(deps, A, asked.receiptId)).toEqual({
+      status: 'STILL_VALID',
+      changes: [],
+    });
+    expect(await api.checkReceipt(deps, B, asked.receiptId)).toEqual({ status: 'NOT_FOUND' });
+    expect(await api.checkReceipt(deps, A, 'vr_unknown')).toEqual({ status: 'NOT_FOUND' });
+  });
+
+  it('UI-25 drift and receipts need a principal (INV-11)', async () => {
+    const { deps } = await uiFor();
+    await expect(api.driftOverview(deps, null)).rejects.toThrow();
+    await expect(api.checkReceipt(deps, null, 'x')).rejects.toThrow();
+  });
+});
+
+describe('Jira panel: wording to publish with the release', () => {
+  it('UI-26 gives the page wording a release would require, never claiming live', async () => {
+    const { deps } = await uiFor();
+    const r = await api.issuePanel(deps, A, 'PAY-142');
+    const item = r.items.find((i) => i.subject === RATE);
+    expect(item?.afterRelease).toBe('DOC_BEHIND');
+    expect(item?.afterReleaseWording).toContain('in a recorded release (PAY-142');
+    expect(item?.afterReleaseWording).toContain('100');
+    expect((item?.afterReleaseWording ?? '').toLowerCase()).not.toMatch(/\blive\b|deployed/);
+  });
+});

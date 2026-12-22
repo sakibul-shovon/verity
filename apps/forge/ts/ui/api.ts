@@ -1,6 +1,21 @@
-import type { Assessment, Evidence, Level, Status } from '@verity/core';
+import {
+  buildEvidenceState,
+  decide,
+  DEFAULT_POLICY,
+  type Assessment,
+  type Evidence,
+  type Level,
+  type Status,
+} from '@verity/core';
 import type { GatewayDeps } from '../gateway/service.js';
-import { Access, ask, assessSubject, checkAnswer, impact } from '../gateway/service.js';
+import {
+  Access,
+  ask,
+  assessSubject,
+  checkAnswer,
+  impact,
+  verifyReceipt,
+} from '../gateway/service.js';
 import {
   canAttest,
   createAttestation,
@@ -415,7 +430,42 @@ export interface ImpactPanel {
     released: boolean;
     deployed: boolean;
     docs: { title: string; url: string }[];
+    afterReleaseWording: string | null;
   }[];
+}
+
+/**
+ * The wording a page owner would need once this issue's release is recorded: the same template as
+ * the Inspector, applied to the same hypothetical evidence the release simulation uses.
+ */
+function wordingAfterRelease(
+  evidence: Evidence[],
+  issueRef: string,
+  a: { subject: Assessment['state']['subject']; claimType: Evidence['claimType'] },
+  now: string,
+): string | null {
+  const fromIssue = evidence.filter(
+    (e) =>
+      e.source.ref === issueRef && (e.kind === 'CHANGE_PROPOSED' || e.kind === 'WORK_COMPLETED'),
+  );
+  if (fromIssue.length === 0) return null;
+  const hypothetical: Evidence[] = fromIssue.map((e) => ({
+    ...e,
+    id: `${e.id}~release`,
+    kind: 'RELEASE_RECORDED',
+    hypothetical: true,
+    effectiveTime: now,
+  }));
+  const kept = evidence.filter((e) => !(e.source.ref === issueRef && e.kind === 'CHANGE_PROPOSED'));
+  const built = buildEvidenceState(a.subject, [...kept, ...hypothetical], 'any', now);
+  const after = decide({
+    state: built.state,
+    abandonedNotes: built.abandonedNotes,
+    claimType: a.claimType,
+    policy: DEFAULT_POLICY,
+    coverage: 'complete',
+  });
+  return suggestUpdate(after)?.text ?? null;
 }
 
 /** Jira panel: what this issue changes, and what releasing it would do to each statement. */
@@ -442,6 +492,7 @@ export async function issuePanel(
       released: own.some((e) => e.kind === 'RELEASE_RECORDED'),
       deployed: own.some((e) => e.kind === 'DEPLOYMENT_RECORDED'),
       docs: s.affectedDocs,
+      afterReleaseWording: a ? wordingAfterRelease(a.evidence, ref, a, deps.gw.env.now()) : null,
     });
   }
   return { found: true, issueKey, items };
@@ -580,4 +631,94 @@ export async function saveSetup(
   await deps.settings.save(settings);
   if (nextAdmins !== null) await deps.ui.setAdmins(nextAdmins);
   return { ok: true };
+}
+
+export interface DriftView {
+  counts: Record<Status, number>;
+  total: number;
+  sourcesRead: number;
+  items: {
+    subject: string;
+    label: string;
+    status: Status;
+    reason: string;
+    pages: { title: string; url: string }[];
+    issues: { title: string; url: string }[];
+  }[];
+  truncated: boolean;
+}
+
+const DRIFT_SUBJECTS_MAX = 60;
+const STATUSES: readonly Status[] = [
+  'CONFLICTED',
+  'DOC_BEHIND',
+  'UNRESOLVED_SCOPE',
+  'CHANGE_IN_PROGRESS',
+  'INSUFFICIENT',
+  'ALIGNED',
+];
+
+/**
+ * The Drift overview: every fact in the sources this user may read, by status. Sources the user
+ * cannot read are never listed or counted, and each fact is assessed with only readable evidence.
+ * No model call is made; it reads the index.
+ */
+export async function driftOverview(deps: UiDeps, principal: Principal | null): Promise<DriftView> {
+  const p = need(principal);
+  const sources = await deps.ui.listSources(SOURCES_MAX);
+  const access = new Access(deps.gw.visibility);
+  await access.ensure(sources.map((x) => x.ref));
+  const readable = sources.filter((x) => x.status !== 'deleted' && access.can(x.ref));
+  const gw = withDismissals(deps, p.accountId);
+  const keys = new Set<string>();
+  for (const src of readable) {
+    for (const k of await gw.store.subjectsOfSource(src.ref)) keys.add(k);
+  }
+  const all = [...keys].sort();
+  const counts = Object.fromEntries(STATUSES.map((st) => [st, 0])) as Record<Status, number>;
+  const items: DriftView['items'] = [];
+  for (const k of all.slice(0, DRIFT_SUBJECTS_MAX)) {
+    const a = await assessSubject(gw, access, k, 'any');
+    if (a === null) continue;
+    counts[a.assessment.status] += 1;
+    const uniq = (xs: { title: string; url: string; ref: string }[]) => [
+      ...new Map(xs.map((x) => [x.ref, { title: x.title, url: x.url }])).values(),
+    ];
+    items.push({
+      subject: k,
+      label: subjectLabel(k),
+      status: a.assessment.status,
+      reason: a.assessment.headline.text || a.assessment.reasonCode,
+      pages: uniq(a.evidence.filter((e) => e.source.product === 'confluence').map((e) => e.source)),
+      issues: uniq(a.evidence.filter((e) => e.source.product === 'jira').map((e) => e.source)),
+    });
+  }
+  items.sort((x, y) => STATUSES.indexOf(x.status) - STATUSES.indexOf(y.status));
+  return {
+    counts,
+    total: items.length,
+    sourcesRead: readable.length,
+    items,
+    truncated: all.length > DRIFT_SUBJECTS_MAX,
+  };
+}
+
+export type ReceiptView =
+  { status: 'NOT_FOUND' } | { status: 'STILL_VALID' | 'CHANGED'; changes: string[] };
+
+/** Re-check an earlier answer. Only its issuer (or an admin) gets anything but NOT_FOUND. */
+export async function checkReceipt(
+  deps: UiDeps,
+  principal: Principal | null,
+  receiptId: string,
+): Promise<ReceiptView> {
+  const p = need(principal);
+  const r = await verifyReceipt(deps.gw, p, { receiptId: receiptId.trim().slice(0, 80) });
+  if (r.status === 'NOT_FOUND') return r;
+  // Subject keys in the change lines read as names on screen.
+  const named = r.changes.map((c) => {
+    const m = /^([^\s|:]+:[^\s|]+\|[^\s:]+): (.*)$/.exec(c);
+    return m ? `${subjectLabel(m[1] ?? '')}: ${m[2] ?? ''}` : c;
+  });
+  return { status: r.status, changes: named };
 }

@@ -78,6 +78,14 @@ const Item = ({ item }) => {
                 <Text size="small">After release</Text>
                 <StatusLozenge status={item.afterRelease} />
               </Inline>
+              {item.afterReleaseWording ? (
+                <Stack space="space.050">
+                  <Text size="small" weight="semibold" color="color.text.subtle">
+                    UPDATE THESE PAGES WITH THE RELEASE
+                  </Text>
+                  <Text>{item.afterReleaseWording}</Text>
+                </Stack>
+              ) : null}
               <Text size="small" color="color.text.subtle">
                 A simulation. Nothing is changed, and the live system is never checked.
               </Text>
