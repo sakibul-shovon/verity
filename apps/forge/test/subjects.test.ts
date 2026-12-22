@@ -1,8 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { MemoryRepo } from '../ts/memoryRepo.js';
-import { claimTypeForAttribute, stripAttributeWords, SubjectResolver } from '../ts/subjects.js';
+import { parseValue } from '@verity/core';
+import {
+  AliasIndex,
+  claimTypeForAttribute,
+  stripAttributeWords,
+  SubjectResolver,
+} from '../ts/subjects.js';
 
-describe('subject resolution (PLAN §12.2)', () => {
+describe('subject resolution (PLAN Â§12.2)', () => {
   it('strips trailing attribute words from a subject the model over-specified', () => {
     expect(stripAttributeWords('Payments API rate limit', 'rate limit')).toBe('Payments API');
     expect(stripAttributeWords('Payments API', 'rate limit')).toBe('Payments API');
@@ -32,6 +38,19 @@ describe('subject resolution (PLAN §12.2)', () => {
     expect(await r.attribute('Rate limit')).toBe('rate_limit.rpm');
     expect(await r.attribute('throttle limit')).toBe('rate_limit.rpm');
     expect(await r.attribute('burst capacity')).toBe('custom.burst-capacity');
+  });
+
+  it('a rate worded without "rate limit" joins the rate limit subject, at index and query time', async () => {
+    const rate = parseValue('100 requests per minute');
+    const r = await SubjectResolver.create(new MemoryRepo());
+    expect(await r.attribute('requests per minute', rate)).toBe('rate_limit.rpm');
+    expect(await r.attribute('allowed requests', rate)).toBe('rate_limit.rpm');
+    // Negative controls: no rate value, or words that name something else, keep their own attribute.
+    expect(await r.attribute('allowed requests')).toBe('custom.allowed-request');
+    expect(await r.attribute('max connections', rate)).toBe('custom.max-connection');
+    const index = await AliasIndex.load(new MemoryRepo());
+    expect(index.attribute('requests per minute', rate)).toBe('rate_limit.rpm');
+    expect(index.attribute('requests per minute', parseValue('30 seconds'))).toBeNull();
   });
 
   it('infers the claim type from a known attribute', () => {

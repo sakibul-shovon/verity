@@ -136,6 +136,16 @@ function clauseWith(quote: string, valueText: string): string {
 
 const HIGH_IMPACT: readonly ClaimType[] = ['config_value', 'policy'];
 
+const RATE_ATTRIBUTE = /\b(?:rate|requests?|throttl\w*|quota)\b/i;
+
+/**
+ * The known attribute a rate value implies when the attribute words name no registry entry
+ * ("requests per minute", "allowed requests"). Without it such a claim becomes a separate subject.
+ */
+export function impliedAttribute(attributeText: string, value: TypedValue | null): string | null {
+  return value?.type === 'rate' && RATE_ATTRIBUTE.test(attributeText) ? 'rate_limit.rpm' : null;
+}
+
 export async function admit(
   raw: unknown,
   ctx: AdmissionContext,
@@ -188,7 +198,11 @@ export async function admit(
   if (!grounded(c.subject_text, context, ctx.subjectAliases, 0.6)) {
     return { outcome: 'quarantined', reason: 'subject_not_grounded' };
   }
+  // A rate in the quote ("allows 100 requests per minute") states a rate limit even when the words
+  // "rate limit" are absent. This only applies when the extracted attribute itself names a rate.
+  const rateImplied = claimed.type === 'rate' && RATE_ATTRIBUTE.test(c.attribute_text);
   if (
+    !rateImplied &&
     !grounded(c.attribute_text, `${quote} ${ctx.headingPath.join(' ')}`, ctx.attributeAliases, 0.5)
   ) {
     return { outcome: 'quarantined', reason: 'attribute_not_grounded' };

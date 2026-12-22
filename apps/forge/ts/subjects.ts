@@ -1,4 +1,12 @@
-import { matchTerm, normalizeTerm, seedAliasTable, slug, type AliasEntry } from '@verity/core';
+import {
+  impliedAttribute,
+  matchTerm,
+  normalizeTerm,
+  seedAliasTable,
+  slug,
+  type AliasEntry,
+  type TypedValue,
+} from '@verity/core';
 import type { Repo } from './repo.js';
 
 /** Registry resolution (PLAN §12.2): deterministic matching, then a deterministic new id. */
@@ -62,7 +70,12 @@ export class SubjectResolver {
     );
   }
 
-  async attribute(text: string): Promise<string> {
+  /** `value` lets a rate ("100 requests per minute") resolve to the rate limit, not a new attribute. */
+  async attribute(text: string, value: TypedValue | null = null): Promise<string> {
+    if (matchTerm(text, 'attribute', this.table) === null) {
+      const implied = impliedAttribute(text, value);
+      if (implied !== null) return implied;
+    }
     return this.resolve(text, 'attribute', (n) => `custom.${slug(n)}`);
   }
 
@@ -99,7 +112,7 @@ export class AliasIndex {
     return matchTerm(stripAttributeWords(text, attributeText), 'entity', this.table)?.id ?? null;
   }
 
-  attribute(text: string): string | null {
-    return matchTerm(text, 'attribute', this.table)?.id ?? null;
+  attribute(text: string, value: TypedValue | null = null): string | null {
+    return matchTerm(text, 'attribute', this.table)?.id ?? impliedAttribute(text, value);
   }
 }

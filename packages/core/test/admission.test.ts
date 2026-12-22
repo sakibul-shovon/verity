@@ -170,6 +170,23 @@ describe('claim admission (PLAN §12.1)', () => {
     }
   });
 
+  it('grounds a rate limit by the rate in the quote ("allows 100 requests per minute")', async () => {
+    const block = 'The Payments API allows 100 requests per minute.';
+    const ctx = { blockText: block, headingPath: [], pageTitle: '' };
+    const r = await admit(cand({ quote: block }), ctx);
+    expect(r).toMatchObject({ outcome: 'admitted' });
+    if (r.outcome === 'admitted') expect(r.value.canonical).toBe('100/min');
+    // Negative controls: a non-rate attribute, or a non-rate value, is still not grounded.
+    const wrongAttr = await admit(cand({ quote: block, attribute_text: 'max connections' }), ctx);
+    expect(wrongAttr).toMatchObject({ reason: 'attribute_not_grounded' });
+    const dur = 'The Payments API waits 30 seconds.';
+    const wrongType = await admit(
+      cand({ quote: dur, attribute_text: 'rate limit', value_text: '30 seconds' }),
+      { blockText: dur, headingPath: [], pageTitle: '' },
+    );
+    expect(wrongType).toMatchObject({ reason: 'attribute_not_grounded' });
+  });
+
   it('grounds related word forms (owner / owned)', async () => {
     const block = 'The Payments API is owned by team Atlas.';
     const r = await admit(

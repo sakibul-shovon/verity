@@ -343,7 +343,7 @@ export async function checkAnswer(
     }
     const claimScope = r?.outcome === 'admitted' ? r.scope : mapScopeText(cand.scope_text);
     const entityId = deps.aliases.entity(cand.subject_text, cand.attribute_text);
-    const attributeId = deps.aliases.attribute(cand.attribute_text);
+    const attributeId = deps.aliases.attribute(cand.attribute_text, value);
     if (entityId === null || attributeId === null) {
       target.explanation = 'Verity has no evidence about this subject.';
       continue;

@@ -214,7 +214,7 @@ async function buildPage(
           ? await resolver.entity(cand.subject_text, cand.attribute_text)
           : null;
       const attributeId =
-        r.outcome === 'admitted' ? await resolver.attribute(cand.attribute_text) : null;
+        r.outcome === 'admitted' ? await resolver.attribute(cand.attribute_text, r.value) : null;
       const scope =
         r.outcome === 'admitted'
           ? applyContainerDefault(r.scope, d.settings.defaultScopes[f.container])
@@ -347,7 +347,7 @@ async function buildIssue(
     }
 
     const entityId = await resolver.entity(change.subject_text, change.attribute_text);
-    const attributeId = await resolver.attribute(change.attribute_text);
+    const attributeId = await resolver.attribute(change.attribute_text, value);
     const scope = applyContainerDefault(
       mapScopeText(change.scope_text),
       d.settings.defaultScopes[f.container],
